@@ -1,0 +1,208 @@
+{
+  "created_at": "2026-12-04T16:35:21.589Z",
+  "source_mode": "postgis",
+  "models": [
+    "persistence",
+    "seasonal_naive"
+  ],
+  "results": {
+    "pm25": {
+      "unit": "µg/m³",
+      "status": "chi_danh_gia_chua_cong_bo",
+      "selected": "seasonal_naive",
+      "validation": [
+        {
+          "model": "seasonal_naive",
+          "n": 12,
+          "mae": 1.0970000000000002,
+          "rmse": 1.3964613612031427,
+          "mase": 0.3879447533350361
+        },
+        {
+          "model": "persistence",
+          "n": 12,
+          "mae": 2.9123333333333328,
+          "rmse": 3.957143308836144,
+          "mase": 1.0299220023969033
+        }
+      ],
+      "test": {
+        "n": 12,
+        "mae": 6.099833333333334,
+        "rmse": 6.720271658695552,
+        "mase": 2.546858962091822
+      },
+      "train_end": "2023-12",
+      "validation_period": "2024-01/2024-12",
+      "test_period": "2025-01/2025-12",
+      "horizon_months": 12,
+      "observations": 72,
+      "note": "Trung bình không trọng số giữa các quận theo API hiện tại; kiểm định một lần 12 tháng, chưa đủ cơ sở công bố dự báo đến 2035."
+    },
+    "pm10": {
+      "unit": "µg/m³",
+      "status": "chi_danh_gia_chua_cong_bo",
+      "selected": "seasonal_naive",
+      "validation": [
+        {
+          "model": "seasonal_naive",
+          "n": 12,
+          "mae": 3.929916666666667,
+          "rmse": 5.103908232913283,
+          "mase": 0.7091614494308246
+        },
+        {
+          "model": "persistence",
+          "n": 12,
+          "mae": 13.231,
+          "rmse": 15.189682150503788,
+          "mase": 2.3875608399039603
+        }
+      ],
+      "test": {
+        "n": 12,
+        "mae": 11.590083333333332,
+        "rmse": 12.294730656531952,
+        "mase": 2.255446812996133
+      },
+      "train_end": "2023-12",
+      "validation_period": "2024-01/2024-12",
+      "test_period": "2025-01/2025-12",
+      "horizon_months": 12,
+      "observations": 72,
+      "note": "Trung bình không trọng số giữa các quận theo API hiện tại; kiểm định một lần 12 tháng, chưa đủ cơ sở công bố dự báo đến 2035."
+    },
+    "no2": {
+      "unit": "µmol/m²",
+      "status": "chi_danh_gia_chua_cong_bo",
+      "selected": "seasonal_naive",
+      "validation": [
+        {
+          "model": "seasonal_naive",
+          "n": 12,
+          "mae": 5.900583333333331,
+          "rmse": 6.900823036662606,
+          "mase": 1.0292114035427724
+        },
+        {
+          "model": "persistence",
+          "n": 12,
+          "mae": 9.954416666666662,
+          "rmse": 12.424812584099607,
+          "mase": 1.7363027636730093
+        }
+      ],
+      "test": {
+        "n": 12,
+        "mae": 8.551333333333332,
+        "rmse": 9.673717313766547,
+        "mase": 1.4807557025818991
+      },
+      "train_end": "2023-12",
+      "validation_period": "2024-01/2024-12",
+      "test_period": "2025-01/2025-12",
+      "horizon_months": 12,
+      "observations": 72,
+      "note": "Trung bình không trọng số giữa các quận theo API hiện tại; kiểm định một lần 12 tháng, chưa đủ cơ sở công bố dự báo đến 2035."
+    },
+    "co": {
+      "unit": "mmol/m²",
+      "status": "chi_danh_gia_chua_cong_bo",
+      "selected": "seasonal_naive",
+      "validation": [
+        {
+          "model": "seasonal_naive",
+          "n": 12,
+          "mae": 0.5377500000000008,
+          "rmse": 0.6295692310355282,
+          "mase": 0.6952415155324111
+        },
+        {
+          "model": "persistence",
+          "n": 12,
+          "mae": 1.2439166666666648,
+          "rmse": 1.7314174106783127,
+          "mase": 1.6082240976835995
+        }
+      ],
+      "test": {
+        "n": 12,
+        "mae": 1.0795000000000006,
+        "rmse": 1.225458485628951,
+        "mase": 1.5107586448189374
+      },
+      "train_end": "2023-12",
+      "validation_period": "2024-01/2024-12",
+      "test_period": "2025-01/2025-12",
+      "horizon_months": 12,
+      "observations": 72,
+      "note": "Trung bình không trọng số giữa các quận theo API hiện tại; kiểm định một lần 12 tháng, chưa đủ cơ sở công bố dự báo đến 2035."
+    },
+    "so2": {
+      "unit": "µmol/m²",
+      "status": "chi_danh_gia_chua_cong_bo",
+      "selected": "seasonal_naive",
+      "validation": [
+        {
+          "model": "seasonal_naive",
+          "n": 12,
+          "mae": 4.697499999999999,
+          "rmse": 5.8726211495946705,
+          "mase": 0.671289864162148
+        },
+        {
+          "model": "persistence",
+          "n": 12,
+          "mae": 10.720166666666662,
+          "rmse": 12.84667990182677,
+          "mase": 1.5319508729030873
+        }
+      ],
+      "test": {
+        "n": 12,
+        "mae": 5.1335000000000015,
+        "rmse": 6.38680085541006,
+        "mase": 0.7992785966369115
+      },
+      "train_end": "2023-12",
+      "validation_period": "2024-01/2024-12",
+      "test_period": "2025-01/2025-12",
+      "horizon_months": 12,
+      "observations": 72,
+      "note": "Trung bình không trọng số giữa các quận theo API hiện tại; kiểm định một lần 12 tháng, chưa đủ cơ sở công bố dự báo đến 2035."
+    },
+    "o3": {
+      "unit": "mmol/m²",
+      "status": "chi_danh_gia_chua_cong_bo",
+      "selected": "seasonal_naive",
+      "validation": [
+        {
+          "model": "seasonal_naive",
+          "n": 12,
+          "mae": 1.2900833333333352,
+          "rmse": 1.61466278729234,
+          "mase": 0.6145448771386617
+        },
+        {
+          "model": "persistence",
+          "n": 12,
+          "mae": 3.167833333333332,
+          "rmse": 4.50520143833769,
+          "mase": 1.5090310031360403
+        }
+      ],
+      "test": {
+        "n": 12,
+        "mae": 2.021416666666665,
+        "rmse": 2.388849042949344,
+        "mase": 1.0656094185867717
+      },
+      "train_end": "2023-12",
+      "validation_period": "2024-01/2024-12",
+      "test_period": "2025-01/2025-12",
+      "horizon_months": 12,
+      "observations": 72,
+      "note": "Trung bình không trọng số giữa các quận theo API hiện tại; kiểm định một lần 12 tháng, chưa đủ cơ sở công bố dự báo đến 2035."
+    }
+  }
+}

@@ -78,6 +78,7 @@ function taoUngDung() {
   api.use(require('./routes/danh-muc'));
   api.use(require('./routes/ban-do'));
   api.use(require('./routes/thong-ke'));
+  api.use(require('./routes/airbot'));
   api.use(require('./routes/xuat'));
   api.use(require('./routes/auth'));
   api.use(require('./routes/quan-tri'));

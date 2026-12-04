@@ -64,6 +64,16 @@ function taoKhoPostgis(urlKetNoi) {
       return nhoDem('quan', async () => (await truyVan('SELECT ma, ten, loai FROM ranh_gioi ORDER BY thu_tu, ma')).rows);
     },
 
+    async timTuVanTheoKy(thongSo, maQuan, nam, thang) {
+      const {rows}=await truyVan('SELECT cau_hoi,cau_tra_loi,nguon FROM public.tu_van WHERE thong_so=$1 AND ma_quan=$2 AND nam=$3 AND thang IS NOT DISTINCT FROM $4 ORDER BY id LIMIT 1',[thongSo,maQuan,nam,thang]);
+      return rows[0] || null;
+    },
+
+    async goiYTuVan() {
+      const { rows } = await truyVan('SELECT cau_hoi FROM public.tu_van WHERE thang IS NULL ORDER BY id LIMIT 3');
+      return rows.map(row => row.cau_hoi);
+    },
+
     async layThongSo() {
       const { rows } = await truyVan('SELECT * FROM thong_so');
       return rows.sort(thuTuThongSo).map(({ thu_tu, ...con }) => con);

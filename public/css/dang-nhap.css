@@ -1,4 +1,5 @@
 /* Login remains centered and blends into the campus photograph. */
+body.login-page .site-header .portal-mast { display: none; }
 body.login-page::before { background: radial-gradient(ellipse at center, rgba(247,252,246,.98) 0%, rgba(240,250,240,.95) 26%, rgba(233,247,235,.76) 49%, rgba(230,244,233,.18) 88%), url('../images/campus-1920.jpg') center / cover no-repeat; }
 body.login-page .site-header { background: #00a34b; border: 0; }
 body.login-page .site-header .brand, body.login-page .site-header .brand:hover, body.login-page .site-header .nav a { color: white; }

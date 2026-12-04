@@ -78,15 +78,17 @@
     <div class="map-print-heading"><h1>Chất lượng không khí TP.HCM</h1><p id="print-map-subtitle"></p><small id="print-map-date"></small></div>
     <div id="map" aria-label="Bản đồ"></div>
     <div id="map-3d" class="hidden" aria-label="Mô hình chất lượng không khí 3D"></div>
-    <section id="air-cube" class="air-cube" hidden aria-label="Data Cube ô lưới">
-      <header><strong>Data Cube · Ô <span id="cube-id">–</span></strong><button id="cube-close" type="button" aria-label="Đóng Data Cube">×</button></header>
-      <div id="cube-scene" class="cube-scene"></div>
-      <div class="cube-controls"><button id="cube-collapse" type="button">Hợp nhất</button><button id="cube-explode" type="button">Bóc tách</button><label>Khoảng cách <input id="cube-spacing" type="range" min="0" max="100" value="100"></label></div>
-      <div id="cube-status" role="status"></div><div id="cube-layers" class="cube-layers"></div>
+    <section id="spatial-inspector" hidden aria-label="Thông tin không gian 3D">
+      <header><strong id="spatial-title">Thông tin không gian</strong><button id="spatial-close" type="button" aria-label="Đóng thông tin">×</button></header>
+      <nav aria-label="Nội dung phân tích"><button type="button" data-tab="overview" aria-pressed="true">Tổng quan</button><button type="button" data-tab="history" aria-pressed="false">Diễn biến</button><button type="button" data-tab="compare" aria-pressed="false">So sánh</button><button type="button" data-tab="source" aria-pressed="false">Nguồn</button></nav>
+      <div id="spatial-content" aria-live="polite"></div><div id="spatial-chart-wrap" hidden><canvas id="spatial-chart" aria-label="Diễn biến theo năm"></canvas></div><p id="spatial-status" role="status"></p>
+      <button id="spatial-focus" type="button">Tập trung bản đồ</button>
     </section>
     <div class="map-ctl air3d-switch" role="group" aria-label="Chế độ bản đồ"><button id="mode-2d" type="button" aria-pressed="true">2D</button><button id="air3d-toggle" type="button" aria-pressed="false">3D</button></div>
     <div id="air3d-controls" class="map-ctl air3d-controls hidden">
       <strong>AirMap 3D</strong>
+      <label>Hiển thị <select id="air3d-style"><option value="hybrid">Vệ tinh · khối nổi</option><option value="flat">Phối cảnh phẳng</option><option value="model">Sa bàn nền sáng</option></select></label>
+      <label>Độ mờ <select id="air3d-opacity"><option value="0.5">50%</option><option value="0.7">70%</option><option value="0.85" selected>85%</option><option value="1">100%</option></select></label>
       <label>Hệ số chiều cao <select id="air3d-height"><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label>
       <button id="air3d-rotate" type="button" aria-pressed="false">Tự xoay</button><button id="air3d-reset" type="button">Góc nhìn mặc định</button>
       <button id="air3d-export" type="button">Tải ảnh PNG</button>
@@ -155,6 +157,7 @@
 <script src="js/api.js"></script>
 <script src="js/common.js"></script>
 <link rel="stylesheet" href="css/ban-do.css">
+<script src="js/spatial-inspector.js"></script>
 <script src="js/airmap-3d.js"></script>
 <script src="js/ban-do.js"></script>
 </body>

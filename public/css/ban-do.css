@@ -98,6 +98,7 @@
 }
 /* Consistent green navigation and a calmer map workspace. */
 body.map-page .site-header { background: #00a34b; border: 0; }
+body.map-page .site-header .portal-mast { display: none; }
 body.map-page .site-header .brand, body.map-page .site-header .brand:hover, body.map-page .site-header .nav a { color: white; }
 body.map-page .site-header .nav a:hover, body.map-page .site-header .nav a.is-active { background: #008b40; border-radius: 0; }
 body.map-page .site-header .nav a.is-active::after { background: white; }
@@ -446,4 +447,19 @@ body.map-page.print-layout .map-tools,body.map-page.print-layout .measure-panel,
  body.map-page:not(.print-layout) .timebar__label { grid-column:auto; grid-row:auto; min-width:0; }
  body.map-page:not(.print-layout) .timebar__track { grid-column:auto; grid-row:auto; }
  body.map-page:not(.print-layout) .map-stage:has(.detail:not(.hidden):not(.is-collapsed)) .map-legend { right:10px; bottom:calc(38% + 170px); }
+}
+/* Đồng bộ thanh điều hướng với các trang còn lại. */
+@media screen {
+ body.map-page .site-header { background:#106b2d; }
+ body.map-page .site-header .site-header__bar { width:100%; height:58px; padding:0 10%; background:#106b2d; }
+ body.map-page .site-header .nav { width:100%; justify-content:space-between; }
+ body.map-page .site-header .nav a { height:auto; padding:10px 20px; gap:10px; border-radius:6px!important; color:#fff!important; }
+ body.map-page .site-header .nav a svg { display:block; width:19px; height:19px; }
+ body.map-page .site-header .nav a.is-active { color:#075321!important; background:#ddf3d5!important; border-radius:6px!important; }
+ body.map-page .site-header .nav a.is-active::after { display:none; }
+}
+@media screen and (max-width:980px) {
+ body.map-page .site-header .site-header__bar { padding:4px 12px; justify-content:flex-end; }
+ body.map-page .site-header .nav { background:#106b2d; }
+ body.map-page .site-header .nav a { padding:10px; }
 }

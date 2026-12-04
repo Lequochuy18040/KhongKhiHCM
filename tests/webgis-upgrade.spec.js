@@ -79,13 +79,17 @@ test('Vùng vẽ 2D được giữ qua 20 lần chuyển chế độ',async({pag
  await expect(page.locator('#map .leaflet-marker-icon')).toHaveCount(markers); await expect(page.locator('#analyze-grid')).toBeVisible(); await expect(page.locator('#map-3d canvas')).toHaveCount(0); expect(page.url()).toBe(url);
 });
 
-test('Chọn ô 3D mở Data Cube sáu tầng và cập nhật theo kỳ',async({page})=>{
+test('Chọn ô 3D mở thông tin không gian và cập nhật theo kỳ',async({page})=>{
  await page.goto('/ban-do.html');await expect(page.locator('#print-map')).toBeEnabled();await page.click('#air3d-toggle');
  const canvas=page.locator('#map-3d canvas.maplibregl-canvas');await expect(canvas).toBeVisible();await expect(page.locator('#map-3d')).toHaveAttribute('data-feature-count','122');await page.waitForTimeout(1800);
- const box=await canvas.boundingBox();for(let y=.35;y<.8 && !(await page.locator('#air-cube').isVisible());y+=.1){for(let x=.35;x<.8 && !(await page.locator('#air-cube').isVisible());x+=.1){await page.mouse.click(box.x+box.width*x,box.y+box.height*y);await page.waitForTimeout(120);}}
- await expect(page.locator('#air-cube')).toBeVisible();await expect(page.locator('#cube-layers button')).toHaveCount(6);await expect(page.locator('#cube-status')).toContainText('Giá trị lịch sử');
- const id=await page.locator('#cube-id').innerText();await page.click('#cube-collapse');await expect(page.locator('#cube-spacing')).toHaveValue('0');await page.click('#cube-explode');await expect(page.locator('#cube-spacing')).toHaveValue('100');
- await page.locator('#cube-layers button').nth(2).click();await expect(page.locator('#cube-layers button').nth(2)).toHaveAttribute('aria-pressed','true');
- await page.selectOption('#sel-year','2024');await expect(page.locator('#cube-id')).toHaveText(id);await expect(page.locator('#cube-layers button').nth(1)).toContainText('2024');
- await page.click('#mode-2d');await expect(page.locator('#cube-scene canvas')).toHaveCount(0);
+ const box=await canvas.boundingBox();for(let y=.35;y<.8 && !(await page.locator('#spatial-inspector').isVisible());y+=.1){for(let x=.35;x<.8 && !(await page.locator('#spatial-inspector').isVisible());x+=.1){await page.mouse.click(box.x+box.width*x,box.y+box.height*y);await page.waitForTimeout(120);}}
+ await expect(page.locator('#spatial-inspector')).toBeVisible();await expect(page.locator('#spatial-status')).toContainText('Dữ liệu lịch sử');
+ const id=await page.locator('#spatial-title').innerText();await page.locator('[data-tab="history"]').click();await expect(page.locator('#spatial-chart')).toBeVisible();
+ await page.locator('[data-tab="compare"]').click();await expect(page.locator('#spatial-content')).toContainText('2020');await page.selectOption('#sel-year','2024');await expect(page.locator('#spatial-title')).toHaveText(id);await expect(page.locator('#spatial-content')).toContainText('2024');
+ await expect(page.locator('#air-cube')).toHaveCount(0);await page.click('#mode-2d');await expect(page.locator('#spatial-inspector')).toBeHidden();
+});
+
+test('Chế độ 3D phẳng và sa bàn chuyển thực tế không lỗi',async({page})=>{
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto('/ban-do.html');await expect(page.locator('#print-map')).toBeEnabled();await page.click('#air3d-toggle');await expect(page.locator('#map-3d')).toHaveAttribute('data-feature-count','122');
+ await page.selectOption('#air3d-style','flat');await page.selectOption('#air3d-opacity','0.7');await page.selectOption('#air3d-style','model');await page.waitForTimeout(700);expect(errors).toEqual([]);await page.click('#mode-2d');
 });

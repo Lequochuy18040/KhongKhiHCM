@@ -1,0 +1,42 @@
+/* Shared green and white palette. Data scales retain their own colors. */
+body:not(.login-page) { background-color: #f6fbf6; --accent: #168743; --accent-wash: #e3f6e7; --rule: #d9e9dc; }
+body .site-header { background: #fff; border-bottom-color: #c6e5ce; }
+body .site-header .brand { color: #11823a; }
+body .site-header .nav a { color: #386b47; }
+body .site-header .nav a:hover { background: #eaf8ed; color: #087d30; }
+body .site-header .nav a.is-active { background: #dff4e4; color: #087d30; }
+body .site-header .scale-strip { background: linear-gradient(90deg, #0b8b36, #51be66 55%, #c0edc7); }
+body:not(.login-page) .page-head h1 { color: #176b37; }
+body:not(.login-page) .page-head .eyebrow { color: #4c915c; }
+body:not(.login-page) .section__head h2 { color: #24763f; }
+body:not(.login-page) .select:focus-visible, body:not(.login-page) .input:focus-visible { outline: 2px solid #42a85e; outline-offset: 2px; }
+body.overview .home-hero { background: #d6f0da; }
+body.overview .home-hero h1 { color: #185c30; }
+body.overview .home-title-place { color: #168441; }
+body.overview .home-hero__meta { background: #ffffffed; }
+body.overview .overview-map-link { color: #117b35; border-color: #77bb89; }
+body.overview .ind__value { color: #23653a; }
+body.overview .overview-research-strip b { color: #208441; }
+body.stats-page .filters { background: #e1f4e5; border-color: #cbe6d2; }
+body.stats-page #f-csv, body.compare-page #cmp-form > .btn { background: #198743; border-color: #198743; }
+body.stats-page #f-csv:hover, body.compare-page #cmp-form > .btn:hover { background: #106d33; }
+body.stats-page .monthly-table .monthly-mean { background: #eaf7ec; color: #18783b; }
+body.compare-page .filters { background: #edf8ef; border-color: #cce4d2; padding-left: 16px; padding-right: 16px; }
+body.compare-page .cmp-map__head { background: #f0f9f1; }
+body.methods-page .methods-nav a { color: #2c8248; }
+body.methods-page .formula { background: #e5f5e8; border-color: #79bc8b; }
+body.methods-page .formula__eq { color: #236d3c; }
+body.methods-page .steps li::before { color: #3c9b57; }
+body:not(.login-page) #view-admin .sysinfo { border-color: #cde5d3; }
+body:not(.login-page) #view-admin .sysinfo .v { color: #208340; }
+body:not(.login-page) #view-admin .btn:not(.btn--ghost) { background: #198743; border-color: #198743; }
+body:not(.login-page) #view-admin .drop { background: #e9f8ec; border-color: #8bc89b; }
+body.map-page .side__title { background: #e5f6e9; }
+body.map-page .param-opt.is-on { background: #dff3e4; border-left-color: #159343; color: #166d34; }
+body.map-page #btn-play { background: #198743; }
+body.map-page #btn-csv { background: #e6f6e9; color: #17773a; border-color: #b7dfc2; }
+body:not(.login-page) table.data th { background-color: #eaf6ec; color: #3b754a; }
+html body:not(.login-page) table thead th { background: #278348; color: #fff; border-color: #278348; font-weight: 600; }
+html body:not(.login-page) table thead th.sortable:hover,
+html body:not(.login-page) table thead th.sortable .arrow { color: #fff; }
+body:not(.login-page) .site-footer { background: #eff8f0; border-color: #d1e6d6; }

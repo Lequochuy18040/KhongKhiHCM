@@ -1,0 +1,10 @@
+node_modules/
+.env
+.env.bak
+*.md
+*.txt
+*.log
+screenshots/
+test-results/
+playwright-report/
+*.tmp

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>So sánh tháng, năm – Chất lượng không khí TP.HCM</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23f6f4ef'/%3E%3Crect x='2' y='11' width='3' height='3' fill='%234f9d69'/%3E%3Crect x='6.5' y='7' width='3' height='7' fill='%23eb9a3f'/%3E%3Crect x='11' y='3' width='3' height='11' fill='%23d6533c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/roboto.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="css/main.css">
+
+<link rel="stylesheet" href="css/mau-sac.css">
+<link rel="stylesheet" href="css/so-sanh.css?v=align-2">
+
+</head>
+<body class="compare-page">
+<header id="site-header"></header>
+
+<main class="wrap">
+  <div class="page-head">
+    <div class="eyebrow">So sánh không gian giữa hai thời điểm</div>
+    <h1 style="margin-top:8px" id="page-title">So sánh theo tháng và năm</h1>
+    <p class="lede">Chọn hai tháng bất kỳ ở cùng năm hoặc khác năm để đối chiếu. Chọn “Cả năm” để so sánh trung bình năm. Ba bản đồ dùng cùng vị trí và mức phóng to.</p>
+  </div>
+
+  <form class="filters" id="cmp-form">
+    <div class="field"><label for="f-param">Thông số</label><select id="f-param" class="select"></select></div>
+    <div class="field field--ky"><span class="field__label">Tháng / năm ban đầu</span><div class="ky-group"><select id="k1-year" class="select" aria-label="Năm ban đầu"></select><select id="k1-month" class="select" aria-label="Tháng ban đầu hoặc cả năm"></select></div></div>
+    <div class="field field--ky"><span class="field__label">Tháng / năm so sánh</span><div class="ky-group"><select id="k2-year" class="select" aria-label="Năm so sánh"></select><select id="k2-month" class="select" aria-label="Tháng so sánh hoặc cả năm"></select></div></div>
+    <button type="submit" class="btn"><i data-lucide="git-compare"></i>So sánh</button>
+  </form>
+  <div id="param-note" class="note" style="margin-top:14px"></div>
+
+  <section class="section" style="padding-top:24px">
+    <div class="cmp-maps">
+      <div class="cmp-map">
+        <div class="cmp-map__head"><b id="h1">Tháng / năm ban đầu</b><span id="m1">–</span></div>
+        <div id="map1" class="cmp-map__canvas"></div>
+        <div class="cmp-map__legend" id="lg1"></div>
+      </div>
+      <div class="cmp-map">
+        <div class="cmp-map__head"><b id="h2">Tháng / năm so sánh</b><span id="m2">–</span></div>
+        <div id="map2" class="cmp-map__canvas"></div>
+        <div class="cmp-map__legend" id="lg2"></div>
+      </div>
+      <div class="cmp-map">
+        <div class="cmp-map__head"><b>Chênh lệch</b><span id="m3">–</span></div>
+        <div id="map3" class="cmp-map__canvas"></div>
+        <div class="cmp-map__legend" id="lg3"></div>
+      </div>
+    </div>
+    <p class="compare-guide" id="compare-guide">Chênh lệch = giá trị thời gian so sánh − giá trị thời gian ban đầu. Giá trị dương là tăng, giá trị âm là giảm. Các khu vực thiếu dữ liệu có màu xám.</p>
+  </section>
+
+  <div class="chart-grid section">
+    <div class="fig">
+      <div class="fig__head"><h3>Chênh lệch theo quận, huyện</h3><span class="eyebrow">Bấm tiêu đề cột để sắp xếp</span></div>
+      <p class="small muted" id="table-unit"></p>
+      <div class="table-wrap">
+        <table class="data" id="diff-table">
+          <thead><tr>
+            <th class="sortable" data-k="ten">Quận, huyện<span class="arrow"></span></th>
+            <th class="sortable num" data-k="gia_tri_1">Ban đầu<span class="arrow"></span></th>
+            <th class="sortable num" data-k="gia_tri_2">So sánh<span class="arrow"></span></th>
+            <th class="sortable num" data-k="chenh_lech">Chênh<span class="arrow"></span></th>
+            <th class="sortable num" data-k="chenh_lech_pct">%<span class="arrow"></span></th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+    <figure class="fig" style="margin:0">
+      <div class="fig__head"><h3>Đối chiếu giá trị theo tháng / năm</h3><span class="eyebrow" id="bar-sub">–</span></div>
+      <div class="chart-box" id="bar-box" style="height:640px"><canvas id="c-bar"></canvas></div>
+    </figure>
+  </div>
+</main>
+
+<footer id="site-footer"></footer>
+
+<script src="vendor/lucide.min.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="vendor/chart.umd.min.js"></script>
+<script src="js/api.js"></script>
+<script src="js/common.js"></script>
+<script src="js/so-sanh.js"></script>
+</body>
+</html>

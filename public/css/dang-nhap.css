@@ -1,0 +1,39 @@
+/* Login remains centered and blends into the campus photograph. */
+body.login-page::before { background: radial-gradient(ellipse at center, rgba(247,252,246,.98) 0%, rgba(240,250,240,.95) 26%, rgba(233,247,235,.76) 49%, rgba(230,244,233,.18) 88%), url('../images/campus-1920.jpg') center / cover no-repeat; }
+body.login-page .site-header { background: #00a34b; border: 0; }
+body.login-page .site-header .brand, body.login-page .site-header .brand:hover, body.login-page .site-header .nav a { color: white; }
+body.login-page .site-header .nav a:hover, body.login-page .site-header .nav a.is-active, body.login-page .site-header .nav a:focus-visible { color: #fff200; background: transparent; }
+body.login-page .site-header .nav a.is-active::after { background: #fff200; }
+body.login-page .site-header .scale-strip { background: #008e41; height: 2px; }
+body.login-page .site-header .nav-toggle { color: white; border-color: #ffffff80; }
+body.login-page > main.wrap { padding-top: 28px; padding-bottom: 28px; }
+body.login-page .login { width: min(100%, 500px); padding: 10px 30px; }
+body.login-page .login-school { margin-bottom: 23px; padding-bottom: 20px; border-color: #cde2d2; }
+body.login-page .login-logo { width: 82px; height: 82px; padding: 4px; border-color: #cce3d2; box-shadow: 0 4px 16px #276c3b12; }
+body.login-page .login-school p { color: #568065; font-size: 10px; line-height: 1.9; letter-spacing: .035em; }
+body.login-page .login-school strong { color: #2a6940; font-weight: 600; }
+body.login-page .login-badge { font-size: clamp(19px, 4.5vw, 25px); font-weight: 600; color: #188540; gap: 9px; margin-bottom: 12px; line-height: 1.45; }
+body.login-page .login-badge svg { width: 21px; height: 21px; }
+body.login-page .login h1 { font-size: 22px; color: #234e31; font-weight: 500; letter-spacing: -.02em; }
+body.login-page .login-intro { font-size: 12px; color: #708977; margin-top: 8px; }
+body.login-page .login form { margin-top: 25px; gap: 17px; }
+body.login-page .login .field { gap: 7px; }
+body.login-page .login .field label { font-size: 12px; color: #42724f; }
+body.login-page .login .input { height: 50px; border: 1px solid #b6d3bf; background: #ffffffeb; border-radius: 6px; color: #285d3a; font-size: 14px; padding-left: 44px; }
+body.login-page .login .input:focus { background: #fff; border-color: #258c48; box-shadow: 0 0 0 3px #248f4812; }
+body.login-page .login .input::placeholder { color: #98ad9e; }
+body.login-page .login-input > svg { top: 16px; color: #76a182; }
+body.login-page .login-eye { top: 4px; color: #4f8d61; border-radius: 4px; }
+body.login-page .login .login-submit { height: 50px; border-radius: 6px; background: #168641; box-shadow: 0 4px 12px #1686411a; font-size: 14px; }
+body.login-page .login .login-submit:hover { background: #0f7034; }
+body.login-page .login .login-submit:disabled { opacity: .55; }
+body.login-page .login-help { margin-top: 22px; padding-top: 17px; font-size: 10px; color: #70917a; border-color: #cfe3d4; }
+body.login-page .login-back { margin-top: 18px; color: #3c7d50; font-size: 11px; }
+body.login-page .login-back:hover { color: #115e2d; }
+@media (max-width: 980px) { body.login-page .site-header .nav { background: #009747; } }
+@media (max-width: 640px) {
+ body.login-page .login { padding: 12px 8px; }
+ body.login-page .login-school p { font-size: 9px; }
+ body.login-page .login h1 { font-size: 21px; }
+ body.login-page::before { background: linear-gradient(180deg, rgba(243,251,243,.87), rgba(243,251,243,.95) 40%, rgba(233,247,235,.83)), url('../images/campus-1920.jpg') center / cover no-repeat; }
+}

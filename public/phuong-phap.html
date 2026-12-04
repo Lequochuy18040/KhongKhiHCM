@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dữ liệu và phương pháp – Chất lượng không khí TP.HCM</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23f6f4ef'/%3E%3Crect x='2' y='11' width='3' height='3' fill='%234f9d69'/%3E%3Crect x='6.5' y='7' width='3' height='7' fill='%23eb9a3f'/%3E%3Crect x='11' y='3' width='3' height='11' fill='%23d6533c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/roboto.css">
+<link rel="stylesheet" href="css/main.css">
+
+<link rel="stylesheet" href="css/mau-sac.css">
+<link rel="stylesheet" href="css/phuong-phap.css?v=methods-4">
+
+</head>
+<body class="methods-page">
+<header id="site-header"></header>
+
+<main class="wrap">
+  <div class="page-head">
+    <div class="eyebrow">Dữ liệu và phương pháp</div>
+    <h1 style="margin-top:8px">Dữ liệu và phương pháp tính toán</h1>
+    <p class="lede">Nguồn dữ liệu, cách tổng hợp theo tháng/năm và cách đọc bản đồ, thống kê, so sánh của hệ thống.</p>
+  </div>
+
+  <nav class="methods-nav" aria-label="Mục lục"><a href="#quy-trinh">Quy trình</a><a href="#nguon-du-lieu">Nguồn dữ liệu</a><a href="#cong-thuc">Công thức</a><a href="#phan-mau">Thang màu</a><a href="#tai-lieu">Tài liệu tham khảo</a></nav>
+  <section class="section" id="quy-trinh">
+    <div class="section__head"><h2>Quy trình thực hiện</h2><span class="eyebrow">8 bước</span></div>
+    <p class="fig-cap" id="data-scope">Đang tải phạm vi dữ liệu…</p>
+    <p class="fig-cap">Website sử dụng bảng thống kê đã nhập từ Excel và ranh giới GeoJSON. Bốn bước đầu mô tả khâu chuẩn bị ảnh nguồn; website không chạy lại Google Earth Engine hoặc mô hình hồi quy khi mở trang. Chưa có AOD đầu vào và nhật ký xử lý kèm theo để kiểm chứng các bước này cho từng bản ghi.</p>
+    <ol class="steps">
+      <li><h3>Thu thập dữ liệu</h3><p>Sentinel-5P L3 (NO₂, CO, SO₂, O₃), MODIS/MAIAC MCD19A2 (AOD) cho TP.HCM, 01/2020 – 12/2025.</p><span class="tool">Google Earth Engine</span></li>
+      <li><h3>Tiền xử lý và kiểm tra chất lượng</h3><p>Khi chuẩn bị ảnh nguồn, kiểm tra cờ chất lượng và mây theo từng sản phẩm; AOD MAIAC dùng hệ số 0,001. Điều kiện lọc cụ thể cần được ghi trong nhật ký xử lý nguồn.</p><span class="tool">QA band · cloud mask</span></li>
+      <li><h3>Trích xuất sản phẩm</h3><p>Lấy mật độ cột NO₂ tầng đối lưu, CO, SO₂, O₃ tổng cột và AOD ở hai bước sóng 0,47 và 0,55 µm.</p><span class="tool">ee.ImageCollection</span></li>
+      <li><h3>Ước tính PM2.5 và PM10</h3><p>Tham khảo công thức hồi quy với AOD trong cấu hình. Website đọc kết quả thống kê đã nhập, không tự tính lại PM từ ảnh.</p><span class="tool">Công thức nguồn dữ liệu</span></li>
+      <li><h3>Tổng hợp theo tháng, năm</h3><p>Đọc trung bình, min, max, ngày hợp lệ và tỷ lệ bao phủ theo quận/huyện. Trung bình năm lấy từ các tháng có dữ liệu; hiện chưa có số liệu ô lưới.</p><span class="tool">Thống kê theo quận/huyện</span></li>
+      <li><h3>Phân tích không gian – thời gian</h3><p>Xu hướng năm, chu kỳ mùa, xếp hạng quận và chênh lệch giữa các kỳ cho từng thông số riêng biệt.</p><span class="tool">Thống kê mô tả</span></li>
+      <li><h3>Cơ sở dữ liệu không gian</h3><p>Lưu ranh giới, lưới, siêu dữ liệu lớp và bảng thống kê trong PostgreSQL + PostGIS, truy vấn theo thông số, thời gian, vị trí.</p><span class="tool">PostGIS · EPSG:4326</span></li>
+      <li><h3>Tích hợp WebGIS</h3><p>API Node.js/Express cung cấp GeoJSON và chuỗi số liệu; Leaflet hiển thị bản đồ, Chart.js vẽ biểu đồ.</p><span class="tool">Express · Leaflet · Chart.js</span></li>
+    </ol>
+  </section>
+
+  <section class="section" id="nguon-du-lieu">
+    <div class="section__head"><h2>Nguồn dữ liệu</h2><span class="eyebrow" id="src-count">–</span></div>
+    <p class="fig-cap">Danh mục dưới đây được đọc từ phần quản trị. Số ảnh và trạng thái là thông tin đã khai báo cho lớp dữ liệu, không thay thế nhật ký xử lý ảnh.</p>
+    <div class="table-wrap">
+      <table class="data" id="src-table">
+        <thead><tr><th>Lớp dữ liệu</th><th>Vệ tinh</th><th>Sản phẩm GEE</th><th>Độ phân giải</th><th>Thời gian</th><th class="num">Số ảnh</th><th>Trạng thái</th></tr></thead>
+        <tbody><tr><td colspan="7"><div class="loading-line"></div></td></tr></tbody>
+      </table>
+    </div>
+    <div class="table-wrap" style="margin-top:28px">
+      <table class="data" id="param-table">
+        <thead><tr><th>Thông số</th><th>Đơn vị</th><th>Nguồn</th><th>Loại kết quả</th><th>Ý nghĩa</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section" id="cong-thuc">
+    <div class="section__head"><h2>Công thức ước tính và tổng hợp</h2></div>
+    <p class="fig-cap">Công thức PM dưới đây được ghi trong cấu hình nguồn. Dữ liệu đã nhập là kết quả thống kê; cần AOD đầu vào và mô hình gốc để kiểm định việc áp dụng công thức.</p>
+    <div class="two-col">
+      <div class="formula">
+        <div class="eyebrow">PM2.5 · công thức trong cấu hình nguồn</div>
+        <div class="formula__eq"><var>PM</var><sub>2.5</sub> = <span class="k">17,378</span> + <span class="k">37,450</span>·<var>AOD</var><sub>0.47</sub> + <span class="k">5,637</span>·<var>AOD</var><sub>0.55</sub></div>
+        <dl class="formula__vars">
+          <dt>PM<sub>2.5</sub></dt><dd>Nồng độ bụi mịn ước tính gần mặt đất, µg/m³</dd>
+          <dt>AOD<sub>0.47</sub></dt><dd>Độ dày quang học sol khí ở 0,47 µm, băng Optical_Depth_047 × 0,001</dd>
+          <dt>AOD<sub>0.55</sub></dt><dd>Độ dày quang học sol khí ở 0,55 µm, băng Optical_Depth_055 × 0,001</dd>
+        </dl>
+      </div>
+      <div class="formula">
+        <div class="eyebrow" style="color:var(--warn)">PM10 · ước tính từ AOD MODIS/MAIAC</div>
+        <div class="formula__eq"><var>PM</var><sub>10</sub> = <span class="k">323,29</span> × <var>AOD</var><sub>550</sub></div>
+        <dl class="formula__vars">
+          <dt>PM<sub>10</sub></dt><dd>Nồng độ bụi PM10 ước tính, µg/m³</dd>
+          <dt>AOD<sub>550</sub></dt><dd>Optical_Depth_055 × 0,001 của MODIS/MAIAC MCD19A2</dd>
+          <dt></dt><dd class="small">AOD đầu vào đã nhân hệ số 0,001. Cần kiểm định mô hình tại TP.HCM.</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+<section class="section" id="phan-mau">
+    <div class="table-wrap"><table class="data" id="scale-table"><thead><tr><th>Thông số</th><th>Thang màu và mốc giá trị</th><th>Cách đọc</th></tr></thead><tbody><tr><td colspan="3">Đang tải thang màu…</td></tr></tbody></table></div>
+  </section>
+
+<section class="section" id="tai-lieu">
+    <div class="section__head"><h2>Tài liệu tham khảo chính</h2></div>
+    <ol class="refs">
+      <li><span>[G1]</span><span><a href="https://developers.google.com/earth-engine/datasets/catalog/COPERNICUS_S5P_OFFL_L3_NO2" target="_blank" rel="noopener noreferrer">Earth Engine Data Catalog — Sentinel-5P OFFL NO₂</a>: mô tả sản phẩm và các băng mật độ cột.</span></li>
+      <li><span>[G2]</span><span><a href="https://developers.google.com/earth-engine/datasets/catalog/MODIS_061_MCD19A2_GRANULES" target="_blank" rel="noopener noreferrer">Earth Engine Data Catalog — MODIS/MAIAC MCD19A2.061</a>: AOD 0,47 / 0,55 µm, hệ số 0,001 và độ phân giải 1 km.</span></li>
+      <li><span>[G3]</span><span><a href="https://developers.google.com/earth-engine/datasets/catalog/FAO_GAUL_2015_level2" target="_blank" rel="noopener noreferrer">Earth Engine Data Catalog — FAO GAUL 2015 level 2</a>: bộ ranh giới dùng trong các file GeoJSON nguồn.</span></li>
+      <li><span>[1]</span><span>Lưu Thị Diệu Chinh, Hà Thị Hằng, Bùi Duy Quỳnh, “Ứng dụng dữ liệu Sentinel-5P TROPOMI trên nền tảng Google Earth Engine trong theo dõi ô nhiễm không khí tại thành phố Thái Nguyên,” Tạp chí Khoa học Công nghệ Xây dựng, 17(2V), 78–94, 2023.</span></li>
+      <li><span>[6]</span><span>P. H. D. Pham, D. K. Le, T. M. T. Nguyen, V. H. Phan, “Estimating PM2.5 mass concentration from MODIS AOD products in Ho Chi Minh City, Vietnam,” ICSCEA 2021, Lecture Notes in Civil Engineering, vol. 268, Springer, 579–588, 2023.</span></li>
+      <li><span>[7]</span><span>V. Q. Bao, T. T. Van, “An empirical relationship between PM2.5 and aerosol optical depth from MODIS satellite images for spatial simulation over Ho Chi Minh City,” Vietnam Journal of Science, Technology and Engineering, 63(4), 72–78, 2021.</span></li>
+      <li><span>[8]</span><span>V. M. Nguyen, D. L. Nguyen, T. T. H. Hoang, T. K. C. Luong, “Retrieval of PM2.5 concentrations using MODIS-derived aerosol optical depth in Ho Chi Minh City, Vietnam,” HNUE Journal of Science: Natural Sciences, 71(1), 158–172, 2026.</span></li>
+      <li><span>[11]</span><span>T. X. Ngo et al., “A daily and complete PM2.5 dataset derived from space observations for Vietnam from 2012 to 2020,” Science of the Total Environment, 857, 159537, 2023.</span></li>
+      <li><span>[16]</span><span>A. Lyapustin, Y. Wang, S. Korkin, D. Huang, “MODIS Collection 6 MAIAC algorithm,” Atmospheric Measurement Techniques, 11(10), 5741–5765, 2018.</span></li>
+      <li><span>[17]</span><span>L. M. Judd et al., “Evaluating Sentinel-5P TROPOMI tropospheric NO2 column densities with airborne and Pandora spectrometers near New York City and Long Island Sound,” Atmospheric Measurement Techniques, 13(11), 6113–6140, 2020.</span></li>
+      <li><span>[19]</span><span>N. Gorelick et al., “Google Earth Engine: Planetary-scale geospatial analysis for everyone,” Remote Sensing of Environment, 202, 18–27, 2017.</span></li>
+    </ol>
+  </section>
+</main>
+
+<footer id="site-footer"></footer>
+
+<script src="vendor/lucide.min.js"></script>
+<script src="js/api.js"></script>
+<script src="js/common.js"></script>
+<script src="js/phuong-phap.js"></script>
+</body>
+</html>

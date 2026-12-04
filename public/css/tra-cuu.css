@@ -1,0 +1,170 @@
+.lookup-page .site-header { background:#00a34b; border:0; }
+.lookup-page .site-header .brand,.lookup-page .site-header .nav a { color:#fff; }
+.lookup-page .site-header .nav a:hover,.lookup-page .site-header .nav a.is-active { color:#fff200; background:transparent; }
+.lookup-main { padding-bottom:72px; }
+.lookup-main .page-head { padding:40px 0 24px; }
+.lookup-main .page-head h1 { margin:8px 0; color:#176b37; }
+.lookup-main .page-head p,.lookup-heading p,.lookup-detail p { color:#718477; font-size:13px; }
+.location-search { padding:24px; border:1px solid #cfe5d5; background:#f0f8f2; }
+.location-copy { display:flex; gap:14px; align-items:flex-start; }
+.location-copy h2 { margin:0; color:#245f39; font-size:17px; }.location-copy p { margin:5px 0 0; color:#6b8071; font-size:13px; }
+.location-icon { display:grid; place-items:center; flex:0 0 40px; height:40px; color:#188442; background:#dcefe1; border-radius:4px; }.location-icon svg { width:21px; }
+.location-controls { display:flex; gap:8px; margin-top:18px; }.location-controls .input { flex:1; min-width:0; background:#fff; }.location-controls .btn:not(.btn--ghost) { background:#198743; color:white; border-color:#198743; }
+.location-hint { margin:10px 0 0; color:#758b7b; font-size:12px; }
+.sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+.lookup-filters { display:grid; grid-template-columns:2fr 1.2fr 1fr 1fr auto; gap:12px; align-items:end; background:white; border:1px solid #dce9df; padding:18px; margin-top:14px; }
+.lookup-filters .select { width:100%; background-color:#fff; }
+.lookup-filters .btn { min-height:40px; background:#198743; border-color:#198743; color:white; }
+.lookup-status { color:#587563; min-height:22px; font-size:13px; }
+.lookup-heading { display:flex; align-items:end; justify-content:space-between; gap:16px; margin:8px 0 18px; }
+.lookup-heading h2 { margin:5px 0; color:#236b3b; font-size:23px; }
+.lookup-heading p { margin:0; }
+.lookup-context { padding:12px 14px; color:#5a7663; background:#eff7f1; border-left:3px solid #76b787; font-size:12px; line-height:1.6; }
+.all-pollutants { margin:20px 0; }.pollutants-head { display:flex; justify-content:space-between; align-items:center; gap:12px; }.pollutants-head h3 { color:#2b6940; font-size:16px; margin:0; }.pollutants-head span,.pollutants-note { color:#788c7e; font-size:12px; }
+.pollutants-grid { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:10px; margin-top:12px; }.pollutant-card { text-align:left; padding:15px; background:#fff; border:1px solid #dbe9de; color:#315d40; cursor:pointer; }.pollutant-card[aria-pressed="true"] { border-color:#278847; box-shadow:inset 0 3px #278847; }.pollutant-card span,.pollutant-card small { display:block; font-size:11px; color:#718477; }.pollutant-card strong { display:block; margin:8px 0 4px; font-size:21px; color:#246c3d; }.pollutants-note { line-height:1.6; }
+.lookup-cards { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+.lookup-cards article { border:1px solid #dbe9de; background:white; padding:20px; min-width:0; }
+.lookup-cards span,.lookup-cards small { display:block; color:#718477; font-size:12px; }
+.lookup-cards strong { display:block; color:#198143; font-size:30px; margin:8px 0 2px; }
+.lookup-detail { margin-top:24px; padding:20px; background:#fff; border:1px solid #dbe9de; }
+.lookup-detail h3 { margin:0; color:#286c40; font-size:16px; }
+.lookup-detail table { width:100%; }.lookup-detail td,.lookup-detail th { white-space:nowrap; }
+.lookup-source { color:#718477; font-size:12px; line-height:1.7; }
+@media(max-width:850px){.lookup-filters{grid-template-columns:repeat(2,1fr)}.lookup-filters .btn{grid-column:1/-1}.lookup-cards{grid-template-columns:1fr 1fr}}
+@media(max-width:850px){.pollutants-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.lookup-filters,.lookup-cards{grid-template-columns:1fr}.lookup-heading{align-items:start;flex-direction:column}.location-controls{flex-direction:column}.pollutants-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* A compact reading layout aligned with the rest of the site. */
+.lookup-main { width: auto; max-width: none; margin: 0; padding-left: clamp(18px, 2vw, 36px); padding-right: clamp(18px, 2vw, 36px); }
+.lookup-main .page-head { padding: 35px 0 20px; border-bottom: 1px solid #dfeae1; }
+.lookup-main .page-head h1 { font-size: clamp(26px, 3vw, 34px); font-weight: 600; }
+.lookup-main .page-head p { max-width: 680px; line-height: 1.7; }
+.location-search { padding: 22px 0 16px; border: 0; background: transparent; }
+.location-copy { gap: 10px; align-items: center; }
+.location-copy h2 { font-size: 15px; }
+.location-copy p { font-size: 12px; }
+.location-icon { flex-basis: 32px; height: 32px; background: transparent; }
+.location-controls { margin-top: 12px; }
+.location-controls .input { max-width: 560px; height: 42px; border-color: #c8dace; }
+.location-controls .btn { min-height: 42px; }
+.location-hint { margin: 8px 0 0; }
+.lookup-filters { grid-template-columns: 1.35fr 1fr 1fr 1fr auto; gap: 12px; margin: 0; padding: 15px 0 20px; border: 0; border-bottom: 1px solid #dfeae1; background: transparent; }
+.lookup-status:empty { display: none; }
+.lookup-heading { margin-top: 30px; }
+.lookup-context { padding: 0; margin: 12px 0 22px; border: 0; background: transparent; color: #74877a; }
+.all-pollutants { margin: 0 0 24px; border-top: 1px solid #dce9df; }
+.pollutants-head { padding-top: 16px; }
+.pollutants-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 0 22px; margin-top: 10px; }
+.pollutant-card { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 2px 8px; padding: 13px 2px; border: 0; border-bottom: 1px solid #e3ede5; background: transparent; }
+.pollutant-card span { color: #416a4e; font-size: 12px; }
+.pollutant-card strong { grid-row: span 2; margin: 0; color: #286b40; font-size: 19px; }
+.pollutant-card small { font-size: 10px; }
+.pollutant-card[aria-pressed="true"] { box-shadow: none; border-bottom: 2px solid #278847; }
+.pollutant-card:hover { background: #edf7ef; }
+.pollutants-note { margin: 9px 0 0; }
+.lookup-cards { gap: 0; border-top: 1px solid #dce9df; border-bottom: 1px solid #dce9df; }
+.lookup-cards article { padding: 16px 18px; border: 0; border-right: 1px solid #e1ebe3; background: transparent; }
+.lookup-cards article:first-child { padding-left: 0; }.lookup-cards article:last-child { border-right: 0; }
+.lookup-cards strong { font-size: 24px; }
+.lookup-detail { padding: 20px 0 0; border: 0; background: transparent; }
+@media(max-width:850px){.lookup-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.pollutants-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.lookup-filters,.lookup-cards{grid-template-columns:1fr}.lookup-cards article{padding:12px 0;border-right:0;border-bottom:1px solid #e1ebe3}.location-controls .input{max-width:none}.pollutants-grid{gap:0 12px}}
+/* Summary indicators */
+.pollutants-grid { grid-template-columns: repeat(6,minmax(0,1fr)); gap:0; border:1px solid #cbe0d0; border-top:3px solid #27954a; background:#f1f8f3; }
+.pollutant-card { display:block; min-width:0; padding:16px 14px; border:0; border-right:1px solid #d7e8dc; background:transparent; }
+.pollutant-card:last-child { border-right:0; }
+.pollutant-card[aria-pressed="true"] { background:#e5f3e9; border-bottom:0; box-shadow:inset 0 -3px #278847; }
+.pollutant-card:hover { background:#e7f4ea; }
+.pollutant-card .pollutant-head { display:flex; justify-content:space-between; gap:5px; align-items:center; color:#2b6540; font-size:13px; }
+.pollutant-card .pollutant-head small { background:#dcefe1; padding:2px 4px; white-space:nowrap; }
+.pollutant-card .pollutant-reading { display:flex; align-items:baseline; gap:4px; margin-top:14px; white-space:nowrap; font-size:10px; }
+.pollutant-card .pollutant-reading strong { margin:0; font-size:28px; }
+.pollutant-card .pollutant-change { min-height:28px; padding-top:6px; color:#9a6848; font-size:10px; }
+.pollutant-card .pollutant-scale { position:relative; height:4px; margin:4px 0 14px; }
+.pollutant-scale i { position:absolute; top:-4px; width:2px; height:12px; background:#203e2b; }
+.pollutant-card .pollutant-detail { border-top:1px solid #d3e5d8; padding-top:9px; }
+.pollutant-card .pollutant-detail span { display:flex; justify-content:space-between; gap:6px; padding:3px 0; color:#71877a; font-size:10px; }
+.pollutant-detail b { color:#496a53; font-weight:500; text-align:right; }
+.lookup-trend { margin-top:24px; padding:20px; background:#fff; border:1px solid #dbe9de; }
+.lookup-trend h3 { margin:0; color:#286c40; font-size:16px; }.lookup-trend p { color:#718477; font-size:12px; }.lookup-trend-chart { position:relative; height:250px; }
+@media(max-width:1000px){.pollutants-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.pollutant-card:nth-child(3){border-right:0}.pollutant-card:nth-child(-n+3){border-bottom:1px solid #d7e8dc}}
+@media(max-width:560px){.pollutants-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pollutant-card:nth-child(n){border-right:1px solid #d7e8dc;border-bottom:1px solid #d7e8dc}.pollutant-card:nth-child(2n){border-right:0}}
+
+/* Đồng bộ nhịp chữ, bộ lọc và khung nội dung với trang Thống kê. */
+.lookup-page { --paper:#f7f9f6; --surface:#fff; --ink:#244532; --ink-2:#506257; --rule:#dce5dd; --accent:#287b45; background:var(--paper); }
+.lookup-page .lookup-main { padding-left:clamp(18px,3vw,56px); padding-right:clamp(18px,3vw,56px); }
+.lookup-page .page-head { padding:32px 0 25px; border:0; }
+.lookup-page .page-head h1 { font-size:clamp(28px,3vw,38px); letter-spacing:-.03em; }
+.lookup-page .page-head p { max-width:950px; line-height:1.85; }
+.lookup-page .location-search { padding:20px; border:1px solid #d6e8da; border-radius:6px 6px 0 0; background:#eaf6ed; }
+.lookup-page .location-icon { background:#d9efdf; border-radius:4px; }
+.lookup-page .lookup-filters { margin:0; padding:16px 20px 20px; border:1px solid #d6e8da; border-top:1px solid #dcebe0; border-radius:0 0 6px 6px; background:#eaf6ed; gap:16px; }
+.lookup-page .field label { color:#486451; font-size:11px; font-weight:500; }
+.lookup-page .select,.lookup-page .location-controls .input { min-height:40px; border:1px solid #bdcfc1; border-radius:5px; background-color:#fff; color:#304e39; font-size:13px; }
+.lookup-page .location-controls .btn,.lookup-page .lookup-filters .btn { border-radius:4px; font-size:12px; }
+.lookup-page .lookup-heading { margin:32px 0 14px; align-items:center; }
+.lookup-page .lookup-heading h2 { font-size:22px; }
+.lookup-page .lookup-context { padding:4px 12px; border-left:2px solid #aac7b1; line-height:1.8; }
+.lookup-page .all-pollutants { border-top:0; margin:24px 0; }
+.lookup-page .pollutants-head h3,.lookup-page .lookup-detail h3,.lookup-page .lookup-trend h3 { font-size:15px; font-weight:600; }
+.lookup-page .pollutants-grid { margin-top:14px; border-radius:5px; overflow:hidden; }
+.lookup-page .lookup-cards { margin-top:24px; background:#fff; border:1px solid #e5ebe5; border-radius:8px; }
+.lookup-page .lookup-cards article,.lookup-page .lookup-cards article:first-child { padding:18px 24px; }
+.lookup-page .lookup-trend,.lookup-page .lookup-detail { padding:22px 24px 18px; background:#fff; border:1px solid #e5ebe5; border-radius:8px; }
+.lookup-page .lookup-trend-chart { height:260px; }
+.lookup-page table.data { font-size:13px; font-variant-numeric:tabular-nums; }
+.lookup-page table.data th { padding:12px; color:#5e7565; background:#f0f5f0; font-size:11px; font-weight:500; }
+.lookup-page table.data td { padding:12px; border-color:#e7ece7; }
+.lookup-page table.data tbody tr:hover { background:#f2f7f2; }
+@media(max-width:640px){.lookup-page .location-search,.lookup-page .lookup-filters{padding:14px}.lookup-page .lookup-trend,.lookup-page .lookup-detail{padding:16px 14px}.lookup-page .lookup-cards article,.lookup-page .lookup-cards article:first-child{padding:14px}}
+
+.lookup-page .lookup-filters { display:block; padding:22px 24px; background:#fff; border:1px solid #d9e8dc; border-radius:6px; }
+.lookup-form-heading { display:flex; align-items:center; justify-content:space-between; gap:16px; padding-bottom:17px; border-bottom:1px solid #e6eee8; }
+.lookup-form-heading h2 { margin:0; color:#25643c; font-size:16px; font-weight:600; }
+.lookup-form-heading p { margin:5px 0 0; color:#788c7e; font-size:12px; }
+.lookup-form-heading .btn { flex-shrink:0; min-height:38px; background:#fff; color:#317249; border-color:#c9dfcf; }
+.lookup-form-heading .btn svg { width:15px; height:15px; }
+.lookup-form-location { padding:18px 0 16px; }
+.lookup-form-location > label { display:block; margin-bottom:7px; color:#486451; font-size:11px; font-weight:500; }
+.lookup-search-row { display:flex; gap:8px; max-width:740px; }
+.lookup-page .lookup-search-row .input { flex:1; min-width:0; height:40px; border:1px solid #bdcfc1; border-radius:5px; background:#fff; font-size:13px; }
+.lookup-page .lookup-search-row .btn { flex-shrink:0; min-height:40px; background:#f4f9f5; color:#317249; border-color:#c9dfcf; }
+.lookup-form-fields { display:grid; grid-template-columns:1.4fr 1fr .8fr .8fr auto; gap:14px; align-items:end; padding-top:17px; border-top:1px solid #e6eee8; }
+.lookup-form-fields .btn { min-height:40px; }
+@media(max-width:850px){.lookup-form-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.lookup-form-fields .btn{grid-column:1/-1}}
+@media(max-width:520px){.lookup-page .lookup-filters{padding:16px}.lookup-form-heading{align-items:flex-start;flex-direction:column}.lookup-search-row{flex-direction:column}.lookup-form-fields{grid-template-columns:1fr}}
+
+.lookup-page .lookup-filters { padding:18px 20px; background:#edf4ee; border:1px solid #e1eae2; border-radius:4px; }
+.lookup-form-location { padding:0 0 16px; }
+.lookup-search-row { max-width:none; }
+.lookup-page .lookup-search-row .input { max-width:480px; }
+.lookup-page .lookup-search-row .btn { background:#fff; }
+.lookup-page .lookup-search-row .btn svg { width:15px; height:15px; }
+.lookup-form-fields { padding-top:16px; border-color:#dce8de; }
+.location-hint:empty { display:none; }
+@media(max-width:520px){.lookup-page .lookup-filters{padding:14px}.lookup-search-row{flex-direction:column}.lookup-page .lookup-search-row .input{max-width:none}}
+.lookup-detail-head { display:flex; justify-content:space-between; align-items:start; gap:12px; }
+.lookup-table-unit { color:#66816d; background:#eef7f0; padding:5px 9px; font-size:11px; white-space:nowrap; }
+.lookup-summary { display:flex; gap:0; margin:16px 0; background:#f5faf6; border:1px solid #e3eee6; }
+.lookup-summary:empty { display:none; }
+.lookup-summary > div { flex:1; min-width:0; padding:12px 16px; border-right:1px solid #e3eee6; }
+.lookup-summary > div:last-child { border:0; }
+.lookup-summary span,.lookup-summary em { display:block; color:#789080; font-size:11px; font-style:normal; }
+.lookup-summary strong { display:block; margin:5px 0; color:#246a3c; font-size:20px; font-weight:600; }
+.lookup-summary strong small { font-size:10px; font-weight:400; }
+.lookup-page .lookup-detail table.data th:not(:first-child),.lookup-page .lookup-detail table.data td:not(:first-child) { text-align:right; }
+.lookup-page .lookup-detail table.data thead th { background:#278348; color:#fff; border-color:#278348; font-weight:600; }
+.lookup-page .lookup-detail table.data td { font-variant-numeric:tabular-nums; }
+.lookup-page .lookup-detail table.data tbody tr:nth-child(even) { background:#f8fbf8; }
+.lookup-page .lookup-detail table.data td.lookup-mean { color:#23743f; font-weight:600; }
+.lookup-row-tag { display:inline-block; margin-left:5px; padding:2px 5px; color:#9a633c; background:#faf1e6; font-size:10px; font-weight:400; }
+.lookup-row-tag.low { color:#43795a; background:#eaf5ed; }
+@media(max-width:600px){.lookup-summary{flex-direction:column}.lookup-summary > div{border-right:0;border-bottom:1px solid #e3eee6}.lookup-detail-head{flex-wrap:wrap}}
+.lookup-page .lookup-main { padding-bottom:24px; }
+.lookup-page .site-footer { margin-top:0; }
+.location-preview { margin-top:16px; padding:16px; background:#fff; border:1px solid #d9e8dc; border-radius:4px; }
+.location-preview[hidden] { display:none; }
+.location-preview-head { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:12px; }
+.location-preview-head h2 { margin:0; color:#286c40; font-size:15px; }.location-preview-head p,.location-map-note { margin:5px 0 0; color:#718477; font-size:12px; line-height:1.6; }
+.location-map { height:300px; background:#edf3ee; z-index:0; }
+@media(max-width:600px){.location-preview-head{align-items:flex-start;flex-direction:column}.location-map{height:240px}}

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tra cứu chất lượng không khí TP.HCM</title>
+<link rel="stylesheet" href="css/roboto.css">
+<link rel="stylesheet" href="css/main.css"><link rel="stylesheet" href="css/mau-sac.css"><link rel="stylesheet" href="css/tra-cuu.css">
+</head><body class="lookup-page"><header id="site-header"></header>
+<main class="wrap lookup-main">
+  <div class="page-head"><div class="eyebrow">KHÔNG KHÍ NƠI BẠN SỐNG</div><h1>Tra cứu nơi bạn sinh sống</h1><p>Tìm quận, huyện hoặc dùng vị trí hiện tại để xem dữ liệu chất lượng không khí tại khu vực của bạn.</p></div>
+  <form id="lookup-form" class="lookup-filters">
+    <div class="lookup-form-location"><label for="location-input">Tìm quận, huyện</label><div class="lookup-search-row"><input id="location-input" class="input" list="location-list" autocomplete="off" placeholder="Nhập tên quận, huyện"><datalist id="location-list"></datalist><button type="button" id="location-find" class="btn btn--ghost">Chọn</button><button type="button" id="location-current" class="btn btn--ghost"><i data-lucide="locate-fixed"></i> Vị trí hiện tại</button></div><p class="location-hint" id="location-hint" role="status" aria-live="polite"></p></div>
+    <div class="lookup-form-fields"><div class="field"><label for="lookup-area">Khu vực</label><select id="lookup-area" class="select" required></select></div>
+    <div class="field"><label for="lookup-param">Thông số</label><select id="lookup-param" class="select" required></select></div>
+    <div class="field"><label for="lookup-year">Năm</label><select id="lookup-year" class="select"></select></div>
+    <div class="field"><label for="lookup-month">Thời gian</label><select id="lookup-month" class="select"></select></div>
+    <button class="btn" type="submit">Tra cứu</button><button class="btn btn--ghost" type="button" id="lookup-reset">Xóa bộ lọc</button></div>
+  </form>
+  <p id="lookup-status" class="lookup-status" role="status" aria-live="polite"></p>
+  <section id="lookup-results" hidden>
+    <div class="lookup-heading"><div><span class="eyebrow">KẾT QUẢ TẠI KHU VỰC</span><h2 id="lookup-title"></h2><p id="lookup-period"></p></div><a id="lookup-map" class="btn btn--ghost" href="ban-do.html">Xem trên bản đồ</a></div>
+    <p class="lookup-context">Số liệu là trung bình theo quận, huyện và giai đoạn đã chọn; không phải chỉ số đo trực tiếp tại nhà hoặc dữ liệu theo thời gian thực.</p>
+    <section class="all-pollutants"><div class="pollutants-head"><h3>Các thông số tại khu vực</h3><span id="all-period"></span></div><div id="all-values" class="pollutants-grid"></div></section>
+    <section class="lookup-trend"><div class="pollutants-head"><div><h3>Biến động theo tháng</h3><p id="trend-note"></p></div></div><div class="lookup-trend-chart"><canvas id="lookup-chart" role="img" aria-label="Biểu đồ giá trị trung bình theo tháng"></canvas></div><p id="trend-scale-note" class="trend-scale-note"></p></section>
+    <div class="lookup-detail"><div class="lookup-detail-head"><div><h3>Chi tiết theo tháng</h3><p id="lookup-detail-note"></p></div><span id="lookup-table-unit" class="lookup-table-unit"></span></div><div class="table-wrap"><table class="data"><thead><tr><th>Tháng</th><th>Trung bình</th><th>Nhỏ nhất</th><th>Lớn nhất</th><th>Ngày hợp lệ</th><th>Bao phủ</th></tr></thead><tbody id="lookup-rows"></tbody></table></div></div>
+  </section>
+</main><footer id="site-footer"></footer><script src="vendor/lucide.min.js"></script><script src="vendor/chart.umd.min.js"></script><script src="js/api.js"></script><script src="js/common.js"></script><script src="js/tra-cuu.js?v=vi-tri-5"></script></body></html>

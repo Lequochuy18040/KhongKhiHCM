@@ -1,0 +1,116 @@
+/* Unified overview layout and typography */
+body.overview{font-family:'Roboto',Arial,sans-serif;color:#193b2f;background:#f5f8f5;line-height:1.6}
+body.overview button,body.overview select{font-family:inherit}
+body.overview main.editorial-home{width:min(92%,1440px);padding:24px 0 56px}
+body.overview .portal-hero{grid-template-columns:minmax(0,1.75fr) minmax(330px,1fr);gap:18px;height:340px}
+body.overview .portal-slide,body.overview .gauge-panel,body.overview .portal-panel,body.overview .quick-panel,body.overview .webgis-banner{border-radius:14px}
+body.overview .slide-copy{top:50%;left:8%;max-width:70%;transform:translateY(-50%)}
+body.overview .slide-copy h1{font-size:clamp(26px,2.6vw,38px);line-height:1.22;letter-spacing:-.03em;margin:16px 0 10px}
+body.overview .slide-copy p{max-width:540px;font-size:14px;line-height:1.7;margin:0 0 18px}
+body.overview .slide-copy a,body.overview .webgis-banner span{transition:background .2s ease,transform .2s ease}
+body.overview .slide-copy a:hover,body.overview .webgis-banner:hover span{background:#fff;transform:translateY(-2px)}
+body.overview .hero-side{gap:12px;grid-template-rows:1fr 1fr}
+body.overview .gauge-panel,body.overview .portal-panel,body.overview .quick-panel{padding:20px;border:1px solid #dce9df;box-shadow:0 5px 20px rgba(25,65,42,.04)}
+body.overview .gauge-panel h2,body.overview .panel-heading h2,body.overview .quick-panel h2{font-size:15px;line-height:1.45;letter-spacing:0}
+body.overview .gauge-layout{justify-content:space-evenly;gap:12px}
+body.overview .gauge-note{color:#647b6b}
+body.overview .webgis-banner{padding:20px;gap:12px}
+body.overview .webgis-banner h2{font-size:20px}
+body.overview .portal-content{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(220px,.55fr);gap:16px;margin-top:20px;align-items:stretch}
+body.overview .portal-content>*{min-width:0}
+body.overview .panel-heading{gap:12px;align-items:flex-start;margin-bottom:16px}
+body.overview .panel-heading a{flex-shrink:0;font-size:11px}
+body.overview .research-grid,body.overview .dust-grid{gap:12px}
+body.overview .research-feature{min-height:190px;padding:18px;line-height:1.5}
+body.overview .research-feature span{margin-top:5px}
+body.overview .research-list{gap:10px}
+body.overview .research-list a{align-items:center;font-size:12px;line-height:1.5}
+body.overview .research-list img{flex-shrink:0}
+body.overview .dust-grid a,body.overview .method-grid a,body.overview .link-grid a,body.overview .quick-panel a,body.overview .explore-cards a{transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+body.overview .dust-grid a:hover,body.overview .method-grid a:hover,body.overview .link-grid a:hover,body.overview .quick-panel a:hover,body.overview .explore-cards a:hover{transform:translateY(-3px);border-color:#a9d2b3;box-shadow:0 8px 18px rgba(25,65,42,.09)}
+body.overview .dust-grid img{height:110px;object-fit:cover}
+body.overview .dust-grid b,body.overview .dust-grid span{padding:8px 12px 0;line-height:1.5}
+body.overview .dust-grid span{padding-bottom:12px;font-size:11px;color:#607569}
+body.overview .quick-panel{background:#edf7ee}
+body.overview .quick-panel a{padding:12px;line-height:1.5}
+body.overview .satellite-content{align-items:center;line-height:1.6}
+body.overview .satellite-content img{height:110px}
+body.overview .link-grid,body.overview .method-grid{gap:12px}
+body.overview .link-grid a{line-height:1.45;padding-bottom:10px}
+body.overview .link-grid img{height:75px;margin-bottom:8px}
+body.overview .methods{margin-top:16px}
+body.overview .method-grid a{display:flex;align-items:center;gap:12px;padding:14px;line-height:1.5}
+body.overview .method-grid img{flex-shrink:0}
+body.overview .method-grid span{color:#607569;line-height:1.5}
+body.overview .analysis-intro{padding:64px 0 24px}
+body.overview .analysis-intro h2{line-height:1.2}
+body.overview .analysis-highlights{gap:16px;margin-bottom:20px}
+body.overview .analysis-highlights article{padding:22px 24px}
+body.overview .editorial-columns{display:grid;grid-template-columns:1fr 1fr;grid-template-areas:'metrics metrics' 'map trend';gap:16px}
+body.overview .editorial-indicators{grid-area:metrics;margin:0 0 4px}
+body.overview .editorial-columns .editorial-feature{grid-area:map}
+body.overview .editorial-columns .editorial-trend-main{grid-area:trend}
+body.overview .overview-section-head{margin-bottom:12px}
+body.overview .overview-section-head h2{text-transform:none;font-size:18px}
+body.overview .indicators{gap:12px}
+body.overview .ind:nth-child(n){padding:18px;min-height:110px}
+body.overview .editorial-feature,body.overview .editorial-trend-main,body.overview .overview-extra-charts>.fig,body.overview .analysis-guide,body.overview .analysis-explore{padding:24px}
+body.overview .fig-cap{font-size:11px;line-height:1.7;color:#657a6c}
+body.overview a:focus-visible,body.overview button:focus-visible,body.overview select:focus-visible{outline:3px solid #50a975;outline-offset:3px}
+@media(max-width:1100px){body.overview .portal-content{grid-template-columns:1fr 1fr}body.overview .quick-panel{grid-column:1/-1;grid-row:auto}body.overview .indicators{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:980px){body.overview .portal-hero{height:auto;grid-template-columns:1fr}body.overview .portal-slide{height:320px}body.overview .hero-side{grid-template-columns:1fr 1fr;grid-template-rows:minmax(170px,auto)}body.overview .editorial-columns{grid-template-columns:1fr;grid-template-areas:'metrics' 'map' 'trend'}body.overview .editorial-columns .editorial-feature{grid-area:map}body.overview .editorial-columns .editorial-trend-main{grid-area:trend}}
+@media(max-width:700px){body.overview main.editorial-home{width:calc(100% - 32px);padding-top:16px}body.overview .portal-slide{height:300px}body.overview .slide-copy{left:12%;max-width:76%}body.overview .slide-copy h1{font-size:25px}body.overview .slide-copy p{font-size:12px}body.overview .hero-side{grid-template-columns:1fr;grid-template-rows:auto;gap:12px;margin-top:12px}body.overview .gauge-panel{min-height:160px}body.overview .webgis-banner{min-height:145px}body.overview .portal-content{grid-template-columns:1fr}body.overview .quick-panel{grid-column:auto}body.overview .link-grid,body.overview .method-grid{grid-template-columns:repeat(2,minmax(0,1fr))}body.overview .indicators{grid-template-columns:repeat(2,minmax(0,1fr))}body.overview .analysis-intro{padding-top:42px}body.overview .analysis-highlights{grid-template-columns:1fr}body.overview .editorial-feature,body.overview .editorial-trend-main,body.overview .overview-extra-charts>.fig,body.overview .analysis-guide,body.overview .analysis-explore{padding:18px}body.overview .method-grid a{flex-direction:column;align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){body.overview *,body.overview *::before,body.overview *::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* Typography: consistent hierarchy and comfortable reading across the overview. */
+body.overview { font-size: 14px; font-weight: 400; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+body.overview h1, body.overview h2, body.overview h3, body.overview p { overflow-wrap: break-word; }
+body.overview h1, body.overview h2, body.overview h3 { letter-spacing: -.025em; }
+body.overview .portal-brand small { font-size: 11px; line-height: 1.5; letter-spacing: .055em; font-weight: 600; }
+body.overview .portal-brand strong { margin-top: 3px; font-size: 18px; line-height: 1.3; letter-spacing: -.015em; font-weight: 700; }
+body.overview .portal-clock { font-size: 11px; line-height: 1.5; }
+body.overview .portal-clock strong { font-size: 15px; line-height: 1.35; }
+body.overview .site-header .nav a { font-size: 13px; line-height: 1.4; font-weight: 600 !important; }
+body.overview .slide-copy > span { display: inline-block; font-size: 10px; line-height: 1.4; letter-spacing: .055em; }
+body.overview .slide-copy h1 { max-width: 720px; font-size: clamp(26px, 2.35vw, 36px); font-weight: 700; line-height: 1.25; letter-spacing: -.035em; text-wrap: balance; }
+body.overview .slide-copy p { font-size: 13px; line-height: 1.75; font-weight: 400; }
+body.overview .slide-copy a, body.overview .webgis-banner span { font-size: 12px; line-height: 1.4; font-weight: 600; }
+body.overview .gauge-panel h2, body.overview .panel-heading h2, body.overview .quick-panel h2 { font-size: 15px; line-height: 1.45; font-weight: 600; letter-spacing: -.015em; }
+body.overview .gauge-layout { font-size: 11px; line-height: 1.55; }
+body.overview .gauge-layout b { font-size: 12px; font-weight: 600; }
+body.overview .gauge-layout p { margin: 3px 0; line-height: 1.5; }
+body.overview .gauge-layout label { display: block; margin-top: 5px; line-height: 1.4; }
+body.overview .gauge-layout select { font-size: 12px; }
+body.overview .gauge-note { margin: 5px 0 0; font-size: 10px; line-height: 1.5; }
+body.overview .webgis-banner h2 { font-size: 20px; line-height: 1.3; font-weight: 700; }
+body.overview .webgis-banner p { font-size: 12px; line-height: 1.6; margin: 5px 0 10px; font-weight: 400; }
+body.overview #portal-indicators { margin-top: 26px; }
+body.overview .overview-section-head { align-items: baseline; gap: 8px 14px; margin-bottom: 14px; }
+body.overview .overview-section-head h2 { font-size: 18px; line-height: 1.4; font-weight: 600; }
+body.overview #indicator-period { font-size: 11px; line-height: 1.5; }
+body.overview .ind:nth-child(n) { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+body.overview .ind__head { display: flex; align-items: center; gap: 7px; min-height: 24px; }
+body.overview .ind__name { font-size: 14px; line-height: 1.4; font-weight: 600; }
+body.overview .ind__tag { margin-left: auto; padding: 3px 6px; border-radius: 4px; font-family: inherit; font-size: 10px; line-height: 1.3; font-weight: 500; }
+body.overview .ind__value { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px; margin: 12px 0 8px; font-size: 29px; line-height: 1.15; letter-spacing: -.035em; font-variant-numeric: tabular-nums; }
+body.overview .ind__unit { margin: 0; font-family: inherit; font-size: 10px; line-height: 1.4; letter-spacing: 0; }
+body.overview .ind-year { font-size: 11px; line-height: 1.5; color: #61796b; }
+body.overview .ind__delta { margin-top: 4px; font-family: inherit; font-size: 10px; line-height: 1.5; font-weight: 500; }
+body.overview .panel-heading a { font-size: 11px; line-height: 1.5; font-weight: 600; }
+body.overview .research-feature strong { font-size: 15px; line-height: 1.45; font-weight: 600; }
+body.overview .research-feature span { font-size: 11px; line-height: 1.55; }
+body.overview .research-list a, body.overview .dust-grid b, body.overview .satellite-content b, body.overview .method-grid b { font-size: 12px; line-height: 1.55; font-weight: 600; }
+body.overview .dust-grid span, body.overview .satellite-content p, body.overview .method-grid span { font-size: 11px; line-height: 1.65; }
+body.overview .quick-panel a, body.overview .link-grid a { font-size: 12px; line-height: 1.5; font-weight: 600; }
+body.overview .analysis-intro p, body.overview .analysis-explore > p, body.overview .analysis-highlights p, body.overview #guide-panel p { line-height: 1.7; }
+body.overview .analysis-eyebrow { line-height: 1.5; letter-spacing: .1em; }
+body.overview .analysis-knowledge h2, body.overview .annual-table-heading h3 { line-height: 1.4; font-weight: 600; }
+@media (max-width: 700px) {
+  body.overview .portal-brand small { font-size: 9px; }
+  body.overview .portal-brand strong { font-size: 12px; line-height: 1.3; }
+  body.overview .slide-copy h1 { font-size: 25px; line-height: 1.25; }
+  body.overview .slide-copy p { font-size: 12px; line-height: 1.6; }
+  body.overview .ind:nth-child(n) { padding: 15px 13px; }
+  body.overview .ind__value { font-size: 25px; }
+  body.overview .overview-section-head h2 { font-size: 16px; }
+}

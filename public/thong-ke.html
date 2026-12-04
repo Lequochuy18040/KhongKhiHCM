@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thống kê – Chất lượng không khí TP.HCM</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23f6f4ef'/%3E%3Crect x='2' y='11' width='3' height='3' fill='%234f9d69'/%3E%3Crect x='6.5' y='7' width='3' height='7' fill='%23eb9a3f'/%3E%3Crect x='11' y='3' width='3' height='11' fill='%23d6533c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/roboto.css">
+<link rel="stylesheet" href="css/main.css">
+
+<link rel="stylesheet" href="css/mau-sac.css">
+<link rel="stylesheet" href="css/thong-ke.css?v=stats-3">
+
+</head>
+<body class="stats-page">
+<header id="site-header"></header>
+
+<main class="wrap">
+  <div class="page-head">
+    <div class="eyebrow">Thống kê theo thời gian và khu vực</div>
+    <h1 style="margin-top:8px" id="page-title">Thống kê</h1>
+    <p class="lede">Chuỗi giá trị trung bình tháng, trung bình năm, chu kỳ mùa và mức độ đầy đủ của dữ liệu cho từng thông số, toàn thành phố hoặc từng quận, huyện.</p>
+  </div>
+
+  <div class="filters">
+    <div class="field"><label for="f-param">Thông số</label><select id="f-param" class="select"></select></div>
+    <div class="field"><label for="f-quan">Khu vực</label><select id="f-quan" class="select"><option value="">Toàn thành phố</option></select></div>
+    <div class="field"><label for="f-year">Năm (số liệu, xếp hạng, bao phủ)</label><select id="f-year" class="select"></select></div>
+    <div class="field"><label for="f-month">Tháng (xếp hạng)</label><select id="f-month" class="select"></select></div>
+    <a id="f-csv" class="btn btn--ghost" href="#" download><i data-lucide="download"></i>Tải CSV</a>
+  </div>
+  <div id="param-note" class="note" style="margin-top:14px"></div>
+
+  <div class="chart-grid section">
+    <figure class="fig" style="margin:0">
+      <div class="fig__head"><h3>Trung bình năm</h3><span class="eyebrow" id="yr-sub">–</span></div>
+      <div class="chart-box" style="height:260px"><canvas id="c-year" aria-label="Giá trị trung bình năm"></canvas></div>
+      <figcaption class="fig-cap">Cột theo thang màu của thông số; viền đậm đánh dấu năm đang chọn. Vạch mảnh thể hiện khoảng thấp nhất – cao nhất trong dữ liệu năm.</figcaption>
+    </figure>
+
+    <figure class="fig" style="margin:0">
+      <div class="fig__head"><h3>Chu kỳ mùa</h3><span class="eyebrow" id="season-sub">Toàn giai đoạn</span></div>
+      <div class="chart-box" style="height:260px"><canvas id="c-season" aria-label="Giá trị trung bình theo tháng trong năm"></canvas></div>
+      <figcaption class="fig-cap">Nền nhạt: mùa khô (tháng 12 – tháng 4). Màu cột theo thang màu của thông số.</figcaption>
+    </figure>
+
+    <figure class="fig" style="margin:0">
+      <div class="fig__head"><h3>Độ bao phủ dữ liệu</h3><span class="eyebrow" id="bp-sub">–</span></div>
+      <div class="chart-box" style="height:260px"><canvas id="c-cover" aria-label="Ngày hợp lệ và tỷ lệ bao phủ dữ liệu"></canvas></div>
+      <figcaption class="fig-cap">Cột: số ngày hợp lệ; đường: tỷ lệ bao phủ từ dữ liệu của khu vực đang chọn. Ở cấp thành phố, các giá trị được lấy trung bình theo quận/huyện.</figcaption>
+    </figure>
+
+    <div class="fig">
+      <div class="fig__head"><h3>Tóm tắt giai đoạn</h3><span class="eyebrow" id="sum-sub">–</span></div>
+      <dl class="kv" id="summary" style="font-size:14px;gap:9px 16px"></dl>
+    </div>
+
+    <figure class="fig fig--wide" style="margin:0">
+      <div class="fig__head"><h3>Trung bình từng tháng</h3><span class="eyebrow" id="month-chart-sub">–</span></div>
+      <div class="chart-box" style="height:280px"><canvas id="c-month" aria-label="Giá trị trung bình từng tháng trong năm được chọn"></canvas></div>
+      <figcaption class="fig-cap">Giá trị trung bình của từng tháng trong năm được chọn; tháng không có dữ liệu sẽ không hiển thị cột.</figcaption>
+    </figure>
+
+    <figure class="fig fig--wide" style="margin:0">
+      <div class="fig__head"><h3>Trung bình tháng và khoảng min–max</h3><span class="eyebrow" id="ts-sub">–</span></div>
+      <div class="chart-box" style="height:320px"><canvas id="c-ts" aria-label="Diễn biến giá trị trung bình tháng"></canvas></div>
+      <figcaption class="fig-cap" id="ts-cap"></figcaption>
+      <div class="series-key"><span><i class="key-line"></i>Trung bình tháng</span><span><i class="key-band"></i>Khoảng thấp nhất – cao nhất</span><span><i class="key-season"></i>Mùa khô (tháng 12–4)</span></div>
+      <details class="monthly-details"><summary><span id="monthly-title">Số liệu từng tháng</span><span class="monthly-toggle">Xem số liệu</span></summary>
+      <div class="monthly-heading"><span id="monthly-unit"></span></div>
+      <div class="table-wrap"><table class="data monthly-table"><thead><tr><th>Tháng</th><th class="num">Trung bình</th><th class="num">Thấp nhất</th><th class="num">Cao nhất</th><th class="num">Ngày hợp lệ TB</th><th class="num">Bao phủ</th></tr></thead><tbody id="monthly-body"></tbody></table></div>
+      <p class="fig-cap">Dấu “—”: không có dữ liệu. Các giá trị làm tròn đến 2 chữ số thập phân; ở cấp thành phố, số ngày hợp lệ được lấy trung bình từ thống kê các quận/huyện.</p>
+      </details>
+    </figure>
+
+    <div class="fig fig--wide">
+      <div class="fig__head"><h3>Xếp hạng quận, huyện</h3><span class="eyebrow" id="rank-sub">–</span></div>
+      <div class="table-wrap">
+        <table class="data" id="rank-table">
+          <thead><tr><th class="num" style="width:48px">#</th><th>Quận, huyện</th><th style="width:44%" id="rank-unit">Giá trị</th><th class="num">Ngày hợp lệ</th><th class="num">So với TB TP</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer id="site-footer"></footer>
+
+<script src="vendor/lucide.min.js"></script>
+<script src="vendor/chart.umd.min.js"></script>
+<script src="js/api.js"></script>
+<script src="js/common.js"></script>
+<script src="js/thong-ke.js"></script>
+</body>
+</html>

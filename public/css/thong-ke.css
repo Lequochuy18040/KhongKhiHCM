@@ -1,0 +1,89 @@
+.stats-page { --paper: #f7f9f6; --surface: #fff; --ink: #244532; --ink-2: #506257; --ink-3: #738278; --rule: #dce5dd; --accent: #287b45; background: var(--paper); }
+.stats-page main.wrap { padding: 0 clamp(18px, 3vw, 56px); }
+.stats-page .page-head { padding: 32px 0 25px; border-bottom: 0; }
+.stats-page .page-head .eyebrow { font-size: 11px; letter-spacing: .035em; color: #63816b; }
+.stats-page .page-head h1 { font-size: clamp(28px, 3vw, 38px); letter-spacing: -.03em; }
+.stats-page .page-head p.lede { font-size: 13px; max-width: 950px; line-height: 1.85; margin-bottom: 0; }
+.stats-page .filters { padding: 18px 20px; margin: 0; gap: 16px; background: #edf4ee; border: 1px solid #e1eae2; border-radius: 8px; align-items: end; }
+.stats-page .filters .field { width: auto; flex: 1 1 160px; }
+.stats-page .field label { font-size: 11px; font-weight: 500; color: #486451; }
+.stats-page .select { height: 40px; border: 1px solid #bdcfc1; border-radius: 5px; background-color: white; color: #304e39; font-size: 13px; }
+.stats-page #f-csv { height: 40px; padding: 0 16px; color: #fff; background: #307a47; border: 1px solid #307a47; border-radius: 3px; font-size: 12px; }
+.stats-page #f-csv:hover { background: #235e35; }
+.stats-page #param-note { font-size: 12px; line-height: 1.8; background: transparent; border: 0; border-left: 2px solid #aac7b1; padding: 3px 12px; }
+.stats-page #param-note:empty { display: none; }
+.stats-page .chart-grid { gap: 24px; padding-top: 24px; }
+.stats-page .chart-grid > .fig { padding: 22px 24px 18px; background: white; border: 1px solid #e5ebe5; border-radius: 8px; }
+.stats-page .fig__head { border-bottom: 0; padding-bottom: 4px; margin-bottom: 16px; align-items: baseline; flex-wrap: wrap; }
+.stats-page .fig__head h3 { font-size: 15px; font-weight: 600; }
+.stats-page .fig__head .eyebrow { font-size: 11px; }
+.stats-page .fig-cap { font-size: 11px; line-height: 1.8; margin-top: 16px; margin-bottom: 0; }
+.stats-page #summary { margin: 0; }
+.stats-page #summary dt, .stats-page #summary dd { font-size: 13px; padding: 9px 0; border-bottom: 1px solid #edf1ed; }
+.stats-page #summary dd { color: #2b6340; font-weight: 500; }
+.stats-page table.data { font-size: 13px; }
+.stats-page table.data th { background: #f0f5f0; color: #5e7565; font-size: 11px; font-weight: 500; padding: 12px; border-color: #dce5dd; }
+.stats-page table.data td { padding: 12px; border-color: #e7ece7; }
+.stats-page table.data tbody tr:hover { background: #f2f7f2; }
+.stats-page .bar-cell__val { font-size: 12px; }
+.stats-page .site-footer { margin-top: 36px; background: white; font-size: 11px; }
+@media (max-width: 640px) {
+ .stats-page .page-head { padding-top: 24px; }
+ .stats-page .filters { padding: 14px; gap: 12px; }
+ .stats-page .filters .field { flex: 1 1 calc(50% - 12px); min-width: 0; }
+ .stats-page #f-csv { width: 100%; }
+ .stats-page .chart-grid { gap: 18px; }
+ .stats-page .chart-grid > .fig { padding: 16px 14px; }
+ .stats-page .fig__head h3 { font-size: 14px; }
+}
+.stats-page .series-key { display: flex; flex-wrap: wrap; gap: 12px 24px; padding: 12px 0 18px; font-size: 12px; color: #526257; }
+.series-key > span { display: inline-flex; align-items: center; gap: 8px; }
+.series-key i { display: inline-block; width: 22px; height: 11px; }
+.series-key .key-line { height: 2px; background: #397853; }
+.series-key .key-band { background: rgba(57,120,83,.12); }
+.series-key .key-season { background: rgba(150,156,117,.10); }
+.monthly-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; border-top: 0; padding-top: 12px; margin: 0 0 14px; }
+.monthly-heading h4 { font-size: 14px; font-weight: 600; }
+.monthly-heading > span { font-size: 12px; color: #526257; }
+.stats-page .monthly-table { min-width: 660px; font-variant-numeric: tabular-nums; }
+.stats-page .monthly-table tbody th { background: white; font-size: 12px; font-weight: 500; }
+.stats-page .monthly-table .monthly-mean { font-weight: 600; color: #245f38; background: #f2f7f2; }
+.stats-page .monthly-table tbody tr:nth-child(even) { background: #fafbf9; }
+.monthly-details { border-top: 1px solid #edf1ed; margin-top: 2px; }
+.monthly-details summary { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; cursor: pointer; padding: 14px 0 2px; font-size: 12px; font-weight: 500; color: #4c6855; list-style: none; }
+.monthly-details summary::-webkit-details-marker { display: none; }
+.monthly-toggle { display: inline-flex; gap: 10px; align-items: center; font-weight: 400; color: #397853; }
+.monthly-toggle::after { content: '+'; font-size: 18px; }
+.monthly-details[open] .monthly-toggle::after { content: '−'; }
+.monthly-details summary:hover { color: #24623a; }
+.monthly-details summary:focus-visible { outline: 2px solid #397853; outline-offset: 3px; }
+.stats-page .series-key { padding-bottom: 12px; font-size: 11px; }
+.stats-page #ts-cap { color: #7b887f; }
+body.stats-page .site-header { background: #00a34b; border: 0; }
+body.stats-page .site-header .brand, body.stats-page .site-header .brand:hover, body.stats-page .site-header .nav a { color: white; }
+body.stats-page .site-header .nav a:hover, body.stats-page .site-header .nav a.is-active, body.stats-page .site-header .nav a:focus-visible { color: #fff200; background: transparent; }
+body.stats-page .site-header .nav a.is-active::after { background: #fff200; }
+body.stats-page .site-header .scale-strip { background: #008e41; height: 2px; }
+body.stats-page .site-header .nav-toggle { color: white; border-color: #ffffff80; }
+body.stats-page .page-head h1 { color: #1b7137; }
+body.stats-page .filters { background: #e2f4e7; border-color: #b9ddc4; border-top: 3px solid #26974b; }
+body.stats-page .filters label { color: #3f7950; }
+body.stats-page .filters .select { border-color: #a9cfb4; color: #286d40; background-color: white; }
+body.stats-page #f-csv { background: #188740; border-color: #188740; }
+body.stats-page #f-csv:hover { background: #0e6e31; }
+body.stats-page .chart-grid > .fig { border-color: #d1e5d7; border-top: 3px solid #70b886; }
+body.stats-page .fig__head h3 { color: #246a3b; }
+body.stats-page .fig__head .eyebrow { color: #6c8975; }
+body.stats-page .monthly-details { background: #f4faf5; padding: 0 14px 12px; border-top-color: #d8e9dd; }
+body.stats-page .monthly-details summary { color: #286d40; }
+body.stats-page .monthly-toggle { color: #168542; }
+body.stats-page .monthly-details[open] .monthly-toggle::after { content: '-'; }
+body.stats-page table.data thead th { background: #278448; color: white; border-color: #549f6b; }
+body.stats-page .monthly-table .monthly-mean { background: #e3f5e9; color: #117e37; }
+body.stats-page table.data tbody tr:nth-child(even) { background: #f4faf5; }
+body.stats-page table.data tbody th { color: #4a7758; }
+body.stats-page #summary dd { color: #12823b; font-weight: 600; }
+body.stats-page .key-line { background: #128542; }
+body.stats-page .key-band { background: rgba(25,156,78,.17); }
+body.stats-page .site-footer { background: #e9f5ed; }
+@media (max-width: 980px) { body.stats-page .site-header .nav { background: #009747; } }

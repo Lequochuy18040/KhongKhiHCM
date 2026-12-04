@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bản đồ WebGIS – Chất lượng không khí TP.HCM</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23f6f4ef'/%3E%3Crect x='2' y='11' width='3' height='3' fill='%234f9d69'/%3E%3Crect x='6.5' y='7' width='3' height='7' fill='%23eb9a3f'/%3E%3Crect x='11' y='3' width='3' height='11' fill='%23d6533c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/roboto.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="css/main.css">
+
+<link rel="stylesheet" href="css/mau-sac.css">
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<link rel="stylesheet" href="css/ban-do-3d.css">
+
+</head>
+<body class="map-page">
+<header id="site-header"></header>
+
+<main class="app-map">
+  <button type="button" id="toggle-filters" class="map-filter-toggle" aria-controls="map-filters" aria-expanded="true"><i data-lucide="sliders-horizontal"></i><span>Bộ lọc bản đồ</span><i data-lucide="chevron-up" class="filter-chevron"></i></button>
+  <aside id="map-filters" class="side" aria-label="Điều khiển bản đồ">
+    <div class="side__title">
+      <h1>Bản đồ chất lượng không khí</h1>
+      <p>Chọn thông số và thời gian để khám phá bản đồ. Bấm vào quận hoặc một điểm để tra cứu.</p>
+    </div>
+
+    <div class="side__sec map-search-section">
+      <form id="map-search-form"><label for="map-search">Tìm quận, huyện hoặc tọa độ</label><div class="map-search-row"><input id="map-search" class="input" type="search" list="map-search-options" placeholder="Quận 1 hoặc 10.78, 106.70" autocomplete="off" disabled><button class="btn btn--icon" id="map-search-btn" type="submit" aria-label="Tìm khu vực" disabled><i data-lucide="search"></i></button></div><datalist id="map-search-options"></datalist><p id="map-search-status" role="status" aria-live="polite"></p></form>
+    </div>
+    <div class="side__sec">
+      <h4>Thông số</h4>
+      <div id="param-list" class="param-list" role="radiogroup" aria-label="Chọn thông số"></div>
+      <div id="param-note" class="note" style="margin-top:10px"></div>
+    </div>
+
+    <div class="side__sec">
+      <h4>Thời gian</h4>
+      <div class="row2">
+        <div class="field"><label for="sel-year">Năm</label><select id="sel-year" class="select"></select></div>
+        <div class="field"><label for="sel-month">Tháng</label><select id="sel-month" class="select"></select></div>
+      </div>
+    </div>
+
+    <div class="side__sec">
+      <h4>Cách hiển thị</h4>
+      <div class="seg" id="seg-mode" style="width:100%">
+        <button type="button" data-mode="khu-vuc" class="is-on">Theo quận/huyện</button>
+        <button type="button" data-mode="luoi">Lưới GEE 5 km</button>
+      </div>
+      <div class="field" style="margin-top:12px">
+        <label for="opacity">Độ mờ lớp <span id="opacity-val" class="mono">80%</span></label>
+        <input id="opacity" class="range" type="range" min="10" max="100" step="5" value="80">
+      </div>
+    </div>
+
+    <div class="side__sec">
+      <h4>Xuất dữ liệu</h4>
+      <button type="button" id="print-map" class="btn btn--ghost" style="width:100%;margin-bottom:8px" disabled><i data-lucide="printer"></i>In bản đồ / Lưu PDF</button><p id="map-load-status" role="status" aria-live="polite"></p>
+      <a id="btn-csv" class="btn btn--ghost" style="width:100%" href="#" download><i data-lucide="download"></i>Tải CSV theo lựa chọn</a>
+      <p class="small muted" style="margin:6px 0 0" id="csv-hint">Toàn bộ quận, năm đang chọn.</p>
+    </div>
+
+    <details class="side__sec gis-advanced" id="gis-advanced">
+      <summary>Công cụ GIS mở rộng</summary>
+      <button type="button" id="reset-map" class="btn btn--ghost" style="width:100%;margin-top:10px"><i data-lucide="maximize"></i> Về phạm vi mặc định</button>
+      <div class="field" style="margin-top:12px"><label for="color-mode">Thang màu</label><select id="color-mode" class="select"><option value="auto">Mặc định theo kỳ thống kê</option><option value="relative">Thang liên tục theo dữ liệu</option></select><p id="color-note" class="small muted"></p></div>
+      <div class="map-tools" aria-label="Công cụ bản đồ"><button type="button" id="tool-fullscreen" title="Toàn màn hình" aria-label="Toàn màn hình" aria-pressed="false"><i data-lucide="maximize-2"></i></button><button type="button" id="tool-distance" title="Đo khoảng cách" aria-label="Đo khoảng cách" aria-pressed="false"><i data-lucide="ruler"></i></button><button type="button" id="tool-area" title="Khoanh vùng đa giác" aria-label="Khoanh vùng đa giác" aria-pressed="false"><i data-lucide="pentagon"></i></button><button type="button" id="tool-rectangle" title="Khoanh vùng hình chữ nhật" aria-label="Khoanh vùng hình chữ nhật" aria-pressed="false"><i data-lucide="square"></i></button><button type="button" id="tool-clear" title="Xóa phép đo" aria-label="Xóa phép đo"><i data-lucide="trash-2"></i></button></div>
+      <p class="grid-source-note">Lớp lưới có thể chứa giá trị mẫu gán theo quận tại tâm ô; không xem là phép đo độc lập. Kiểm tra nguồn dữ liệu trước khi phân tích.</p>
+    </details>
+
+    <div class="side__foot">
+      Nền: Esri Light Gray Canvas, Esri World Imagery, OpenStreetMap. Giá trị tổng hợp từ ảnh vệ tinh trên Google Earth Engine.
+    </div>
+  </aside>
+
+  <div class="map-stage">
+    <div class="map-print-heading"><h1>Chất lượng không khí TP.HCM</h1><p id="print-map-subtitle"></p><small id="print-map-date"></small></div>
+    <div id="map" aria-label="Bản đồ"></div>
+    <div id="map-3d" class="hidden" aria-label="Mô hình chất lượng không khí 3D"></div>
+    <section id="air-cube" class="air-cube" hidden aria-label="Data Cube ô lưới">
+      <header><strong>Data Cube · Ô <span id="cube-id">–</span></strong><button id="cube-close" type="button" aria-label="Đóng Data Cube">×</button></header>
+      <div id="cube-scene" class="cube-scene"></div>
+      <div class="cube-controls"><button id="cube-collapse" type="button">Hợp nhất</button><button id="cube-explode" type="button">Bóc tách</button><label>Khoảng cách <input id="cube-spacing" type="range" min="0" max="100" value="100"></label></div>
+      <div id="cube-status" role="status"></div><div id="cube-layers" class="cube-layers"></div>
+    </section>
+    <div class="map-ctl air3d-switch" role="group" aria-label="Chế độ bản đồ"><button id="mode-2d" type="button" aria-pressed="true">2D</button><button id="air3d-toggle" type="button" aria-pressed="false">3D</button></div>
+    <div id="air3d-controls" class="map-ctl air3d-controls hidden">
+      <strong>AirMap 3D</strong>
+      <label>Hệ số chiều cao <select id="air3d-height"><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label>
+      <button id="air3d-rotate" type="button" aria-pressed="false">Tự xoay</button><button id="air3d-reset" type="button">Góc nhìn mặc định</button>
+      <button id="air3d-export" type="button">Tải ảnh PNG</button>
+      <p id="air3d-note"></p>
+    </div>
+    <div id="legend" class="map-ctl map-legend"></div>
+    <div id="measure-panel" class="map-ctl measure-panel hidden" role="status" aria-live="polite"><div><span id="measure-message"></span><p id="analysis-result"></p></div><div class="measure-actions"><button type="button" id="measure-finish">Hoàn tất</button><button type="button" id="analyze-grid" class="hidden">Thống kê ô lưới</button></div></div>
+    <button type="button" id="detail-toggle" class="map-ctl detail-toggle hidden" aria-controls="detail" aria-expanded="true" aria-label="Thu gọn thông tin"><i data-lucide="panel-right-close"></i></button>
+    <p class="map-print-note" id="print-map-note"></p>
+
+    <div class="map-ctl timebar">
+      <button id="btn-play" type="button" class="btn btn--icon" aria-label="Phát theo thời gian"><i data-lucide="play"></i></button>
+      <span id="time-label" class="timebar__label">–</span>
+      <div class="timebar__track">
+        <input id="time-range" type="range" min="0" max="71" step="1" value="0" aria-label="Thanh thời gian">
+        <div id="time-ticks" class="timebar__ticks"></div>
+      </div>
+      <details class="timeline-settings"><summary aria-label="Cài đặt timeline" title="Cài đặt timeline">⚙</summary><div class="timeline-settings__panel"><div><button id="time-prev" type="button" title="Kỳ trước" aria-label="Kỳ trước">‹ Kỳ trước</button> <button id="time-next" type="button" title="Kỳ sau" aria-label="Kỳ sau">Kỳ sau ›</button></div><label class="timeline-speed" for="play-speed">Tốc độ <select id="play-speed" aria-label="Tốc độ phát"><option value="2000">Chậm</option><option value="1000" selected>Vừa</option><option value="500">Nhanh</option></select></label><label class="timeline-speed"><input id="time-loop" type="checkbox" checked> Lặp lại</label></div></details>
+    </div>
+
+    <section id="detail" class="map-ctl detail hidden" aria-live="polite">
+      <div class="detail__head">
+        <div>
+          <div class="eyebrow" id="d-loai">–</div>
+          <h3 id="d-ten">–</h3>
+        </div>
+        <button class="detail__close" id="d-close" type="button" aria-label="Đóng"><i data-lucide="x"></i></button>
+      </div>
+      <div class="detail__body">
+        <div id="d-district">
+          <div class="eyebrow" id="d-period" style="margin-bottom:6px">–</div>
+          <div class="big-val" id="d-val">–</div>
+          <dl class="kv" style="margin-top:12px">
+            <dt>Số ngày hợp lệ</dt><dd id="d-ngay">–</dd>
+            <dt>Độ bao phủ</dt><dd id="d-bp">–</dd>
+            <dt>Hạng (cao → thấp)</dt><dd id="d-rank">–</dd>
+          </dl>
+
+        </div>
+        <div id="d-point">
+          <div class="sub-h" id="d-point-h">Tra cứu tại điểm</div>
+          <div id="d-point-body"></div>
+        </div>
+        <div id="d-monthly-section" class="hidden">
+          <div class="monthly-card-head"><div id="d-monthly-title">Trung bình theo tháng</div><div class="monthly-actions"><button type="button" id="d-monthly-expand" title="Phóng to" aria-label="Phóng to biểu đồ">⛶</button><button type="button" id="d-monthly-download" title="Tải ảnh" aria-label="Tải ảnh biểu đồ">↓</button></div></div>
+          <div class="monthly-meta" id="d-monthly-status"></div>
+          <div class="detail-monthly-chart" id="d-monthly-home"><canvas id="d-monthly-chart" role="img" aria-label="Biểu đồ cột trung bình theo tháng"></canvas></div>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<dialog id="monthly-dialog" class="monthly-dialog" aria-labelledby="monthly-dialog-title">
+  <div class="monthly-dialog__header"><div><h2 id="monthly-dialog-title">Trung bình theo tháng</h2><p id="monthly-dialog-note"></p></div><button type="button" id="monthly-dialog-close" aria-label="Đóng biểu đồ">×</button></div>
+  <div class="monthly-dialog__chart" id="monthly-dialog-chart"></div>
+  <p class="monthly-dialog__hint">Màu cột theo thang giá trị liên tục, không dùng mốc tham chiếu năm để phân loại tháng. Rê chuột hoặc chạm vào cột để xem giá trị.</p>
+</dialog>
+
+
+
+<script src="vendor/lucide.min.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="vendor/chart.umd.min.js"></script>
+<script src="vendor/maplibre-gl.js"></script>
+<script src="js/api.js"></script>
+<script src="js/common.js"></script>
+<link rel="stylesheet" href="css/ban-do.css">
+<script src="js/airmap-3d.js"></script>
+<script src="js/ban-do.js"></script>
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quản trị – Chất lượng không khí TP.HCM</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23f6f4ef'/%3E%3Crect x='2' y='11' width='3' height='3' fill='%234f9d69'/%3E%3Crect x='6.5' y='7' width='3' height='7' fill='%23eb9a3f'/%3E%3Crect x='11' y='3' width='3' height='11' fill='%23d6533c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/roboto.css">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/quan-tri.css?v=bang-xanh-2">
+<link rel="stylesheet" href="css/mau-sac.css">
+<link rel="stylesheet" href="css/dang-nhap.css">
+
+</head>
+<body>
+<header id="site-header"></header>
+
+<main class="wrap">
+  <section id="view-login" class="login hidden">
+    <div class="login-school"><div class="login-logo"><img src="images/logo-hcmunre.png" alt="Logo Trường Đại học Tài nguyên và Môi trường TP.HCM" width="90" height="90"></div><p>TRƯỜNG ĐẠI HỌC<br><strong>TÀI NGUYÊN VÀ MÔI TRƯỜNG TP.HCM</strong></p></div>
+    <div class="login-card">
+    <span class="login-badge"><i data-lucide="leaf"></i>Chất lượng không khí TP.HCM</span>
+    <h1>Đăng nhập quản trị</h1>
+    <p class="login-intro">Đăng nhập để quản lý dữ liệu và theo dõi hệ thống.</p>
+    <form id="login-form" novalidate>
+      <div class="field"><label for="u">Tên đăng nhập</label><div class="login-input"><i data-lucide="user-round"></i><input id="u" class="input" placeholder="Nhập tên đăng nhập" autocomplete="username" required></div></div>
+      <div class="field"><label for="p">Mật khẩu</label><div class="login-input"><i data-lucide="lock-keyhole"></i><input id="p" class="input" type="password" placeholder="Nhập mật khẩu" autocomplete="current-password" required><button type="button" id="toggle-password" class="login-eye" aria-label="Hiện mật khẩu" aria-pressed="false"><i data-lucide="eye"></i></button></div></div>
+      <div class="form-error" id="login-err" role="alert"></div>
+      <button class="btn login-submit" type="submit" id="login-btn">Đăng nhập<i data-lucide="arrow-right"></i></button>
+    </form>
+    <div class="login-help"><i data-lucide="shield-check"></i>Khu vực dành cho quản trị viên</div>
+    </div>
+    <a class="login-back" href="index.html"><i data-lucide="arrow-left"></i>Quay về trang tổng quan</a>
+  </section>
+
+  <section id="view-admin" class="hidden">
+    <div class="page-head" style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap">
+      <div>
+        <div class="eyebrow">Quản trị hệ thống</div>
+        <h1 style="margin-top:8px">Xin chào, <span id="who">quản trị viên</span></h1>
+      </div>
+      <button class="btn btn--ghost" id="logout"><i data-lucide="log-out"></i>Đăng xuất</button>
+    </div>
+
+    <div class="admin-workspace">
+    <nav class="admin-nav" aria-label="Khu vực quản trị"><span>QUẢN TRỊ HỆ THỐNG</span><a href="#admin-system"><i data-lucide="layout-dashboard"></i>Tổng quan</a><a href="#admin-layers"><i data-lucide="layers"></i>Lớp dữ liệu</a><a href="#admin-records"><i data-lucide="database"></i>Dữ liệu thống kê</a><a href="#admin-params"><i data-lucide="sliders-horizontal"></i>Thông số</a><a href="#admin-import"><i data-lucide="file-up"></i>Nhập dữ liệu</a><a class="admin-public-link" href="ban-do.html"><i data-lucide="map"></i>Mở bản đồ</a></nav>
+    <div class="admin-content">
+    <div class="section" id="admin-system">
+      <div class="section__head"><h2>Trạng thái hệ thống</h2><button class="btn btn--ghost btn--sm" id="sys-reload"><i data-lucide="refresh-cw"></i>Làm mới</button></div>
+      <div class="sysinfo" id="sysinfo"><div><div class="loading-line"></div></div></div>
+      <div id="sys-extra" class="small muted" style="margin-top:10px"></div>
+
+    </div>
+
+    <div class="section" id="admin-layers">
+      <div class="section__head"><h2>Lớp dữ liệu</h2><button class="btn btn--sm" id="add-layer"><i data-lucide="plus"></i>Thêm lớp</button></div>
+      <div class="admin-table-tools"><div class="field"><label for="layer-search">Tìm lớp dữ liệu</label><input type="search" id="layer-search" class="input" placeholder="Tên lớp, vệ tinh hoặc thông số…" autocomplete="off"></div><span id="layer-count" role="status" aria-live="polite"></span></div>
+      <div class="table-wrap">
+        <table class="data" id="layer-table">
+          <thead><tr><th>Tên lớp</th><th>Thông số</th><th>Vệ tinh</th><th>Sản phẩm GEE</th><th>Thời gian</th><th class="num">Số ảnh</th><th>Trạng thái</th><th style="width:96px"></th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="section" id="admin-records">
+      <div class="section__head"><div><h2>Bản ghi thống kê tháng</h2><p class="admin-param-intro">Lọc, thêm, sửa hoặc xóa dữ liệu theo quận và thời gian.</p></div><button type="button" class="btn btn--sm" id="record-add">Thêm bản ghi</button></div>
+      <div class="record-filters">
+        <div class="field"><label for="record-quan">Quận/huyện</label><select id="record-quan" class="select"></select></div>
+        <div class="field"><label for="record-param">Thông số</label><select id="record-param" class="select"></select></div>
+        <div class="field"><label for="record-year">Năm</label><select id="record-year" class="select"></select></div>
+        <div class="field"><label for="record-month">Tháng</label><select id="record-month" class="select"></select></div>
+      </div>
+      <div class="record-toolbar"><span id="record-selection">Chọn bản ghi để thực hiện thao tác</span><div><button class="btn btn--ghost btn--sm" type="button" id="record-reset">Xóa bộ lọc</button> <button class="btn btn--ghost btn--sm" type="button" id="record-bulk-delete" disabled>Xóa đã chọn</button></div></div>
+      <div class="table-wrap"><table class="data" id="record-table"><thead><tr><th><input type="checkbox" id="record-select-page" aria-label="Chọn tất cả bản ghi trên trang này"></th><th>Quận/huyện</th><th>Thông số</th><th>Thời gian</th><th>Trung bình</th><th>Nhỏ nhất</th><th>Lớn nhất</th><th>Ngày hợp lệ</th><th>Bao phủ (%)</th><th></th></tr></thead><tbody></tbody></table></div>
+      <div class="record-pagination"><span id="record-count" role="status"></span><div class="record-pagination__controls"><button class="btn btn--ghost btn--sm" type="button" id="record-prev">Trước</button><label for="record-page-input">Trang</label><input id="record-page-input" type="number" min="1" value="1" inputmode="numeric" aria-label="Số trang"><span id="record-page"></span><button class="btn btn--ghost btn--sm" type="button" id="record-go">Đi</button><button class="btn btn--ghost btn--sm" type="button" id="record-next">Tiếp</button></div></div>
+    </div>
+    <div class="section" id="admin-params">
+      <div class="section__head"><div><h2>Thông số chất lượng không khí</h2><p class="admin-param-intro">Quản lý tên, đơn vị và thông tin nguồn của các thông số đang sử dụng.</p></div></div>
+      <div class="table-wrap"><table class="data" id="param-table"><thead><tr><th>Thông số</th><th>Đơn vị</th><th>Nguồn dữ liệu</th><th>Vệ tinh</th><th></th></tr></thead><tbody></tbody></table></div>
+    </div>
+    <div class="section" id="admin-import">
+      <div class="section__head"><h2>Nhập kết quả thống kê</h2><span class="eyebrow">Tệp CSV</span></div>
+      <div class="two-col">
+        <div>
+          <label class="drop" id="drop" for="csv-file">
+            <i data-lucide="file-up"></i>
+            <span id="drop-text">Kéo thả tệp CSV vào đây hoặc bấm để chọn</span>
+          </label>
+          <input type="file" id="csv-file" accept=".csv,text/csv" class="hidden">
+          <div style="display:flex;gap:8px;margin-top:12px">
+            <button class="btn" id="upload-btn" disabled><i data-lucide="upload"></i>Nhập dữ liệu</button>
+            <button class="btn btn--ghost" id="clear-file" disabled>Bỏ chọn</button>
+          </div>
+          <div id="upload-result" style="margin-top:14px"></div>
+        </div>
+        <div>
+          <p class="small" style="margin-top:0">Tệp cần có dòng tiêu đề với đúng các cột của bảng thống kê tháng. Bản ghi trùng khóa <span class="mono">(ma_quan, thong_so, nam, thang)</span> sẽ được cập nhật.</p>
+          <pre class="code panel-box" style="padding:12px;overflow-x:auto;margin:0;line-height:1.6">ma_quan,thong_so,nam,thang,tb,min,max,so_ngay_hop_le,ty_le_bao_phu
+Q1,pm25,2025,1,38.42,31.10,45.87,19,82.5
+BC,no2,2025,1,92.10,70.33,118.4,24,96.0</pre>
+        </div>
+      </div>
+    </div>
+    </div></div>
+  </section>
+</main>
+
+<aside class="drawer" id="drawer" aria-hidden="true" aria-labelledby="drawer-title">
+  <div class="drawer__head"><h3 id="drawer-title">Thêm lớp dữ liệu</h3><button class="detail__close" id="drawer-close" type="button" aria-label="Đóng"><i data-lucide="x"></i></button></div>
+  <form id="layer-form" class="drawer__body" novalidate>
+    <div class="field"><label for="l-ten">Tên lớp</label><input id="l-ten" name="ten" class="input" required></div>
+    <div class="row2">
+      <div class="field"><label for="l-ts">Thông số</label><select id="l-ts" name="thong_so" class="select"></select></div>
+      <div class="field"><label for="l-vt">Vệ tinh</label><input id="l-vt" name="ve_tinh" class="input"></div>
+    </div>
+    <div class="field"><label for="l-sp">Sản phẩm GEE</label><input id="l-sp" name="san_pham_gee" class="input code" placeholder="COPERNICUS/S5P/OFFL/L3_NO2"></div>
+    <div class="row2">
+      <div class="field"><label for="l-dpg">Độ phân giải</label><input id="l-dpg" name="do_phan_giai" class="input" placeholder="1 km"></div>
+      <div class="field"><label for="l-sa">Số ảnh</label><input id="l-sa" name="so_anh" type="number" min="0" class="input"></div>
+    </div>
+    <div class="row2">
+      <div class="field"><label for="l-tu">Từ ngày</label><input id="l-tu" name="tu_ngay" type="date" class="input"></div>
+      <div class="field"><label for="l-den">Đến ngày</label><input id="l-den" name="den_ngay" type="date" class="input"></div>
+    </div>
+    <div class="field"><label for="l-tt">Trạng thái</label><select id="l-tt" name="trang_thai" class="select"><option value="">Chưa cập nhật</option><option>Đã xử lý</option><option>Đang xử lý</option><option>Thử nghiệm</option></select></div>
+    <div class="field"><label for="l-mt">Mô tả</label><textarea id="l-mt" name="mo_ta" class="input"></textarea></div>
+    <div class="form-error" id="layer-err" role="alert"></div>
+  </form>
+  <div class="drawer__foot"><button class="btn btn--ghost" type="button" id="drawer-cancel">Hủy</button><button class="btn" type="submit" form="layer-form" id="layer-save">Lưu lớp</button></div>
+</aside>
+
+<footer id="site-footer"></footer>
+
+<dialog id="param-dialog" class="param-dialog" aria-labelledby="param-dialog-title">
+  <form id="param-form">
+    <div class="param-dialog-head"><div><div class="eyebrow" id="param-code"></div><h2 id="param-dialog-title">Chỉnh sửa thông số</h2></div><button type="button" id="param-close" aria-label="Đóng">×</button></div>
+    <p class="admin-param-intro">Mã thông số được giữ nguyên để bảo toàn liên kết dữ liệu. Đổi đơn vị chỉ thay nhãn, không chuyển đổi số liệu.</p>
+    <div class="param-fields">
+      <div class="field"><label for="p-ten">Tên thông số</label><input id="p-ten" name="ten" class="input" maxlength="50" required></div>
+      <div class="field"><label for="p-donvi">Đơn vị</label><input id="p-donvi" name="don_vi" class="input" maxlength="20" required></div>
+      <div class="field param-wide"><label for="p-nguon">Nguồn dữ liệu</label><input id="p-nguon" name="nguon" class="input" maxlength="200"></div>
+      <div class="field"><label for="p-vt">Vệ tinh</label><input id="p-vt" name="ve_tinh" class="input" maxlength="100"></div>
+      <div class="field"><label for="p-dpg">Độ phân giải</label><input id="p-dpg" name="do_phan_giai" class="input" maxlength="50"></div>
+      <div class="field param-wide"><label for="p-mota">Mô tả</label><textarea id="p-mota" name="mo_ta" class="input" maxlength="4000"></textarea></div>
+      <div class="field param-wide"><label for="p-congthuc">Công thức</label><textarea id="p-congthuc" name="cong_thuc" class="input" maxlength="2000"></textarea></div>
+    </div>
+    <div class="form-error" id="param-err" role="alert"></div>
+    <div class="param-dialog-foot"><button class="btn btn--ghost" type="button" id="param-cancel">Hủy</button><button class="btn" id="param-save" type="submit">Lưu thay đổi</button></div>
+  </form>
+</dialog>
+<dialog id="record-dialog" class="param-dialog" aria-labelledby="record-dialog-title"><form id="record-form">
+  <div class="param-dialog-head"><h2 id="record-dialog-title">Bản ghi thống kê</h2><button type="button" id="record-close" aria-label="Đóng">×</button></div>
+  <p class="admin-param-intro" id="record-hint">Các trường khóa xác định một bản ghi duy nhất.</p>
+  <div class="param-fields">
+    <div class="field"><label for="r-quan">Quận/huyện</label><select id="r-quan" name="ma_quan" class="select" required></select></div>
+    <div class="field"><label for="r-param">Thông số</label><select id="r-param" name="thong_so" class="select" required></select></div>
+    <div class="field"><label for="r-year">Năm</label><select id="r-year" name="nam" class="select" required></select></div>
+    <div class="field"><label for="r-month">Tháng</label><select id="r-month" name="thang" class="select" required></select></div>
+    <div class="field"><label for="r-tb">Trung bình</label><input id="r-tb" name="tb" type="number" step="any" class="input"></div>
+    <div class="field"><label for="r-min">Nhỏ nhất</label><input id="r-min" name="min" type="number" step="any" class="input"></div>
+    <div class="field"><label for="r-max">Lớn nhất</label><input id="r-max" name="max" type="number" step="any" class="input"></div>
+    <div class="field"><label for="r-days">Số ngày hợp lệ</label><input id="r-days" name="so_ngay_hop_le" type="number" min="0" max="31" step="1" required class="input"></div>
+    <div class="field"><label for="r-cover">Tỷ lệ bao phủ (%)</label><input id="r-cover" name="ty_le_bao_phu" type="number" min="0" max="100" step="any" class="input"></div>
+  </div><div class="form-error" id="record-error" role="alert"></div><div class="param-dialog-foot"><button type="button" class="btn btn--ghost" id="record-cancel">Hủy</button><button class="btn" id="record-save" type="submit">Lưu bản ghi</button></div>
+</form></dialog>
+
+<script src="vendor/lucide.min.js"></script>
+<script src="js/api.js"></script>
+<script src="js/common.js"></script>
+<script src="js/quan-tri.js"></script>
+</body>
+</html>

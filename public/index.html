@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tổng quan – Chất lượng không khí TP.HCM</title>
+<meta name="description" content="Đánh giá chất lượng không khí TP.HCM giai đoạn 2020–2025 từ dữ liệu Sentinel-5P, MODIS/MAIAC.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23f6f4ef'/%3E%3Crect x='2' y='11' width='3' height='3' fill='%234f9d69'/%3E%3Crect x='6.5' y='7' width='3' height='7' fill='%23eb9a3f'/%3E%3Crect x='11' y='3' width='3' height='11' fill='%23d6533c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/roboto.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="css/main.css">
+
+
+<link rel="stylesheet" href="css/mau-sac.css">
+<link rel="stylesheet" href="css/tong-quan.css?v=overview-3">
+<link rel="stylesheet" href="css/portal.css">
+<link rel="stylesheet" href="css/home-analysis.css">
+<link rel="stylesheet" href="css/overview-polish.css">
+
+</head>
+<body class="overview">
+<header id="site-header"></header>
+
+<main class="wrap editorial-home">
+<section class="portal-hero">
+  <div class="portal-slide" aria-label="Tin nổi bật"><div class="slide-image slide-image-a" aria-hidden="true"></div><div class="slide-image slide-image-b" aria-hidden="true"></div><div class="slide-copy"><span>CHẤT LƯỢNG KHÔNG KHÍ TP.HCM</span><h1 id="slide-title">Theo dõi chất lượng không khí thành phố</h1><p id="slide-description">Khám phá kết quả nghiên cứu từ dữ liệu viễn thám và bản đồ phân bố theo quận, huyện.</p><a id="slide-link" href="thong-ke.html">Xem chi tiết →</a></div><button class="slide-prev" aria-label="Trang trước">‹</button><button class="slide-next" aria-label="Trang tiếp theo">›</button><div class="slide-dots" aria-label="Chọn trang"></div><div class="slide-progress" aria-hidden="true"><span></span></div></div>
+  <div class="hero-side"><div class="gauge-panel"><h2>CHỈ SỐ PM2.5 TOÀN THÀNH PHỐ</h2><div class="gauge-layout"><div class="gauge"><svg viewBox="0 0 180 100" role="img" aria-label="Thang PM2.5 từ 0 đến 50 microgam trên mét khối"><path d="M 15 85 A 75 75 0 0 1 90 10" class="gauge-low"/><path d="M 90 10 A 75 75 0 0 1 165 85" class="gauge-high"/><line class="gauge-needle" x1="90" y1="85" x2="90" y2="20"/><circle cx="90" cy="85" r="4" fill="#17291d"/></svg><div class="gauge-reading"><strong id="gauge-value">—</strong> <small>µg/m³</small></div></div><div><b>PM2.5 ước tính</b><p>Trung bình các tháng có dữ liệu</p><strong id="gauge-status" aria-live="polite">Đang tải dữ liệu</strong><br><label for="sel-year">Năm thống kê</label><div id="year-slot"></div></div></div><p class="gauge-note">Mốc tham chiếu năm: 25 µg/m³ · Không phải AQI</p></div><a class="webgis-banner" href="ban-do.html"><div><h2>Bản đồ WebGIS</h2><p>Khám phá phân bố các chất ô nhiễm không khí trên địa bàn TP. Hồ Chí Minh</p><span>Khám phá ngay →</span></div><img src="images/thuc-te/webgis-local.webp" alt="Ảnh chụp bản đồ WebGIS PM2.5 năm 2025; nền © OpenStreetMap contributors"></a></div>
+</section>
+<div id="portal-indicators"></div>
+<section class="portal-content"><div class="portal-panel research"><div class="panel-heading"><h2>▣ &nbsp;Tin tức – Kết quả nghiên cứu</h2><a href="thong-ke.html">Xem tất cả →</a></div><div class="research-grid"><a class="research-feature" href="thong-ke.html?thong_so=pm25"><strong>Phân bố PM2.5 theo quận, huyện</strong><span>Xem kết quả thống kê theo năm</span></a><div class="research-list"><a href="thong-ke.html?thong_so=no2"><img loading="lazy" src="images/air-home/hcmc-skyline.webp" alt="Minh họa toàn cảnh TP.HCM"><b>Phân bố NO₂ từ dữ liệu Sentinel-5P</b></a><a href="thong-ke.html?thong_so=pm10"><img loading="lazy" src="images/air-home/pm10-satellite.webp" alt="Minh họa vệ tinh quan sát Trái Đất"><b>PM10 ước tính từ AOD MODIS/MAIAC</b></a><a href="phuong-phap.html"><img src="images/air-home/earth-observation.webp" loading="lazy" alt="Minh họa vệ tinh quan sát Trái Đất"><b>Dữ liệu và phương pháp nghiên cứu</b></a></div></div></div><div class="portal-panel dust"><div class="panel-heading"><h2>🌱 &nbsp;Ước tính bụi mịn</h2><a href="phuong-phap.html">Xem chi tiết →</a></div><div class="dust-grid"><a href="thong-ke.html?thong_so=pm25"><img loading="lazy" src="images/air-home/pm25-city-aerial.webp" alt="Minh họa khu vực đô thị nhìn từ trên cao"><b>PM2.5 (từ AOD MODIS/MAIAC)</b><span>Ước tính nồng độ bụi mịn từ dữ liệu vệ tinh</span></a><a href="thong-ke.html?thong_so=pm10"><img loading="lazy" src="images/air-home/pm10-satellite.webp" alt="Minh họa vệ tinh quan sát Trái Đất"><b>PM10 (từ AOD MODIS/MAIAC)</b><span>Mô hình ước tính cần được kiểm định tại TP.HCM</span></a></div></div><aside class="quick-panel"><h2>⚙ &nbsp;Tiện ích nhanh</h2><a href="tra-cuu.html">⌕ &nbsp; Tra cứu dữ liệu <b>›</b></a><a href="thong-ke.html">▤ &nbsp; Thống kê dữ liệu <b>›</b></a><a href="phuong-phap.html">▧ &nbsp; Nguồn dữ liệu <b>›</b></a><h3>Liên kết</h3><a href="https://hcmunre.edu.vn/">Trường ĐH Tài nguyên và Môi trường TP.HCM ↗</a></aside><div class="portal-panel satellite"><div class="panel-heading"><h2>🛰 &nbsp;Khí quyển Sentinel-5P</h2><a href="phuong-phap.html">Xem thêm →</a></div><a class="satellite-content" href="thong-ke.html?thong_so=no2"><img src="images/air-home/earth-observation.webp" loading="lazy" alt="Minh họa vệ tinh quan sát Trái Đất"><div><b>Dữ liệu vệ tinh giai đoạn 2020–2025</b><p>Phân tích diễn biến NO₂, CO, SO₂, O₃ từ dữ liệu Sentinel-5P trên địa bàn TP.HCM.</p></div></a></div><div class="portal-panel portal-links"><div class="panel-heading"><h2>▧ &nbsp;Bản đồ và cơ sở dữ liệu</h2><a href="ban-do.html">Xem tất cả →</a></div><div class="link-grid"><a href="ban-do.html"><img loading="lazy" src="images/thuc-te/ban-do-osm.webp" alt="Bản đồ trung tâm TP.HCM từ OpenStreetMap">Bản đồ WebGIS</a><a href="tra-cuu.html"><img src="images/thuc-te/hcmc-skydeck.webp" loading="lazy" alt="TP.HCM nhìn từ Saigon Skydeck">Tra cứu quận, huyện</a><a href="thong-ke.html"><img loading="lazy" src="images/thuc-te/thong-ke.webp" alt="Biểu đồ PM2.5 trung bình năm 2020–2025">Thống kê theo năm, tháng</a><a href="so-sanh.html"><img loading="lazy" src="images/thuc-te/so-sanh.webp" alt="Biểu đồ diễn biến PM2.5 2020–2025">So sánh theo thời gian</a></div></div></section>
+<section class="portal-panel methods"><div class="panel-heading"><h2>▰ &nbsp;Dữ liệu và phương pháp</h2><a href="phuong-phap.html">Xem chi tiết →</a></div><div class="method-grid"><a href="phuong-phap.html"><img src="images/air-home/data-ground-station.webp" loading="lazy" alt="Minh họa trạm thu dữ liệu"><div><b>Nguồn dữ liệu</b><span>Sentinel-5P, MODIS/MAIAC và dữ liệu nghiên cứu.</span></div></a><a href="phuong-phap.html"><img src="images/thuc-te/nasa-aod.webp" loading="lazy" alt="Minh họa AOD toàn cầu năm 2006 từ NASA, không phải kết quả nghiên cứu TP.HCM"><div><b>Phương pháp ước tính</b><span>Các phương pháp xử lý và ước tính bụi mịn.</span></div></a><a href="phuong-phap.html"><img src="images/thuc-te/qgis.webp" loading="lazy" alt="Ảnh màn hình QGIS từ tài liệu đào tạo"><div><b>Xử lý và phân tích GIS</b><span>Xây dựng bản đồ và phân tích không gian.</span></div></a><a href="so-sanh.html"><img src="images/thuc-te/danh-gia.webp" loading="lazy" alt="Biểu đồ khoảng thấp nhất, trung bình và cao nhất PM2.5 theo năm"><div><b>Đánh giá và so sánh</b><span>So sánh theo thời gian và không gian.</span></div></a></div></section>
+<div class="editorial-masthead campus-masthead"><figure class="campus-cover"><img src="images/campus-1920.jpg" alt="Khuôn viên Trường Đại học Tài nguyên và Môi trường TP.HCM" width="8542" height="3954" fetchpriority="high"><figcaption id="campus-caption">Trường Đại học Tài nguyên và Môi trường TP.HCM</figcaption></figure><div class="home-hero__intro">
+      <div class="eyebrow">Viễn thám & GIS <span class="intro-period" id="overview-period">Đang tải dữ liệu</span></div>
+      <h1>Chất lượng không khí <span class="home-title-place">TP.HCM</span></h1>
+      <div class="home-subtitle">Phân tích chất lượng không khí từ dữ liệu vệ tinh</div>
+      <p class="lede" id="overview-scope">Theo dõi PM2.5, PM10 và bốn thông số khí qua dữ liệu thống kê theo tháng của các quận, huyện.</p>
+      <div class="intro-sources"><span>PM2.5 & PM10 <b>MODIS/MAIAC</b></span><span>NO₂ · CO · SO₂ · O₃ <b>Sentinel-5P</b></span></div>
+      <div class="intro-actions"><a class="overview-map-link" href="ban-do.html">Khám phá bản đồ <i data-lucide="arrow-up-right"></i></a><a class="intro-method-link" href="phuong-phap.html">Nguồn & phương pháp <i data-lucide="arrow-right"></i></a></div>
+    </div><aside class="campus-context">
+  <div class="home-hero__meta">
+      <div class="overview-school"><img src="images/logo-hcmunre.png" alt="Logo HCMUNRE" width="48" height="48"><span>Đồ án tốt nghiệp<br><strong>Viễn thám & GIS</strong></span></div>
+      <div class="meta-heading">Phạm vi nghiên cứu</div>
+      <div class="field">
+        <label for="sel-year">Năm hiển thị</label>
+        <select id="sel-year" class="select"></select>
+      </div>
+      <dl>
+        <dt>Không gian</dt><dd id="overview-district-count">Đang tải ranh giới</dd>
+        <dt>Thời gian</dt><dd id="overview-data-period">Đang tải số liệu</dd>
+        <dt>Dữ liệu</dt><dd>Thống kê tháng theo quận/huyện</dd>
+      </dl>
+    </div></aside></div>
+<section class="analysis-intro"><h2>PHÂN TÍCH CHẤT LƯỢNG KHÔNG KHÍ</h2><div class="analysis-period" id="analysis-period">Đang tải phạm vi nghiên cứu…</div></section>
+<div class="analysis-highlights"><article><small id="highlight-current-label">PM2.5 trung bình năm</small><div><strong id="highlight-current">—</strong> <span>µg/m³</span></div><p id="highlight-change">Đang tải dữ liệu…</p></article><article><small>Năm có trung bình thấp nhất</small><div><strong id="highlight-min">—</strong> <span>µg/m³</span></div><p id="highlight-min-year">Đang tải dữ liệu…</p></article><article><small>Thời gian có dữ liệu tổng hợp</small><div><strong id="highlight-months">—</strong> <span>tháng</span></div><p id="highlight-months-period">Theo bảng tổng hợp năm</p></article></div>
+<div class="editorial-columns">
+<aside class="editorial-indicators"><section aria-labelledby="ind-title">
+    <div class="overview-section-head"><h2 id="ind-title">Các thông số chất lượng không khí</h2><span id="indicator-period">Trung bình toàn thành phố theo năm</span></div>
+    <div class="indicator-groups" aria-hidden="true"><span>Bụi · Nồng độ ước tính</span><span>Khí · Mật độ cột khí quyển</span></div>
+    <div id="indicators" class="indicators"><div class="ind" style="grid-column:1/-1"><div class="loading-line"></div></div></div>
+  </section></aside>
+<section class="editorial-feature">
+  <figure class="fig" style="margin:0">
+        <div class="fig__head"><h3>Phân bố PM2.5 theo quận, huyện</h3><span class="eyebrow" id="map-year">–</span></div>
+        <div id="home-map" class="home-map" role="img" aria-label="Bản đồ PM2.5 theo quận huyện"></div>
+        <div id="home-legend"></div>
+        <figcaption class="fig-cap">Trung bình các tháng có dữ liệu của từng quận/huyện. Bấm vào khu vực để xem chi tiết.</figcaption>
+      </figure><a class="editorial-map-link" href="ban-do.html">Khám phá bản đồ <i data-lucide="arrow-up-right"></i></a></section>
+
+<section class="editorial-trend-main"><figure class="fig" style="margin:0">
+        <div class="fig__head"><h3>Diễn biến PM2.5 toàn thành phố</h3><span class="eyebrow" id="overview-chart-period">Theo tháng · µg/m³</span></div>
+        <div class="chart-box overview-main-chart"><canvas id="ts-chart" aria-label="Biểu đồ chuỗi thời gian PM2.5"></canvas></div>
+        <div class="overview-chart-key"><span><i class="overview-key-line"></i>Trung bình tháng</span><span><i class="overview-key-band"></i>Khoảng thấp nhất – cao nhất</span></div>
+        <figcaption class="fig-cap">Đường liền là trung bình các quận/huyện. Vùng nhạt thể hiện khoảng thấp nhất – cao nhất từ số liệu thống kê tháng.</figcaption>
+      </figure>
+      </section>
+</div>
+<section class="editorial-trend">
+      <div class="overview-extra-charts">
+        <figure class="fig"><div class="fig__head"><h3>PM2.5 trung bình năm</h3><span class="eyebrow">Toàn thành phố · µg/m³</span></div><div class="chart-box" style="height:240px"><canvas id="overview-year" aria-label="PM2.5 trung bình các năm"></canvas></div><p class="fig-cap">Trung bình các tháng có dữ liệu. Xanh: ≤25; đỏ: >25 µg/m³ theo mốc tham chiếu năm. Cột có viền là năm đang chọn.</p></figure>
+        <figure class="fig"><div class="fig__head"><h3>Chu kỳ mùa PM2.5</h3><span class="eyebrow">Gộp 2020–2025 · µg/m³</span></div><div class="chart-box" style="height:240px"><canvas id="overview-season" aria-label="PM2.5 trung bình theo tháng trong năm"></canvas></div><p class="fig-cap">Giá trị trung bình của từng tháng qua các năm có dữ liệu.</p></figure>
+      </div>
+      <div class="overview-annual-table"><div class="annual-table-heading"><div><div class="analysis-eyebrow">SỐ LIỆU NGHIÊN CỨU</div><h3>Đối chiếu số liệu PM2.5 theo năm</h3><p>Trung bình toàn thành phố · Đơn vị: µg/m³</p></div><div class="table-actions"><button type="button" id="annual-sort" aria-label="Sắp xếp năm giảm dần">Năm ↑</button><button type="button" id="annual-export">Tải CSV ↓</button></div></div><div class="table-wrap"><table class="data"><thead><tr><th scope="col">Năm</th><th scope="col" class="num">Trung bình</th><th scope="col" class="num">Thấp nhất</th><th scope="col" class="num">Cao nhất</th><th scope="col">Khoảng thấp nhất – cao nhất</th><th scope="col">Tháng có dữ liệu</th></tr></thead><tbody id="overview-annual-body"><tr><td colspan="6">Đang tải số liệu…</td></tr></tbody></table></div><p class="annual-caption">Trung bình tính từ các tháng có dữ liệu. Thấp nhất và cao nhất theo kết quả tổng hợp năm; dấu “—” biểu thị thiếu dữ liệu.</p></div>
+      <a class="overview-stat-link" href="thong-ke.html?thong_so=pm25">Xem số liệu tháng, độ bao phủ và xếp hạng quận tại trang Thống kê ↗</a>
+      </section>
+<section class="analysis-knowledge"><article class="analysis-guide"><div class="analysis-eyebrow">TÌM HIỂU DỮ LIỆU</div><h2>Hướng dẫn đọc kết quả</h2><div class="guide-tabs" role="tablist" aria-label="Chọn thông số"><button type="button" role="tab" id="tab-pm25" aria-selected="true" aria-controls="guide-panel" data-guide="pm25">PM2.5</button><button type="button" role="tab" id="tab-pm10" aria-selected="false" aria-controls="guide-panel" data-guide="pm10" tabindex="-1">PM10</button><button type="button" role="tab" id="tab-gas" aria-selected="false" aria-controls="guide-panel" data-guide="gas" tabindex="-1">Các thông số khí</button></div><div id="guide-panel" role="tabpanel" aria-labelledby="tab-pm25"><img id="guide-image" src="images/air-home/pm25-city-aerial.webp" alt="Minh họa đô thị" loading="lazy"><div><h3 id="guide-title">PM2.5 · Bụi mịn ước tính</h3><p id="guide-text">PM2.5 được ước tính từ độ dày quang học sol khí (AOD) ở hai bước sóng 0,47 và 0,55 µm theo mô hình đã công bố cho TP.HCM. Đây là nồng độ ước tính gần mặt đất, không thay cho số đo trạm.</p></div></div><p class="analysis-notice"><strong>Lưu ý:</strong> Dữ liệu viễn thám có giới hạn về độ phân giải, độ bao phủ và điều kiện quan sát; kết quả ước tính không thay thế số đo trực tiếp tại trạm.</p></article><article class="analysis-explore"><div class="analysis-eyebrow">TÌM HIỂU THÊM</div><h2>Khám phá hệ thống</h2><p>Tiếp tục tìm hiểu dữ liệu theo không gian và thời gian.</p><div class="explore-cards"><a href="ban-do.html"><img src="images/thuc-te/kham-pha-ban-do.webp" alt="Ảnh chụp bản đồ PM2.5 của hệ thống; nền © Esri và OpenStreetMap" loading="lazy"><div><strong>Bản đồ WebGIS</strong><span>Phân bố theo quận, huyện và lưới</span></div></a><a href="thong-ke.html"><img src="images/thuc-te/kham-pha-thong-ke.webp" alt="Biểu đồ chu kỳ mùa từ trang thống kê" loading="lazy"><div><strong>Thống kê</strong><span>Xu hướng theo tháng và năm</span></div></a><a href="so-sanh.html"><img src="images/thuc-te/kham-pha-so-sanh.webp" alt="Ảnh chụp bản đồ so sánh của hệ thống" loading="lazy"><div><strong>So sánh hai kỳ</strong><span>Đối chiếu theo thời gian</span></div></a><a href="tra-cuu.html"><img src="images/thuc-te/kham-pha-tra-cuu.jpg" alt="Toàn cảnh TP.HCM bên sông Sài Gòn" loading="lazy"><div><strong>Tra cứu</strong><span>Khám phá dữ liệu từng khu vực</span></div></a><a href="phuong-phap.html"><img src="images/thuc-te/kham-pha-phuong-phap.webp" alt="Quy trình nghiên cứu trong hệ thống" loading="lazy"><div><strong>Dữ liệu & phương pháp</strong><span>Nguồn dữ liệu và giới hạn nghiên cứu</span></div></a></div></article></section>
+
+</main>
+
+<footer id="site-footer"></footer>
+
+<script src="vendor/lucide.min.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="vendor/chart.umd.min.js"></script>
+<script src="js/api.js"></script>
+<script src="js/common.js"></script>
+<script src="js/tong-quan.js"></script>
+</body>
+</html>
+
+
+
+

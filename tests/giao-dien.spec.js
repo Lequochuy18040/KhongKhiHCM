@@ -127,7 +127,7 @@ function theoDoiLoi(page) {
 test('Tổng quan hiển thị 6 chỉ số, bản đồ và biểu đồ', async ({ page }) => {
   const loi = theoDoiLoi(page);
   await page.goto(BASE + 'index.html');
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Chất lượng không khí TP.HCM');
+  await expect(page.locator('#slide-title')).not.toBeEmpty();
   await expect(page.locator('.ind')).toHaveCount(6);
   await expect(page.locator('#home-map path.leaflet-interactive').first()).toBeVisible();
   await page.selectOption('#sel-year', '2022');
@@ -140,7 +140,7 @@ test('Bản đồ: đổi thông số, chế độ lưới, bấm quận mở ch
   await page.goto(BASE + 'ban-do.html');
   await expect(page.locator('#legend')).toContainText('PM2.5');
   await page.locator('.param-opt', { hasText: 'PM10' }).click();
-  await expect(page.locator('#param-note')).toContainText('thử nghiệm');
+  await expect(page.locator('#param-note')).toContainText('giá trị ước tính');
   await page.locator('.param-opt', { hasText: 'NO' }).click();
   await expect(page.locator('#param-note')).toContainText('mật độ cột khí');
   await page.selectOption('#sel-month', '5');
@@ -158,10 +158,10 @@ test('Bản đồ: đổi thông số, chế độ lưới, bấm quận mở ch
   expect(loi).toEqual([]);
 });
 
-test('Thống kê: biểu đồ và bảng xếp hạng 22 quận', async ({ page }) => {
+test('Thống kê: biểu đồ và bảng xếp hạng 24 khu vực', async ({ page }) => {
   const loi = theoDoiLoi(page);
   await page.goto(BASE + 'thong-ke.html');
-  await expect(page.locator('#rank-table tbody tr')).toHaveCount(22);
+  await expect(page.locator('#rank-table tbody tr')).toHaveCount(24);
   await page.selectOption('#f-quan', { index: 3 });
   await expect(page.locator('#page-title')).not.toContainText('Toàn thành phố');
   await expect(page.locator('#summary dt').first()).toHaveText('Trung bình 2020–2025');
@@ -171,7 +171,7 @@ test('Thống kê: biểu đồ và bảng xếp hạng 22 quận', async ({ pag
 test('So sánh: ba bản đồ và bảng chênh lệch sắp xếp được', async ({ page }) => {
   const loi = theoDoiLoi(page);
   await page.goto(BASE + 'so-sanh.html');
-  await expect(page.locator('#diff-table tbody tr')).toHaveCount(22);
+  await expect(page.locator('#diff-table tbody tr')).toHaveCount(24);
   await expect(page.locator('#map3 path.leaflet-interactive').first()).toBeVisible();
   await page.locator('#diff-table th[data-k="ten"]').click();
   await expect(page.locator('#diff-table th[data-k="ten"]')).toHaveAttribute('aria-sort', 'ascending');

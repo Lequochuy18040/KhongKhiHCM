@@ -1,1 +1,106 @@
-[{"id":1,"ten":"PM2.5 theo quận/huyện","thong_so":"pm25","tu_ngay":"2020-01-01","den_ngay":"2025-12-31","so_anh":0,"trang_thai":"Đã nhập","mo_ta":"Nhập 1728 bản ghi từ Dulieuvientham.xlsx. File không cung cấp số ảnh; 0 biểu thị chưa có thông tin."},{"id":2,"ten":"PM10 theo quận/huyện","thong_so":"pm10","tu_ngay":"2020-01-01","den_ngay":"2025-12-31","so_anh":0,"trang_thai":"Đã nhập","mo_ta":"Nhập 1728 bản ghi từ Dulieuvientham.xlsx. File không cung cấp số ảnh; 0 biểu thị chưa có thông tin."},{"id":3,"ten":"NO₂ theo quận/huyện","thong_so":"no2","tu_ngay":"2020-01-01","den_ngay":"2025-12-31","so_anh":0,"trang_thai":"Đã nhập","mo_ta":"Nhập 1728 bản ghi từ Dulieuvientham.xlsx. File không cung cấp số ảnh; 0 biểu thị chưa có thông tin."},{"id":4,"ten":"CO theo quận/huyện","thong_so":"co","tu_ngay":"2020-01-01","den_ngay":"2025-12-31","so_anh":0,"trang_thai":"Đã nhập","mo_ta":"Nhập 1728 bản ghi từ Dulieuvientham.xlsx. File không cung cấp số ảnh; 0 biểu thị chưa có thông tin."},{"id":5,"ten":"SO₂ theo quận/huyện","thong_so":"so2","tu_ngay":"2020-01-01","den_ngay":"2025-12-31","so_anh":0,"trang_thai":"Đã nhập","mo_ta":"Nhập 1728 bản ghi từ Dulieuvientham.xlsx. File không cung cấp số ảnh; 0 biểu thị chưa có thông tin."},{"id":6,"ten":"O₃ theo quận/huyện","thong_so":"o3","tu_ngay":"2020-01-01","den_ngay":"2025-12-31","so_anh":0,"trang_thai":"Đã nhập","mo_ta":"Nhập 1728 bản ghi từ Dulieuvientham.xlsx. File không cung cấp số ảnh; 0 biểu thị chưa có thông tin."},{"id":7,"ten":"Ranh giới quận/huyện GAUL 2015","thong_so":null,"so_anh":0,"trang_thai":"Đã nhập","san_pham_gee":"FAO/GAUL/2015/level2","do_phan_giai":"Vector","mo_ta":"Nguồn file: HCMC_RanhGioi_QuanHuyen_GAUL2015.geojson"},{"id":8,"ten":"Ranh giới TP.HCM GAUL 2015","thong_so":null,"so_anh":0,"trang_thai":"Đã nhập","san_pham_gee":"FAO/GAUL/2015/level2","do_phan_giai":"Vector","mo_ta":"Nguồn file: HCMC_RanhGioi_ThanhPho_GAUL2015.geojson"}]
+[
+  {
+    "id": 1,
+    "ten": "PM2.5 theo quận/huyện",
+    "thong_so": "pm25",
+    "ve_tinh": "MODIS",
+    "san_pham_gee": "MODIS/061/MCD19A2_GRANULES",
+    "do_phan_giai": "",
+    "tu_ngay": "2020-01-01",
+    "den_ngay": "2025-12-31",
+    "so_anh": 1728,
+    "trang_thai": "Đã xử lý",
+    "mo_ta": "Dữ liệu được thu thập từ Google Earth Engine (GEE), sử dụng ảnh vệ tinh Sentinel-5P và MODIS/MAIAC trong giai đoạn 2020–2025."
+  },
+  {
+    "id": 2,
+    "ten": "PM10 theo quận/huyện",
+    "thong_so": "pm10",
+    "ve_tinh": "MODIS",
+    "san_pham_gee": "MODIS/061/MCD19A2_GRANULES",
+    "do_phan_giai": "",
+    "tu_ngay": "2020-01-01",
+    "den_ngay": "2025-12-31",
+    "so_anh": 1728,
+    "trang_thai": "Đã xử lý",
+    "mo_ta": "Dữ liệu được thu thập từ Google Earth Engine (GEE), sử dụng ảnh vệ tinh Sentinel-5P và MODIS/MAIAC trong giai đoạn 2020–2025."
+  },
+  {
+    "id": 3,
+    "ten": "NO₂ theo quận/huyện",
+    "thong_so": "no2",
+    "ve_tinh": "Sentinel-5P",
+    "san_pham_gee": "COPERNICUS/S5P/OFFL/L3_NO2",
+    "do_phan_giai": "",
+    "tu_ngay": "2020-01-01",
+    "den_ngay": "2025-12-31",
+    "so_anh": 1728,
+    "trang_thai": "Đã xử lý",
+    "mo_ta": "Dữ liệu được thu thập từ Google Earth Engine (GEE), sử dụng ảnh vệ tinh Sentinel-5P và MODIS/MAIAC trong giai đoạn 2020–2025."
+  },
+  {
+    "id": 4,
+    "ten": "CO theo quận/huyện",
+    "thong_so": "co",
+    "ve_tinh": "Sentinel-5P",
+    "san_pham_gee": "COPERNICUS/S5P/OFFL/L3_NO2",
+    "do_phan_giai": "",
+    "tu_ngay": "2020-01-01",
+    "den_ngay": "2025-12-31",
+    "so_anh": 1728,
+    "trang_thai": "Đã xử lý",
+    "mo_ta": "Dữ liệu được thu thập từ Google Earth Engine (GEE), sử dụng ảnh vệ tinh Sentinel-5P và MODIS/MAIAC trong giai đoạn 2020–2025."
+  },
+  {
+    "id": 5,
+    "ten": "SO₂ theo quận/huyện",
+    "thong_so": "so2",
+    "ve_tinh": "Sentinel-5P",
+    "san_pham_gee": "COPERNICUS/S5P/OFFL/L3_NO2",
+    "do_phan_giai": "",
+    "tu_ngay": "2020-01-01",
+    "den_ngay": "2025-12-31",
+    "so_anh": 1728,
+    "trang_thai": "Đã xử lý",
+    "mo_ta": "Dữ liệu được thu thập từ Google Earth Engine (GEE), sử dụng ảnh vệ tinh Sentinel-5P và MODIS/MAIAC trong giai đoạn 2020–2025."
+  },
+  {
+    "id": 6,
+    "ten": "O₃ theo quận/huyện",
+    "thong_so": "o3",
+    "ve_tinh": "Sentinel-5P",
+    "san_pham_gee": "COPERNICUS/S5P/OFFL/L3_NO2",
+    "do_phan_giai": "",
+    "tu_ngay": "2020-01-01",
+    "den_ngay": "2025-12-31",
+    "so_anh": 1728,
+    "trang_thai": "Đã xử lý",
+    "mo_ta": "Dữ liệu được thu thập từ Google Earth Engine (GEE), sử dụng ảnh vệ tinh Sentinel-5P và MODIS/MAIAC trong giai đoạn 2020–2025."
+  },
+  {
+    "id": 7,
+    "ten": "Ranh giới quận/huyện GAUL 2015",
+    "thong_so": null,
+    "ve_tinh": "",
+    "san_pham_gee": "FAO/GAUL/2015/level2",
+    "do_phan_giai": "Vector",
+    "tu_ngay": "2026-11-11",
+    "den_ngay": "2026-11-11",
+    "so_anh": 1,
+    "trang_thai": "Đã xử lý",
+    "mo_ta": "Nguồn file: HCMC_RanhGioi_QuanHuyen_GAUL2015.geojson"
+  },
+  {
+    "id": 8,
+    "ten": "Ranh giới TP.HCM GAUL 2015",
+    "thong_so": null,
+    "ve_tinh": "",
+    "san_pham_gee": "FAO/GAUL/2015/level2",
+    "do_phan_giai": "Vector",
+    "tu_ngay": "2026-11-11",
+    "den_ngay": "2026-11-11",
+    "so_anh": 1,
+    "trang_thai": "Đã xử lý",
+    "mo_ta": "Nguồn file: HCMC_RanhGioi_ThanhPho_GAUL2015.geojson"
+  }
+]

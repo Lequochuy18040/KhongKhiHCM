@@ -404,25 +404,11 @@ body.map-page.print-layout .map-tools,body.map-page.print-layout .measure-panel,
  body.map-page:not(.print-layout) .map-legend { bottom:140px; }
 }
 
-#map-3d { position:absolute; inset:0; z-index:400; }
-#map-3d.hidden,.air3d-controls.hidden { display:none; }
-.air3d-switch { position:absolute; z-index:1000; top:14px; right:125px; padding:0; }
-.air3d-switch button,.air3d-controls button { border:1px solid #c7ddce; border-radius:4px; padding:7px 10px; background:#fff; color:#106b2d; font:600 13px Roboto,sans-serif; cursor:pointer; }
-.air3d-switch button[aria-pressed=true],.air3d-controls button[aria-pressed=true] { background:#106b2d; color:#fff; }
-.air3d-controls { position:absolute; z-index:999; top:58px; right:125px; display:flex; flex-wrap:wrap; align-items:center; gap:7px; width:300px; padding:10px; color:#28533a; font:12px/1.45 Roboto,sans-serif; }
-.air3d-controls strong { flex-basis:100%; font-size:14px; }
-.air3d-controls label { display:flex; align-items:center; gap:6px; }
-.air3d-controls select { padding:5px; border:1px solid #c7ddce; background:#fff; color:#28533a; }
-.air3d-controls p { margin:0; }
-.maplibregl-popup-content { font:13px/1.45 Roboto,sans-serif; }
-@media(max-width:700px){.air3d-switch{top:58px;right:60px}.air3d-controls{top:98px;right:60px;width:min(290px,calc(100% - 80px));max-height:30%;overflow:auto}#map-3d .maplibregl-ctrl-top-right{top:115px}}
 @media (max-width:400px) {
   body.map-page .map-filter-toggle { width:125px; padding:0 7px; gap:4px; font-size:11px; }
   body.map-page .map-filter-toggle svg { width:13px; flex-shrink:0; }
   body.map-page .side { width:calc(100% - 100px); }
-  body.map-page .air3d-switch { right:10px; }
 }
-@media print{#map-3d,.air3d-switch,.air3d-controls{display:none!important}}
 
 /* Các công cụ bổ sung nằm trong nhóm mở rộng; khung bản đồ giữ bố cục gốc. */
 @media screen {
@@ -495,4 +481,31 @@ body.map-page #d-point-body .point-table .point-row--active .point-param__name {
 @media screen and (max-width:400px) {
  body.map-page:not(.print-layout) .map-filter-toggle { width:125px; }
  body.map-page:not(.print-layout) .side { width:calc(100% - 100px); }
+}
+
+/* Compact controls leave more of the map visible when filters are closed. */
+@media screen and (min-width:701px) {
+ body.map-page:not(.print-layout) .filters-collapsed .map-filter-toggle { width:180px; }
+ body.map-page:not(.print-layout) .filters-collapsed .leaflet-top.leaflet-left { left:190px; top:0; }
+ body.map-page:not(.print-layout) .map-stage > .map-tools { right:322px; gap:2px; }
+}
+@media screen {
+ body.map-page:not(.print-layout) .map-3d-link { position:absolute; z-index:1000; top:14px; right:58px; padding:7px 12px; border:1px solid #c7ddce; border-radius:5px; background:#fff; color:#106b2d; font-weight:700; text-decoration:none; white-space:nowrap; }
+ body.map-page:not(.print-layout) .basemap-ctl.is-collapsed { min-width:0; }
+ body.map-page:not(.print-layout) .basemap-ctl.is-collapsed .basemap-ctl__head { white-space:nowrap; }
+}
+@media screen and (max-width:700px) {
+ body.map-page:not(.print-layout) .map-3d-link { top:58px; right:10px; font-size:12px; }
+}
+@media print { .map-3d-link { display:none; } }
+body.map-page.print-layout .map-3d-link { display:none; }
+
+/* Place the collapsible tools directly below Leaflet's zoom controls. */
+@media screen {
+ body.map-page:not(.print-layout) .leaflet-top.leaflet-right .map-tools { position:relative; top:auto; right:auto; display:flex; flex-direction:column; gap:0; padding:0; overflow:hidden; border:1px solid #d6e6db; border-radius:5px; background:#fff; box-shadow:0 2px 8px #143e221c; }
+ body.map-page:not(.print-layout) .leaflet-top.leaflet-right .map-tools button { width:30px; height:30px; padding:0; border:0; border-bottom:1px solid #e0e9e2; border-radius:0; }
+ body.map-page:not(.print-layout) .leaflet-top.leaflet-right .map-tools button:last-child { border-bottom:0; }
+ body.map-page:not(.print-layout) .leaflet-top.leaflet-right .map-tools .map-tools__toggle { font-size:22px; line-height:1; }
+ body.map-page:not(.print-layout) .leaflet-top.leaflet-right .map-tools.is-collapsed button:not(.map-tools__toggle) { display:none; }
+ body.map-page:not(.print-layout) .leaflet-top.leaflet-right .map-tools.is-collapsed .map-tools__toggle { border-bottom:0; }
 }

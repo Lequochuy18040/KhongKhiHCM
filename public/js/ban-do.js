@@ -20,8 +20,6 @@
   let renderedPrint = null;
   let printing = false;
   let measureMode = null, measurePoints = [], measureGroup = null, analysisPolygon = null, analysisSeq = 0;
-  let air3d = null;
-  let saved2DView = null;
 
   const el = (id) => document.getElementById(id);
   const selYear = el('sel-year');
@@ -214,7 +212,6 @@
         buildLayer(gj);
         if (opts.fit !== false && !opts.keepView && layer.getBounds().isValid()) map.fitBounds(layer.getBounds(), { padding: [48, 48] });
       }
-      if (air3d) air3d.update(gj, { ma:param.ma, month:state.thang, name:param.ten, unit:param.don_vi, source:param.nguon, period:periodText(), mode:state.mode, color:scale.color, label:scale.label, legendScale:scale, referenceMax:App.paramScale(param).max });
       renderedPrint = {
         ma: state.ma, nam: state.nam, thang: state.thang, mode: state.mode,
         subtitle: param.ten + ' · ' + param.don_vi + ' · ' + periodText() + ' · ' + (state.mode === 'luoi' ? 'Lưới GEE: khung bao gần đúng; giá trị mẫu theo quận tại tâm ô' : 'Theo quận, huyện'),
@@ -242,7 +239,7 @@
       updateDetail(opts.lookup !== false);
       return seq === requestSeq;
     } catch (e) {
-      if (seq === requestSeq) { el('map').removeAttribute('aria-busy'); el('map-load-status').textContent = 'Không tải được lớp dữ liệu. Hãy thay đổi bộ lọc để thử lại.'; if (layer) { map.removeLayer(layer); layer = null; layerMode = null; } if (air3d) air3d.update({type:'FeatureCollection',features:[]},{name:param.ten,unit:param.don_vi,period:periodText(),mode:state.mode,color:scale.color,referenceMax:App.paramScale(param).max}); App.toast('Không tải được lớp bản đồ: ' + e.message, 'error'); }
+      if (seq === requestSeq) { el('map').removeAttribute('aria-busy'); el('map-load-status').textContent = 'Không tải được lớp dữ liệu. Hãy thay đổi bộ lọc để thử lại.'; if (layer) { map.removeLayer(layer); layer = null; layerMode = null; }; App.toast('Không tải được lớp bản đồ: ' + e.message, 'error'); }
       return false;
     }
   }
@@ -410,6 +407,25 @@
     renderer = L.canvas({ padding: 0.3 });
     map = L.map('map', { zoomControl: false, preferCanvas: true, zoomSnap: 0.25, minZoom: 8, maxBounds: [[9.8, 105.8], [11.8, 107.6]] }).setView(App.HCM_CENTER, 10);
     L.control.zoom({ position: 'topright' }).addTo(map);
+    const mapTools = document.querySelector('.map-tools');
+    const toolsToggle = document.createElement('button');
+    toolsToggle.type = 'button';
+    toolsToggle.className = 'map-tools__toggle';
+    toolsToggle.setAttribute('aria-expanded', 'true');
+    toolsToggle.setAttribute('aria-label', 'Ẩn công cụ bản đồ');
+    toolsToggle.title = 'Ẩn công cụ bản đồ';
+    toolsToggle.textContent = '⋯';
+    toolsToggle.addEventListener('click', () => {
+      const collapsed = mapTools.classList.toggle('is-collapsed');
+      toolsToggle.setAttribute('aria-expanded', String(!collapsed));
+      toolsToggle.setAttribute('aria-label', collapsed ? 'Hiện công cụ bản đồ' : 'Ẩn công cụ bản đồ');
+      toolsToggle.title = toolsToggle.getAttribute('aria-label');
+    });
+    mapTools.prepend(toolsToggle);
+    mapTools.classList.add('leaflet-control');
+    L.DomEvent.disableClickPropagation(mapTools);
+    L.DomEvent.disableScrollPropagation(mapTools);
+    map.getContainer().querySelector('.leaflet-top.leaflet-right').appendChild(mapTools);
     L.control.scale({ imperial: false, position: 'bottomleft' }).addTo(map);
     App.addBasemapControl(map, 'osm', 'topleft');
     measureGroup = L.layerGroup().addTo(map);
@@ -553,7 +569,7 @@
     el('color-mode').addEventListener('change', () => refresh({ keepView: true }));
     el('detail-toggle').addEventListener('click', () => { const collapsed=el('detail').classList.toggle('is-collapsed'); el('detail-toggle').setAttribute('aria-expanded',String(!collapsed)); el('detail-toggle').setAttribute('aria-label', collapsed ? 'Mở thông tin' : 'Thu gọn thông tin'); });
     el('tool-fullscreen').addEventListener('click', async () => { try { if (document.fullscreenElement) await document.exitFullscreen(); else await document.querySelector('.app-map').requestFullscreen(); } catch(e) { App.toast('Không thể bật toàn màn hình: ' + e.message,'error'); } });
-    document.addEventListener('fullscreenchange', () => { el('tool-fullscreen').setAttribute('aria-pressed',String(!!document.fullscreenElement)); setTimeout(()=>{ map.invalidateSize(); if (air3d) air3d.resize(); },100); });
+    document.addEventListener('fullscreenchange', () => { el('tool-fullscreen').setAttribute('aria-pressed',String(!!document.fullscreenElement)); setTimeout(()=>{ map.invalidateSize(); },100); });
     el('tool-distance').addEventListener('click', () => startMeasure('distance')); el('tool-area').addEventListener('click', () => startMeasure('area')); el('tool-rectangle').addEventListener('click', () => startMeasure('rectangle')); el('tool-clear').addEventListener('click', clearMeasure); el('measure-finish').addEventListener('click', finishMeasure); el('analyze-grid').addEventListener('click', analyzeGrid);
     el('reset-map').addEventListener('click', () => { setPlaying(false); if (layer && layer.getBounds().isValid()) map.fitBounds(layer.getBounds(), { padding: [48, 48], animate: !matchMedia('(prefers-reduced-motion: reduce)').matches }); else map.setView(App.HCM_CENTER, 10); });
     el('map-search-form').addEventListener('submit', async (event) => {
@@ -652,29 +668,6 @@
     App.fillMonthSelect(selMonth, state.thang, 'Cả năm');
     el('seg-mode').querySelectorAll('button').forEach((x) => x.classList.toggle('is-on', x.dataset.mode === state.mode));
     initMap();
-    air3d = createAirMap3D({
-      view: () => ({lat:map.getCenter().lat,lng:map.getCenter().lng,zoom:map.getZoom()}),
-      onOpen: () => {
-        saved2DView = { state:{...state, quan:state.quan && {...state.quan}, point:state.point && L.latLng(state.point.lat,state.point.lng)}, center:map.getCenter(), zoom:map.getZoom(), color:el('color-mode').value, detailOpen:!el('detail').classList.contains('hidden'), detailCollapsed:el('detail').classList.contains('is-collapsed') };
-        setPlaying(false);
-        el('detail').classList.add('hidden'); el('detail-toggle').classList.add('hidden');
-        if (state.mode !== 'luoi') { state.mode='luoi'; el('seg-mode').querySelectorAll('button').forEach(b=>b.classList.toggle('is-on',b.dataset.mode==='luoi')); refresh({keepView:true}); }
-      },
-      onClose: async () => {
-        if (!saved2DView) return;
-        const saved=saved2DView; saved2DView=null;
-        setPlaying(false); Object.assign(state,saved.state,{playing:false});
-        el('color-mode').value=saved.color; el('opacity').value=String(state.opacity*100); el('opacity-val').textContent=Math.round(state.opacity*100)+'%';
-        el('seg-mode').querySelectorAll('button').forEach(b=>b.classList.toggle('is-on',b.dataset.mode===state.mode));
-        const radio=el('param-list').querySelector('input[value="'+state.ma+'"]'); if(radio)radio.checked=true;
-        setParam(state.ma);
-        if (saved.detailOpen && state.point) { openDetail(); if(marker)marker.setLatLng(state.point); else marker=L.circleMarker(state.point,{radius:5,color:'#1a1c1e',weight:2,fillColor:'#f6f4ef',fillOpacity:1,interactive:false}).addTo(map); el('detail').classList.toggle('is-collapsed',saved.detailCollapsed); el('detail-toggle').setAttribute('aria-expanded',String(!saved.detailCollapsed)); }
-        else { el('detail').classList.add('hidden'); el('detail-toggle').classList.add('hidden'); if(marker){map.removeLayer(marker);marker=null;} }
-        map.invalidateSize(); map.setView(saved.center,saved.zoom,{animate:false});
-        await refresh({keepView:true});
-      },
-      onSelect: (center,ma) => { state.quan=null; handleClick(L.latLng(center.lat,center.lng),ma); }
-    });
     bind();
     API.cached('/ranh-gioi').then(data => {
       searchFeatures = data.features || [];

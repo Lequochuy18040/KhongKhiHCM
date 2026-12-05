@@ -183,7 +183,7 @@
       drawLayer(2, (ma2) => (by.get(ma2) || {}).chenh_lech, div, (p) => { const r = by.get(p.ma) || {}; return tipName(p) + '<span class="num">' + fmt.signed(r.chenh_lech, 2) + '</span> ' + u2 + ' (' + fmt.pct(r.chenh_lech_pct, 1, true) + ')'; });
       el('lg1').innerHTML = App.legendHTML(scale, kyLabel(ky1), u2, { noData: false });
       el('lg2').innerHTML = App.legendHTML(scale2, kyLabel(ky2), u2, { noData: false });
-      el('lg3').innerHTML = App.legendHTML(div, null, null, { noData: false, ticks: [-maxAbs, -maxAbs / 2, 0, maxAbs / 2, maxAbs], tickFmt: (v) => (v > 0 ? '+' : v < 0 ? '−' : '') + App.legendNumber(Math.abs(v)) });
+      el('lg3').innerHTML = App.legendHTML(div, 'Chênh lệch', u2, { noData: false, ticks: [-maxAbs, -maxAbs / 2, 0, maxAbs / 2, maxAbs], tickFmt: (v) => (v > 0 ? '+' : v < 0 ? '−' : '') + App.legendNumber(Math.abs(v)) });
       const differenceBar = el('lg3').querySelector('.legend__bar');
       differenceBar.classList.add('difference-legend-bar');
       differenceBar.innerHTML = ['Giảm', 'Không đổi', 'Tăng'].map((label, index) => {

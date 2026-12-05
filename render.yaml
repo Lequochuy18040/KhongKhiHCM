@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: airhcm
+    runtime: node
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    envVars:
+      - key: DATA_MODE
+        value: file
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true

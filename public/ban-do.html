@@ -10,8 +10,6 @@
 <link rel="stylesheet" href="css/main.css">
 
 <link rel="stylesheet" href="css/mau-sac.css">
-<link rel="stylesheet" href="vendor/maplibre-gl.css">
-<link rel="stylesheet" href="css/ban-do-3d.css">
 
 </head>
 <body class="map-page">
@@ -74,36 +72,10 @@
   </aside>
 
   <div class="map-stage">
+    <a href="air-workspace.html" class="map-3d-link">Xem bản đồ trên không gian 3 chiều</a>
     <div class="map-tools" role="group" aria-label="Công cụ bản đồ"><button type="button" id="tool-fullscreen" title="Toàn màn hình" aria-label="Toàn màn hình" aria-pressed="false"><i data-lucide="maximize-2"></i></button><button type="button" id="tool-distance" title="Đo khoảng cách" aria-label="Đo khoảng cách" aria-pressed="false"><i data-lucide="ruler"></i></button><button type="button" id="tool-area" title="Khoanh vùng đa giác" aria-label="Khoanh vùng đa giác" aria-pressed="false"><i data-lucide="pentagon"></i></button><button type="button" id="tool-rectangle" title="Khoanh vùng hình chữ nhật" aria-label="Khoanh vùng hình chữ nhật" aria-pressed="false"><i data-lucide="square"></i></button><button type="button" id="tool-clear" title="Xóa phép đo" aria-label="Xóa phép đo"><i data-lucide="trash-2"></i></button></div>
     <div class="map-print-heading"><h1>Chất lượng không khí TP.HCM</h1><p id="print-map-subtitle"></p><small id="print-map-date"></small></div>
     <div id="map" aria-label="Bản đồ"></div>
-    <div id="map-3d" class="hidden" aria-label="Mô hình chất lượng không khí 3D"></div>
-    <div id="air3d-twin-map" hidden aria-label="Bản đồ 3D kỳ so sánh"></div>
-    <section id="spatial-inspector" hidden aria-label="Thông tin không gian 3D">
-      <header><strong id="spatial-title">Thông tin không gian</strong><button id="spatial-close" type="button" aria-label="Đóng thông tin">×</button></header>
-      <nav aria-label="Nội dung phân tích"><button type="button" data-tab="overview" aria-pressed="true">Tổng quan</button><button type="button" data-tab="history" aria-pressed="false">Diễn biến</button><button type="button" data-tab="compare" aria-pressed="false">So sánh</button><button type="button" data-tab="source" aria-pressed="false">Nguồn</button></nav>
-      <div id="spatial-content" aria-live="polite"></div><div id="spatial-chart-wrap" hidden><canvas id="spatial-chart" aria-label="Diễn biến theo năm"></canvas></div><p id="spatial-status" role="status"></p>
-      <button id="spatial-focus" type="button">Tập trung bản đồ</button>
-    </section>
-    <div class="map-ctl air3d-switch" role="group" aria-label="Chế độ bản đồ"><button id="mode-2d" type="button" aria-pressed="true">2D</button><button id="air3d-toggle" type="button" aria-pressed="false">3D</button></div>
-    <div id="air3d-controls" class="map-ctl air3d-controls hidden">
-      <strong>AirMap 3D</strong>
-      <button id="air3d-cinematic-open" type="button">▶ Trình diễn</button>
-      <details class="air3d-analysis" id="air3d-twin-controls"><summary>So sánh hai kỳ 3D</summary><button id="air3d-twin-toggle" type="button" aria-pressed="false">Mở Temporal Twin</button><label>Năm bên phải <select id="air3d-twin-year"><option>2020</option><option>2021</option><option>2022</option><option>2023</option><option>2024</option><option>2025</option></select></label><label>Tháng bên phải <select id="air3d-twin-month"><option value="">Cả năm</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option></select></label><label><input type="checkbox" id="air3d-twin-lock" checked> Đồng bộ camera</label><button type="button" id="air3d-twin-reset">Đồng bộ góc nhìn</button><button type="button" id="air3d-twin-swap">Đổi vị trí hai bản đồ</button><p id="air3d-twin-status" role="status"></p></details>
-      <label>Hiển thị <select id="air3d-style"><option value="hybrid">Vệ tinh · khối nổi</option><option value="flat">Phối cảnh phẳng</option><option value="model">Sa bàn nền sáng</option></select></label>
-      <label>Độ mờ <select id="air3d-opacity"><option value="0.5">50%</option><option value="0.7">70%</option><option value="0.75" selected>75%</option><option value="0.85">85%</option><option value="1">100%</option></select></label>
-      <label>Độ nổi khối <input id="air3d-height" type="range" min="0.2" max="2" step="0.1" value="1" aria-label="Điều chỉnh độ nổi khối"> <output id="air3d-height-value">1×</output></label>
-      <label>Chuyển động <select id="air3d-motion"><option value="0">Tắt</option><option value="250">Nhanh</option><option value="600" selected>Bình thường</option><option value="1200">Chậm</option></select></label>
-      <button id="air3d-rotate" type="button" aria-pressed="false">Tự xoay</button><button id="air3d-reset" type="button">Góc nhìn mặc định</button>
-      <div class="air3d-camera" role="group" aria-label="Điều hướng camera"><div class="air3d-cube-scene"><div class="air3d-cube" id="air3d-cube"><button type="button" data-camera="top">Trên</button><button type="button" data-camera="north">Bắc</button><button type="button" data-camera="east">Đông</button><button type="button" data-camera="south">Nam</button><button type="button" data-camera="west">Tây</button></div></div><div class="air3d-camera-actions"><span id="air3d-compass">Bắc ↑</span><button type="button" data-camera="perspective">Phối cảnh</button></div></div>
-      <details class="air3d-analysis"><summary>Phân tích không gian</summary><label>Năm gốc <select id="air3d-base-year"><option>2020</option><option>2021</option><option>2022</option><option>2023</option><option>2024</option><option>2025</option></select></label><button type="button" id="air3d-difference" aria-pressed="false">Chênh lệch so với năm gốc</button><button type="button" id="air3d-isolate" aria-pressed="false" disabled>Sa bàn đối tượng đã chọn</button><label>Độ nâng sa bàn <input id="air3d-lift" type="range" min="0" max="5000" step="100" value="1500"> <output id="air3d-lift-value">1.500 m</output></label><p id="air3d-analysis-status" role="status"></p><div id="air3d-ranking" aria-live="polite"></div></details>
-      <details class="air3d-analysis" id="air3d-lens-controls"><summary>Spatial Lens</summary><button type="button" id="air3d-lens-toggle" aria-pressed="false">Bật kính phân tích</button><label>Bán kính (km) <input type="range" id="air3d-lens-radius" min="1" max="30" step="1" value="5"> <output id="air3d-lens-radius-value">5 km</output></label><label><input type="checkbox" id="air3d-lens-lock"> Khóa tâm kính</label><div id="air3d-lens-result" aria-live="polite"></div></details>
-      <details class="air3d-analysis" id="air3d-section-controls"><summary>Mặt cắt không gian</summary><button id="air3d-section-draw" type="button" aria-pressed="false">Vẽ tuyến</button><button id="air3d-section-finish" type="button" disabled>Hoàn tất</button><button id="air3d-section-clear" type="button">Xóa tuyến</button><button id="air3d-section-export" type="button" disabled>Xuất CSV</button><div id="air3d-section-result" aria-live="polite"></div><div id="air3d-section-chart" aria-label="Biểu đồ giá trị dọc tuyến"></div></details>
-      <details class="air3d-analysis" id="air3d-layers-controls"><summary>Bóc tách lớp GIS</summary><button type="button" id="air3d-layers-toggle" aria-pressed="false">Tách lớp vector</button><label>Khoảng cách (m) <input type="range" id="air3d-layers-gap" min="100" max="4000" step="100" value="1000"> <output id="air3d-layers-gap-value">1.000 m</output></label><label><input type="checkbox" id="air3d-layers-admin" checked> Ranh giới quận/huyện <input type="range" id="air3d-layers-admin-opacity" min="0" max="1" step="0.1" value="0.4" aria-label="Độ mờ ranh giới"></label><label><input type="checkbox" id="air3d-layers-grid" checked> Geometry ô lưới <input type="range" id="air3d-layers-grid-opacity" min="0" max="1" step="0.1" value="0.4" aria-label="Độ mờ ô lưới"></label><label><input type="checkbox" id="air3d-layers-values" checked> Giá trị ô nhiễm <input type="range" id="air3d-layers-values-opacity" min="0" max="1" step="0.1" value="0.75" aria-label="Độ mờ giá trị"></label><p id="air3d-layers-status" role="status"></p></details>
-      <button id="air3d-export" type="button">Tải ảnh PNG</button>
-      <p id="air3d-note"></p>
-    </div>
-    <div id="air3d-cinematic" class="air3d-cinematic" hidden aria-label="Điều khiển trình diễn 3D"><strong id="air3d-cinematic-title"></strong><div><button type="button" id="air3d-cinematic-prev" title="Cảnh trước">‹</button><button type="button" id="air3d-cinematic-play">Phát</button><button type="button" id="air3d-cinematic-next" title="Cảnh tiếp">›</button><button type="button" id="air3d-cinematic-restart">Bắt đầu lại</button></div><progress id="air3d-cinematic-progress" value="0" max="3"></progress><label>Tốc độ <select id="air3d-cinematic-speed"><option value="1.5">Chậm</option><option value="1" selected>Vừa</option><option value="0.6">Nhanh</option></select></label><button type="button" id="air3d-cinematic-fullscreen">Toàn màn hình</button><button type="button" id="air3d-cinematic-exit">Thoát</button></div>
     <div id="legend" class="map-ctl map-legend"></div>
     <div id="measure-panel" class="map-ctl measure-panel hidden" role="status" aria-live="polite"><div><span id="measure-message"></span><p id="analysis-result"></p></div><div class="measure-actions"><button type="button" id="measure-finish">Hoàn tất</button><button type="button" id="analyze-grid" class="hidden">Thống kê ô lưới</button></div></div>
     <button type="button" id="detail-toggle" class="map-ctl detail-toggle hidden" aria-controls="detail" aria-expanded="true" aria-label="Thu gọn thông tin"><i data-lucide="panel-right-close"></i></button>
@@ -163,13 +135,9 @@
 <script src="vendor/lucide.min.js"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="vendor/chart.umd.min.js"></script>
-<script src="vendor/maplibre-gl.js"></script>
 <script src="js/api.js"></script>
 <script src="js/common.js"></script>
 <link rel="stylesheet" href="css/ban-do.css">
-<script src="js/spatial-inspector.js"></script>
-<script src="js/airmap-cross-section.js"></script>
-<script src="js/airmap-3d.js"></script>
 <script src="js/ban-do.js"></script>
 </body>
 </html>

@@ -2,6 +2,9 @@ const jwt = require('jsonwebtoken');
 const { LoiHttp } = require('./loi');
 
 const BI_MAT = process.env.JWT_SECRET || 'khong-khi-hcm-bi-mat-phat-trien';
+if (process.env.NODE_ENV === 'production' && (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 32)) {
+  throw new Error('JWT_SECRET phải có ít nhất 32 ký tự trong môi trường production');
+}
 const THOI_HAN = process.env.JWT_EXPIRES_IN || '8h';
 
 function kyToken(nguoiDung) {

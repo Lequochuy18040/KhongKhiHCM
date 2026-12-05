@@ -1,6 +1,5 @@
 const fs = require('fs');
 const path = require('path');
-const bcrypt = require('bcryptjs');
 const { LoiHttp, loi404 } = require('../loi');
 const { MA_THONG_SO, TRUONG_LOP_DU_LIEU } = require('../hang-so');
 const { lamTron, trungBinh, tong, nhoNhat, lonNhat, demSo } = require('../tien-ich');
@@ -171,26 +170,21 @@ const khoFile = {
 
   async khoiTao() {
     if (!fs.existsSync(THU_MUC_DU_LIEU)) console.warn(`[kho-file] Chưa có thư mục dữ liệu ${THU_MUC_DU_LIEU}`);
-    let tep = null;
-    try {
-      tep = docTep('nguoi_dung.json', false);
-    } catch {
-      tep = null;
-    }
-    const ds =
-      tep && Array.isArray(tep.giaTri) && tep.giaTri.length
-        ? tep.giaTri
-        : [{ id: 1, ten_dang_nhap: 'admin', mat_khau: 'admin123', ho_ten: 'Quản trị viên' }];
-    this.nguoiDung = ds.map((u, i) => ({
-      id: u.id ?? i + 1,
-      ten_dang_nhap: u.ten_dang_nhap,
-      mat_khau: /^\$2[aby]\$/.test(u.mat_khau || '') ? u.mat_khau : bcrypt.hashSync(String(u.mat_khau || ''), 10),
-      ho_ten: u.ho_ten || u.ten_dang_nhap,
-    }));
+    this.nguoiDung = [];
   },
 
   async timNguoiDung(tenDangNhap) {
     return this.nguoiDung.find((u) => u.ten_dang_nhap === tenDangNhap) || null;
+  },
+
+  async timTuVanTheoKy(thongSo, maQuan, nam, thang) {
+    const rows = docTep('tu_van.json', false)?.giaTri || [];
+    return rows.find(r => r.thong_so === thongSo && r.ma_quan === maQuan && Number(r.nam) === nam && (r.thang == null ? null : Number(r.thang)) === thang) || null;
+  },
+
+  async goiYTuVan() {
+    const rows = docTep('tu_van.json', false)?.giaTri || [];
+    return rows.filter(r => r.thang == null).slice(0, 3).map(r => r.cau_hoi);
   },
 
   async danhSachQuan() {

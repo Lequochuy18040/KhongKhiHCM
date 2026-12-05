@@ -11,6 +11,7 @@
     { href: 'tra-cuu.html', label: 'Tra cứu' },
     { href: 'thong-ke.html', label: 'Thống kê' },
     { href: 'so-sanh.html', label: 'So sánh' },
+    { href: 'du-bao.html', label: 'Dự báo' },
     { href: 'phuong-phap.html', label: 'Dữ liệu & phương pháp' },
     { href: 'quan-tri.html', label: 'Quản trị' }
   ];
@@ -42,7 +43,7 @@
       '<div class="portal-mast"><a class="portal-brand" href="index.html"><img src="images/logo-hcmunre.png" alt="Logo Trường Đại học Tài nguyên và Môi trường TP.HCM"><span><small>ĐỒ ÁN TỐT NGHIỆP · VIỄN THÁM VÀ GIS</small><strong>HỆ THỐNG ĐÁNH GIÁ CHẤT LƯỢNG KHÔNG KHÍ TP. HỒ CHÍ MINH</strong></span></a></div><div class="site-header__bar">' +
       '<button class="nav-toggle" type="button" aria-label="Mở menu" aria-expanded="false"><i data-lucide="menu"></i></button>' +
       '<nav class="nav" aria-label="Điều hướng chính">' +
-      NAV.map((n, i) => '<a href="' + n.href + '"' + (n.href === cur ? ' class="is-active" aria-current="page"' : '') + '><i data-lucide="' + ['house','map-pinned','search','chart-column','arrow-left-right','layers','settings'][i] + '"></i>' + n.label + '</a>').join('') +
+      NAV.map((n, i) => '<a href="' + n.href + '"' + (n.href === cur ? ' class="is-active" aria-current="page"' : '') + '><i data-lucide="' + ['house','map-pinned','search','chart-column','arrow-left-right','chart-no-axes-combined','layers','settings'][i] + '"></i>' + n.label + '</a>').join('') +
       '</nav></div><div class="scale-strip" aria-hidden="true">' +
       FALLBACK_PARAMS[0].thang_mau.map((c) => '<span style="background:' + c + '"></span>').join('') +
       '</div>';
@@ -275,7 +276,7 @@
   const BASEMAPS = {
     positron: { ten: 'Nền xám sáng', url: 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', opt: { maxZoom: 19, maxNativeZoom: 16, attribution: 'Nền: Esri, HERE, Garmin, &copy; OpenStreetMap' }, nhan: 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}' },
     imagery: { ten: 'Ảnh vệ tinh Esri', url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', opt: { maxZoom: 19, attribution: 'Ảnh: Esri, Maxar, Earthstar Geographics' } },
-    osm: { ten: 'OpenStreetMap', url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png', opt: { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>' } }
+    osm: { ten: 'OpenStreetMap', url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png', fallback: 'https://tile.openstreetmap.de/{z}/{x}/{y}.png', opt: { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>' } }
   };
 
   const TILE_REF = { referrerPolicy: 'strict-origin-when-cross-origin' };
@@ -295,6 +296,53 @@
   function basemapLayer(key, map) {
     const b = BASEMAPS[key];
     const base = tileLayer(b.url, Object.assign({}, TILE_REF, b.opt));
+    if (b.fallback) {
+      let errors = 0, usingFallback = false, primaryTimer = null, primaryLoaded = false, fallbackTimer = null, fallbackLoaded = false;
+      base.on('tileload', () => {
+        if (!usingFallback) { primaryLoaded = true; clearTimeout(primaryTimer); return; }
+        fallbackLoaded = true;
+        clearTimeout(fallbackTimer);
+      });
+      base.on('remove', () => { clearTimeout(primaryTimer); clearTimeout(fallbackTimer); });
+      function useFallback() {
+        if (usingFallback || !base._map) return;
+        usingFallback = true;
+        // Re-add the same layer instead of calling setUrl's redraw. Leaflet
+        // 1.9 redraw uses the fractional map zoom directly in tile URLs.
+        const activeMap = base._map;
+        activeMap.removeLayer(base);
+        // The DE server publishes tiles through zoom 18; preserve map zoom 19
+        // by letting Leaflet scale the nearest available tiles.
+        base.options.maxNativeZoom = 18;
+        base.options.attribution = b.opt.attribution + ' · Tiles: <a href="https://www.openstreetmap.de/">OpenStreetMap Deutschland</a>';
+        base.setUrl(b.fallback, true);
+        base.addTo(activeMap);
+        base.bringToBack();
+        fallbackTimer = setTimeout(() => {
+          if (base._map !== activeMap || fallbackLoaded) return;
+          // If both OSM hosts are unreachable, keep the map usable and make
+          // the temporary provider explicit in both the control and attribution.
+          activeMap.removeLayer(base);
+          base.options.maxNativeZoom = undefined;
+          base.options.attribution = 'Nền đường dự phòng: &copy; <a href="https://www.esri.com/">Esri</a>, HERE, Garmin, &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>';
+          base.setUrl('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', true);
+          base.addTo(activeMap);
+          base.bringToBack();
+          const choice = activeMap.getContainer().querySelector('.basemap-ctl input[value="osm"]')?.parentElement;
+          if (choice && !choice.querySelector('.basemap-fallback-status')) {
+            const status = document.createElement('small');
+            status.className = 'basemap-fallback-status';
+            status.textContent = ' · Esri tạm thời';
+            choice.appendChild(status);
+          }
+          toast('Không tải được OpenStreetMap; đang dùng tạm nền đường Esri.', 'error');
+        }, 12000);
+      }
+      base.on('add', () => {
+        if (!usingFallback) primaryTimer = setTimeout(() => { if (!primaryLoaded) useFallback(); }, 8000);
+      });
+      base.on('tileerror', () => { if (!usingFallback && ++errors >= 3) useFallback(); });
+    }
     if (!b.nhan || !map) return base;
     ensureLabelPane(map);
     const labels = tileLayer(b.nhan, Object.assign({}, TILE_REF, { maxZoom: 19, maxNativeZoom: 16, pane: 'nhan', opacity: 0.85 }));
@@ -320,6 +368,7 @@
         div.querySelector('.basemap-ctl__head').addEventListener('click', () => div.classList.toggle('is-collapsed'));
         div.addEventListener('change', (e) => {
           if (e.target.name && e.target.name.indexOf('bm-') === 0) {
+            div.querySelector('.basemap-fallback-status')?.remove();
             map.removeLayer(current);
             current = basemapLayer(e.target.value, map).addTo(map);
             current.bringToBack();

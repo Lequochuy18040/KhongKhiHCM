@@ -1,7 +1,6 @@
 const fs = require('fs');
 const path = require('path');
 const { Client } = require('pg');
-const bcrypt = require('bcryptjs');
 
 try {
   require('dotenv').config({ path: path.join(__dirname, '..', '.env') });
@@ -160,16 +159,6 @@ async function napLuoi(client) {
   return { so_o: luoi.features.length, so_gia_tri: dong.length, so_gia_tri_thang: dongThang.length };
 }
 
-async function taoQuanTri(client) {
-  const bam = await bcrypt.hash('admin123', 10);
-  await client.query(
-    `INSERT INTO nguoi_dung (ten_dang_nhap, mat_khau, ho_ten, vai_tro)
-     VALUES ($1, $2, $3, 'quan_tri')
-     ON CONFLICT (ten_dang_nhap) DO UPDATE SET mat_khau = EXCLUDED.mat_khau`,
-    ['admin', bam, 'Quản trị viên']
-  );
-}
-
 async function chay() {
   const client = new Client({ connectionString: DATABASE_URL });
   await client.connect();
@@ -183,7 +172,6 @@ async function chay() {
     const soLop = await napLopDuLieu(client);
     const soThongKe = await napThongKeThang(client);
     const luoi = await napLuoi(client);
-    await taoQuanTri(client);
     await client.query('COMMIT');
     await client.query('ANALYZE');
     console.log('Đã nạp dữ liệu vào PostGIS:');
@@ -193,7 +181,6 @@ async function chay() {
     console.log('  Lớp dữ liệu:', soLop);
     console.log('  Thống kê tháng:', soThongKe);
     console.log('  Ô lưới:', luoi.so_o, '| Giá trị lưới năm:', luoi.so_gia_tri, '| Giá trị lưới tháng:', luoi.so_gia_tri_thang);
-    console.log('  Tài khoản quản trị: admin / admin123');
   } catch (loi) {
     await client.query('ROLLBACK').catch(() => {});
     throw loi;

@@ -1,6 +1,8 @@
 const express = require('express');
 const { layKho } = require('../kho');
 const router = express.Router();
+const fs = require('fs');
+const path = require('path');
 const REFUSAL = 'Câu hỏi không nằm trong tài liệu hệ thống. Vui lòng liên hệ admin để giải quyết.';
 const NO_DATA = 'Hiện tại hệ thống chưa có dữ liệu phù hợp với câu hỏi này. Vui lòng thử lại với khu vực hoặc thời gian khác.';
 const norm = s => String(s || '').toLowerCase().normalize('NFKC').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/(\d),(\d)/g, '$1.$2').replace(/[^a-z0-9. ]/g, ' ').replace(/\s+/g, ' ').trim();
@@ -53,6 +55,18 @@ router.post('/airbot', async (req, res) => {
     const month = monthMatch ? Number(monthMatch[1]) : (yearMatches.length || /\b(ca nam|theo nam)\b/.test(q) ? null : Number.isInteger(prev.thang) ? prev.thang : null);
     const context = { thong_so: ma, ma_quan: area?.ma || null, nam: year, thang: month, nam_truoc: yearMatches.length ? (validYear(prev.nam) && prev.nam !== year ? prev.nam : validYear(prev.nam_truoc) ? prev.nam_truoc : null) : validYear(prev.nam_truoc) ? prev.nam_truoc : null };
     const result = (text, type, source, choices) => reply(text, type, { ngu_canh: context, ...(source ? { nguon: source } : {}), ...(choices ? { goi_y: suggestions } : {}) });
+    if (/\bdu bao\b/.test(q) || (yearMatches.some(y=>y>=2026&&y<=2035) && ['trend','compare','ranking'].includes(intent))) {
+      if (!param || !year || year < 2026 || year > 2035 || (month !== null && (month < 1 || month > 12))) return result('Vui lòng cung cấp thông số và năm dự báo 2026–2035; có thể chọn quận/huyện và tháng.', 'can_bo_sung');
+      const file=path.join(__dirname,'..','..','data','du_bao','ket_qua_du_bao.json');
+      const all=JSON.parse(fs.readFileSync(file,'utf8')).filter(r=>r.thong_so===ma);
+      const value=(y,region)=>{const rows=all.filter(r=>r.nam===y&&(!region||r.ma_quan===region)&&(!month||r.thang===month));return rows.length===(month?1:12)*(region?1:districts.length)?rows.reduce((sum,r)=>sum+r.gia_tri,0)/rows.length:null;};
+      const source='data/du_bao/ket_qua_du_bao.json',limit=' Năm 2026 thuộc chân trời 12 tháng đã đánh giá; 2027–2030 là ngoại suy dài hạn và 2031–2035 là ngoại suy mở rộng chỉ để tham khảo, chưa được kiểm định ở chân trời tương ứng.';
+      if(intent==='ranking') {const ranked=districts.map(d=>({...d,value:value(year,d.ma)}));if(ranked.some(d=>d.value===null))return result(NO_DATA,'thieu_du_lieu');ranked.sort((a,b)=>/\bthap nhat\b/.test(q)?a.value-b.value:b.value-a.value);const d=ranked[0];return result(`${param.ten} dự báo ${year}: ${d.ten} ${/\bthap nhat\b/.test(q)?'thấp nhất':'cao nhất'}, ${format(d.value)} ${param.don_vi}.`+limit,'du_bao',source);}
+      if(intent==='trend'||intent==='compare'){const years=yearMatches.length>=2?[yearMatches[0],yearMatches[1]]:[2026,year];if(years.some(y=>y<2026||y>2035))return result('Vui lòng chọn các năm dự báo từ 2026 đến 2035.','can_bo_sung');const selectedYears=intent==='trend'?Array.from({length:Math.abs(years[1]-years[0])+1},(_,i)=>Math.min(...years)+i):years;const vals=selectedYears.map(y=>({y,v:value(y,area?.ma)}));if(vals.some(x=>x.v===null))return result(NO_DATA,'thieu_du_lieu');return result(`${param.ten} ${area?.ten||'toàn TP.HCM (trung bình không trọng số 24 quận/huyện)'}, ${month?'tháng '+month+', ':''}trung bình dự báo: `+vals.map(x=>`${x.y}: ${format(x.v)}`).join('; ')+` ${param.don_vi}.`+limit,'du_bao',source);}
+      if(!area)return result('Vui lòng cung cấp quận/huyện để tra cứu giá trị dự báo.','can_bo_sung');
+      const v=value(year,area.ma);if(v===null)return result(NO_DATA,'thieu_du_lieu');
+      return result(`Dự báo ${param.ten} tại ${area.ten}, ${month?'tháng '+month+'/':'năm '}${year}: ${format(v)} ${param.don_vi}.`+limit,'du_bao',source);
+    }
     const related = matches.length || matchesArea.length || yearMatches.length || /\b(khong khi|o nhiem|bui min|thong so|tra cuu|khu vuc|thang|nam|so sanh|dien bien|phuong phap|don vi|huong dan)\b/.test(q);
     if (!related && !(/^co$/i.test(raw.trim()))) return reply(REFUSAL, 'ngoai_pham_vi');
     if (intent === 'help') return result('Chọn Bản đồ để xem phân bố, Tra cứu để chọn khu vực và thời gian, hoặc Thống kê và So sánh để xem kết quả theo kỳ.', 'huong_dan', 'Giao diện hệ thống');

@@ -5,7 +5,7 @@ const express = require('express');
 const compression = require('compression');
 const helmet = require('helmet');
 const morgan = require('morgan');
-const { khoiTaoKho } = require('./kho');
+const { khoiTaoKho, layKho } = require('./kho');
 const { xuLyKhongTimThay, xuLyLoiTapTrung } = require('./loi');
 
 const CONG = Number(process.env.PORT) || 3000;
@@ -26,7 +26,7 @@ html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#f6fbf6}
 <script>
 (function(){
   const frame=document.getElementById('app-frame');
-  const pages=['/index.html','/ban-do.html','/tra-cuu.html','/thong-ke.html','/so-sanh.html','/phuong-phap.html','/quan-tri.html'];
+  const pages=['/index.html','/ban-do.html','/tra-cuu.html','/thong-ke.html','/so-sanh.html','/du-bao.html','/phuong-phap.html','/quan-tri.html'];
   const key='khk_current_page';
   function pageUrl(value){
     try{const url=new URL(value,location.origin);return url.origin===location.origin&&pages.includes(url.pathname)?url.pathname+url.search+url.hash:null;}catch(e){return null;}
@@ -75,9 +75,16 @@ function taoUngDung() {
     res.setHeader('Cache-Control', 'no-store');
     next();
   });
+  api.use((req, res, next) => {
+    if (layKho().cheDo === 'file' && !['GET', 'HEAD', 'OPTIONS'].includes(req.method) && req.path !== '/airbot') {
+      return res.status(403).json({ loi: 'Chế độ dữ liệu file chỉ cho phép đọc.' });
+    }
+    next();
+  });
   api.use(require('./routes/danh-muc'));
   api.use(require('./routes/ban-do'));
   api.use(require('./routes/thong-ke'));
+  api.use(require('./routes/du-bao'));
   api.use(require('./routes/airbot'));
   api.use(require('./routes/xuat'));
   api.use(require('./routes/auth'));

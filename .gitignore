@@ -4,6 +4,7 @@ node_modules/
 !.env.example
 *.md
 !AIRHCM_BAO_CAO_DU_BAO_CUOI.md
+!AIRHCM_BAO_CAO_VUNG_DEM.md
 *.txt
 !requirements.txt
 .venv-forecast/

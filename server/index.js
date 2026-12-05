@@ -76,13 +76,15 @@ function taoUngDung() {
     next();
   });
   api.use((req, res, next) => {
-    if (layKho().cheDo === 'file' && !['GET', 'HEAD', 'OPTIONS'].includes(req.method) && req.path !== '/airbot') {
+    if (layKho().cheDo === 'file' && !['GET', 'HEAD', 'OPTIONS'].includes(req.method) && req.path !== '/airbot' && req.path !== '/ban-do/vung-dem') {
       return res.status(403).json({ loi: 'Chế độ dữ liệu file chỉ cho phép đọc.' });
     }
     next();
   });
   api.use(require('./routes/danh-muc'));
   api.use(require('./routes/ban-do'));
+  api.use(require('./routes/tim-dia-diem'));
+  api.use(require('./routes/vung-dem'));
   api.use(require('./routes/thong-ke'));
   api.use(require('./routes/du-bao'));
   api.use(require('./routes/airbot'));

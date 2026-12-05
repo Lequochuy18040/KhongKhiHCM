@@ -46,6 +46,12 @@ function taoKhoPostgis(urlKetNoi) {
   return {
     cheDo: 'postgis',
 
+    async giaoVungDem(lon, lat, radius) {
+      const { rows } = await truyVan(`WITH b AS (SELECT ST_Buffer(ST_Transform(ST_SetSRID(ST_MakePoint($1,$2),4326),32648),$3,32) g), intersections AS (SELECT r.ma,r.ten, ST_Intersection(ST_Transform(ST_MakeValid(r.geom),32648),b.g) g FROM ranh_gioi r CROSS JOIN b WHERE ST_Intersects(ST_Transform(ST_MakeValid(r.geom),32648),b.g)) SELECT ma,ten,ST_Area(g)::float8 area,ST_AsGeoJSON(ST_Transform(g,4326))::json geometry FROM intersections WHERE ST_Area(g)>0`, [lon,lat,radius]);
+      const grid = await truyVan(`WITH b AS (SELECT ST_Buffer(ST_Transform(ST_SetSRID(ST_MakePoint($1,$2),4326),32648),$3,32) g) SELECT count(*)::int n FROM o_luoi o CROSS JOIN b WHERE ST_Intersects(ST_Transform(ST_MakeValid(o.geom),32648),b.g) AND ST_Area(ST_Intersection(ST_Transform(ST_MakeValid(o.geom),32648),b.g))>0`,[lon,lat,radius]);
+      return { areas:rows, cells:grid.rows[0].n };
+    },
+
     async khoiTao() {
       await truyVan('SELECT 1 FROM thong_ke_thang LIMIT 1');
       await truyVan('SELECT PostGIS_Version()');

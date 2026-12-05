@@ -16,6 +16,7 @@
   let playTimer = null;
   let playGeneration = 0;
   let searchFeatures = [];
+  let searchItems = [], searchActive = -1, searchVersion = 0, searchPlace = '';
   let printView = null;
   let renderedPrint = null;
   let printing = false;
@@ -160,6 +161,7 @@
         lyr.on('click', (e) => {
           L.DomEvent.stopPropagation(e);
           if (measureMode) { addMeasurePoint(e.latlng); return; }
+          searchPlace='';
           const ma = state.mode === 'luoi' ? f.properties.ma_quan : f.properties.ma;
           handleClick(e.latlng, ma);
         });
@@ -194,6 +196,7 @@
 
   async function refresh(opts = {}) {
     const seq = ++requestSeq;
+    document.dispatchEvent(new Event('airhcm-bo-loc-thay-doi'));
     analysisSeq++; if (analysisPolygon) el('analysis-result').textContent = 'Bộ lọc đã đổi. Nhấn Thống kê ô lưới để cập nhật.';
     lookupSeq++; monthlyChartSeq++; if (!el('detail').classList.contains('hidden') && state.point && opts.lookup !== false) el('d-point-body').innerHTML = '<div class="loading-line"></div>';
     el('map-load-status').textContent = 'Đang tải lớp dữ liệu…'; el('map').setAttribute('aria-busy', 'true');
@@ -350,7 +353,7 @@
   async function lookupPoint() {
     const seq = ++lookupSeq;
     const ll = state.point;
-    el('d-point-h').textContent = 'Tra cứu tại ' + fmt.coord(ll.lat) + ', ' + fmt.coord(ll.lng) + ' · ' + (state.thang ? 'tháng ' + state.thang + '/' + state.nam : 'năm ' + state.nam);
+    el('d-point-h').textContent = (searchPlace ? searchPlace + ' · ' : 'Tra cứu tại ') + fmt.coord(ll.lat) + ', ' + fmt.coord(ll.lng) + ' · ' + (state.thang ? 'tháng ' + state.thang + '/' + state.nam : 'năm ' + state.nam);
     el('d-point-body').innerHTML = '<div class="loading-line"></div>';
     try {
       const q = { lat: ll.lat.toFixed(5), lng: ll.lng.toFixed(5), nam: state.nam };
@@ -363,6 +366,7 @@
         updateCsv();
         updateDetail(false);
       }
+      if (searchPlace && res.quan) el('d-point-h').textContent += ' · ' + res.quan.ten;
       const rows = (res.gia_tri || []).map((g) => {
         const p = params.find((x) => x.ma === g.thong_so) || { ten: g.thong_so, don_vi: '' };
         const sc = PM_REFERENCES[p.ma] && !state.thang ? pmReferenceScale(p.ma) : App.paramScale(p);
@@ -372,8 +376,8 @@
         return '<tr' + (p.ma === state.ma ? ' class="point-row--active"' : '') + '><td class="point-param"><div class="point-param__name">' + (c ? '<span class="swatch" style="background:' + c + '"></span>' : '<span class="swatch"></span>') + App.escapeHtml(p.ten) + (p.loai === 'thu_nghiem' ? '<span class="muted">*</span>' : '') + '</div>' + (label ? '<span class="point-param__status" title="Phân mức theo ' + source + '">' + App.escapeHtml(label) + '</span>' : '') +
           '</td><td class="num">' + fmt.num(g.gia_tri_khu_vuc) + '</td><td class="num">' + fmt.num(g.gia_tri_o_luoi) + '</td><td class="point-unit">' + App.escapeHtml(p.don_vi) + '</td></tr>';
       }).join('');
-      el('d-point-body').innerHTML = res.gia_tri && res.gia_tri.length
-        ? '<table class="mini point-table"><colgroup><col><col><col><col></colgroup><thead><tr><th>Thông số</th><th class="num">TB quận</th><th class="num">Ô lưới</th><th>Đơn vị</th></tr></thead><tbody>' + rows + '</tbody></table>'
+      el('d-point-body').innerHTML = !res.quan ? '<p class="small muted">Địa điểm nằm ngoài phạm vi nghiên cứu, không có dữ liệu chất lượng không khí AIRHCM.</p>' : res.gia_tri && res.gia_tri.length
+        ? '<table class="mini point-table"><colgroup><col><col><col><col></colgroup><thead><tr><th>Thông số</th><th class="num">TB quận</th><th class="num">Ô lưới</th><th>Đơn vị</th></tr></thead><tbody>' + rows + '</tbody></table><p class="small muted">Nguồn: dữ liệu nghiên cứu AIRHCM từ vệ tinh, tổng hợp theo quận/huyện hoặc ô lưới; không phải phép đo trực tiếp tại địa điểm.</p>'
         : '<p class="small muted">Điểm nằm ngoài vùng nghiên cứu, không có giá trị.</p>';
     } catch (e) {
       if (seq === lookupSeq) el('d-point-body').innerHTML = '<p class="small muted">' + App.escapeHtml(e.message) + '</p>';
@@ -430,14 +434,16 @@
     App.addBasemapControl(map, 'osm', 'topleft');
     measureGroup = L.layerGroup().addTo(map);
     map.on('click', (e) => {
+      if (window.vungDemDangMo) return;
       if (measureMode) { addMeasurePoint(e.latlng); return; }
+      searchPlace='';
       state.quan = null;
       handleClick(e.latlng, null);
     });
   }
 
   function clearMeasure() { analysisSeq++; analysisPolygon=null; measureMode=null; measurePoints=[]; if(measureGroup) measureGroup.clearLayers(); el('measure-panel').classList.add('hidden'); el('analyze-grid').classList.add('hidden'); el('analysis-result').textContent=''; ['tool-distance','tool-area','tool-rectangle'].forEach(id=>el(id).setAttribute('aria-pressed','false')); if(map) map.getContainer().style.cursor=''; }
-  function startMeasure(mode) { if(measureMode===mode){clearMeasure();return;} clearMeasure(); measureMode=mode; el('tool-'+mode).setAttribute('aria-pressed','true'); el('measure-panel').classList.remove('hidden'); el('measure-message').textContent=mode==='distance'?'Chọn ít nhất 2 điểm trên bản đồ để đo khoảng cách.':mode==='rectangle'?'Chọn hai góc đối diện của hình chữ nhật.':'Chọn ít nhất 3 đỉnh để đo diện tích đa giác.'; el('measure-finish').disabled=true; map.getContainer().style.cursor='crosshair'; }
+  function startMeasure(mode) { document.dispatchEvent(new Event('airhcm-dong-vung-dem')); if(measureMode===mode){clearMeasure();return;} clearMeasure(); measureMode=mode; el('tool-'+mode).setAttribute('aria-pressed','true'); el('measure-panel').classList.remove('hidden'); el('measure-message').textContent=mode==='distance'?'Chọn ít nhất 2 điểm trên bản đồ để đo khoảng cách.':mode==='rectangle'?'Chọn hai góc đối diện của hình chữ nhật.':'Chọn ít nhất 3 đỉnh để đo diện tích đa giác.'; el('measure-finish').disabled=true; map.getContainer().style.cursor='crosshair'; }
   function measureArea(points) { const rad=Math.PI/180,R=6371008.8; let sum=0; for(let i=0;i<points.length;i++){const a=points[i],b=points[(i+1)%points.length]; sum+=(b.lng-a.lng)*rad*(2+Math.sin(a.lat*rad)+Math.sin(b.lat*rad));}return Math.abs(sum*R*R/2); }
   function isSimplePolygon(p) { const orient=(a,b,c)=>(b.lng-a.lng)*(c.lat-a.lat)-(b.lat-a.lat)*(c.lng-a.lng); for(let i=0;i<p.length;i++)for(let j=i+1;j<p.length;j++){if(j===i+1||(i===0&&j===p.length-1))continue;const a=p[i],b=p[(i+1)%p.length],c=p[j],d=p[(j+1)%p.length];if(orient(a,b,c)*orient(a,b,d)<=0&&orient(c,d,a)*orient(c,d,b)<=0)return false;}return true; }
   function addMeasurePoint(point) { measurePoints.push(point); measureGroup.clearLayers(); measurePoints.forEach(p=>L.circleMarker(p,{radius:4,color:'#145d3e',fillOpacity:1,interactive:false}).addTo(measureGroup)); if(measurePoints.length>1) L.polyline(measurePoints,{color:'#145d3e',weight:3,dashArray:'6 4',interactive:false}).addTo(measureGroup); const count=measurePoints.length; el('measure-finish').disabled=count<(measureMode==='area'?3:2); if(measureMode==='distance'){const metres=measurePoints.slice(1).reduce((sum,p,i)=>sum+measurePoints[i].distanceTo(p),0);el('measure-message').textContent='Khoảng cách: '+fmt.num(metres/1000,2)+' km · '+count+' điểm';}else if(measureMode==='rectangle' && count===2){const a=measurePoints[0],b=measurePoints[1]; measurePoints=[a,L.latLng(a.lat,b.lng),b,L.latLng(b.lat,a.lng)];if(measureArea(measurePoints)<1){el('measure-message').textContent='Hai góc phải tạo thành vùng có diện tích.';clearMeasure();return;} finishMeasure();}else if(measureMode==='area'){el('measure-message').textContent=count>=3?'Diện tích ước tính: '+fmt.num(measureArea(measurePoints)/1000000,2)+' km² · '+count+' đỉnh':'Chọn ít nhất 3 đỉnh để đo diện tích.';} }
@@ -478,7 +484,11 @@
     }
     el('print-map-subtitle').textContent = renderedPrint.subtitle;
     el('print-map-date').textContent = 'Thời gian in: ' + new Intl.DateTimeFormat('vi-VN', { dateStyle: 'short', timeStyle: 'short', timeZone: 'Asia/Ho_Chi_Minh' }).format(new Date());
-    el('print-map-note').textContent = renderedPrint.count ? renderedPrint.note : 'Không có dữ liệu trong lớp và thời gian này.';
+    el('print-map-note').textContent = (renderedPrint.count ? renderedPrint.note : 'Không có dữ liệu trong lớp và thời gian này.') + (window.ghiChuVungDem || '');
+    const vd=window.banInVungDem;
+    let report=el('vung-dem-ban-in');
+    if(!report){report=document.createElement('section');report.id='vung-dem-ban-in';document.body.appendChild(report);}
+    report.innerHTML=vd?'<h1>Phân tích vùng đệm</h1><p>Tâm: '+vd.data.tam.map(x=>fmt.num(x,6)).join(', ')+' · Bán kính: '+fmt.num(vd.data.ban_kinh_m/1000,2)+' km · '+App.escapeHtml(vd.data.thong_so.ten)+' · '+(vd.data.thang?'Tháng '+vd.data.thang+'/':'Năm ')+vd.data.nam+'</p><p>Diện tích vùng đệm: '+fmt.num(vd.data.dien_tich_vung_dem/1e6,2)+' km² · Trong phạm vi: '+fmt.num(vd.data.dien_tich_trong/1e6,2)+' km² · Dữ liệu hợp lệ: '+fmt.pct(vd.data.ti_le_du_lieu*100)+'</p><table><thead><tr><th>Quận/huyện</th><th>Giá trị</th><th>Giao cắt km²</th><th>Tỷ lệ</th></tr></thead><tbody>'+vd.rows.map(p=>'<tr><td>'+App.escapeHtml(p.ten)+'</td><td>'+fmt.num(p.gia_tri)+' '+App.escapeHtml(vd.data.thong_so.don_vi)+'</td><td>'+fmt.num(p.area/1e6,2)+'</td><td>'+fmt.pct(p.area/vd.data.dien_tich_trong*100)+'</td></tr>').join('')+'</tbody></table><h2>Nhận xét</h2>'+vd.remarks.map(s=>'<p>'+s+'</p>').join('')+'<h2>Nguồn và giới hạn</h2><p>'+App.escapeHtml(vd.data.canh_bao)+'</p><p>Nguồn: dữ liệu nghiên cứu AIRHCM và kết quả dự báo đã công bố; bản đồ nền theo ghi công trên bản đồ.</p>':'';
     el('legend').innerHTML = renderedPrint.count ? renderedPrint.legend : '';
     document.title = 'Ban-do-' + renderedPrint.ma + '-' + renderedPrint.nam + (renderedPrint.thang ? '-' + String(renderedPrint.thang).padStart(2, '0') : '');
     document.body.classList.add('print-layout');
@@ -492,7 +502,7 @@
     }
     map.invalidateSize({ pan: false, animate: false });
     // Paper should frame the data, not the potentially distant screen viewport.
-    const bounds = layer && layer.getBounds();
+    const bounds = vd ? L.geoJSON(vd.data.vung_dem).getBounds() : layer && layer.getBounds();
     if (bounds && bounds.isValid()) {
       map.options.zoomSnap = 0.1;
       map.fitBounds(bounds, { animate: false, reset: true, padding: [24, 24] });
@@ -565,6 +575,22 @@
     }
   }
 
+  function setupMapSearch() {
+    const input=el('map-search'),list=el('map-search-options'),status=el('map-search-status'),clear=el('map-search-clear');
+    const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[đĐ]/g,'d').toLowerCase().replace(/\./g,'').replace(/\s+/g,' ').trim();
+    function distance(a,b){let row=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){let next=[i];for(let j=1;j<=b.length;j++)next[j]=Math.min(next[j-1]+1,row[j]+1,row[j-1]+(a[i-1]===b[j-1]?0:1));row=next;}return row[b.length];}
+    function districts(text){const q=norm(text),alias=q.replace(/^q\s*(\d+)$/,'quan $1').replace(/^h\s*(\S+)/,'huyen $1');if(!q)return [];return searchFeatures.map(f=>{const name=norm(f.properties.ten),code=norm(f.properties.ma),short=name.replace(/^(quan|huyen|thanh pho) /,'');let score=name===alias||code===q?0:short===alias?1:name.startsWith(alias)||short.startsWith(alias)?2:name.includes(alias)||short.includes(alias)?3:distance(short,alias)<=Math.max(1,Math.floor(alias.length/5))?4:99;return {feature:f,score,ten:f.properties.ten,dia_chi:'Quận/huyện · Ranh giới nghiên cứu AIRHCM'};}).filter(x=>x.score<99).sort((a,b)=>a.score-b.score||a.ten.localeCompare(b.ten,'vi')).slice(0,8);}
+    function hide(){list.hidden=true;input.setAttribute('aria-expanded','false');searchActive=-1;input.removeAttribute('aria-activedescendant');}
+    function mark(text,q){const normalized=norm(text),term=norm(q).replace(/^q\s*(\d+)$/,'quan $1');const index=normalized.indexOf(term);if(index<0||!term)return App.escapeHtml(text);return App.escapeHtml(text.slice(0,index))+'<mark>'+App.escapeHtml(text.slice(index,index+term.length))+'</mark>'+App.escapeHtml(text.slice(index+term.length));}
+    function render(items,text,external=false){searchItems=items;searchActive=-1;list.innerHTML=items.map((x,i)=>'<button type="button" role="option" id="search-option-'+i+'" data-index="'+i+'"><span class="search-result-icon">'+(x.feature?'⌖':'📍')+'</span><span><strong>'+mark(x.ten,text)+'</strong><small>'+App.escapeHtml(x.dia_chi||'')+'</small></span></button>').join('')+(external?'<div class="search-credit">Địa điểm: © OpenStreetMap contributors</div>':'');list.hidden=!items.length;input.setAttribute('aria-expanded',String(!!items.length));}
+    function select(item){if(!item)return;searchVersion++;hide();status.textContent='';setPlaying(false);state.quan=null;searchPlace=item.ten;input.value=item.ten;clear.hidden=false;map.setMaxBounds(null);if(item.feature){const bounds=L.geoJSON(item.feature).getBounds();map.fitBounds(bounds,{padding:[35,35],maxZoom:13});handleClick(bounds.getCenter(),item.feature.properties.ma);}else{const latlng=L.latLng(item.lat,item.lng);map.flyTo(latlng,15,{animate:!matchMedia('(prefers-reduced-motion: reduce)').matches});handleClick(latlng,null);}}
+    input.addEventListener('input',()=>{searchVersion++;clear.hidden=!input.value;status.textContent='';const q=input.value.trim();if(!q){hide();return;}const items=districts(q);render(items,q);if(!items.length){hide();status.textContent='Nhấn Enter hoặc kính lúp để tìm địa chỉ, địa điểm.';}});
+    input.addEventListener('keydown',e=>{if(e.key==='Escape'){hide();status.textContent='';return;}if((e.key==='ArrowDown'||e.key==='ArrowUp')&&!list.hidden&&searchItems.length){e.preventDefault();searchActive=(searchActive+(e.key==='ArrowDown'?1:-1)+searchItems.length)%searchItems.length;list.querySelectorAll('[role=option]').forEach((x,i)=>x.setAttribute('aria-selected',String(i===searchActive)));input.setAttribute('aria-activedescendant','search-option-'+searchActive);}else if(e.key==='Enter'&&searchActive>=0&&!list.hidden){e.preventDefault();select(searchItems[searchActive]);}});
+    list.addEventListener('click',e=>{const option=e.target.closest('[data-index]');if(option)select(searchItems[Number(option.dataset.index)]);});document.addEventListener('click',e=>{if(!e.target.closest('.map-search-section'))hide();});
+    clear.addEventListener('click',()=>{searchVersion++;input.value='';clear.hidden=true;status.textContent='';hide();input.focus();});
+    el('map-search-form').addEventListener('submit',async e=>{e.preventDefault();const raw=input.value.trim(),v=++searchVersion;if(!raw){status.textContent='Nhập địa điểm, địa chỉ hoặc tọa độ.';hide();return;}const coord=raw.match(/^\s*(-?\d+(?:\.\d+)?)\s*[,;]\s*(-?\d+(?:\.\d+)?)\s*$/);if(coord){const lat=Number(coord[1]),lng=Number(coord[2]);if(Math.abs(lat)>90||Math.abs(lng)>180){hide();status.textContent='Tọa độ không hợp lệ. Nhập vĩ độ, kinh độ.';return;}select({ten:raw,lat,lng});return;}if(/^\s*[-\d.]+\s*[,;]/.test(raw)){hide();status.textContent='Tọa độ không hợp lệ. Nhập vĩ độ, kinh độ.';return;}const local=districts(raw);if(local.length&&local[0].score<=1){select(local[0]);return;}status.textContent='Đang tìm địa điểm…';hide();try{const places=await API.get('/ban-do/tim-dia-diem',{q:raw});if(v!==searchVersion)return;const combined=[...local,...places].slice(0,8);render(combined,raw,places.length>0);status.textContent=combined.length?'':'Không tìm thấy địa điểm phù hợp.';}catch(err){if(v!==searchVersion)return;render(local,raw);status.textContent='Không kết nối được dịch vụ địa điểm. Vui lòng thử lại.';}});
+  }
+
   function bind() {
     el('color-mode').addEventListener('change', () => refresh({ keepView: true }));
     el('detail-toggle').addEventListener('click', () => { const collapsed=el('detail').classList.toggle('is-collapsed'); el('detail-toggle').setAttribute('aria-expanded',String(!collapsed)); el('detail-toggle').setAttribute('aria-label', collapsed ? 'Mở thông tin' : 'Thu gọn thông tin'); });
@@ -572,28 +598,7 @@
     document.addEventListener('fullscreenchange', () => { el('tool-fullscreen').setAttribute('aria-pressed',String(!!document.fullscreenElement)); setTimeout(()=>{ map.invalidateSize(); },100); });
     el('tool-distance').addEventListener('click', () => startMeasure('distance')); el('tool-area').addEventListener('click', () => startMeasure('area')); el('tool-rectangle').addEventListener('click', () => startMeasure('rectangle')); el('tool-clear').addEventListener('click', clearMeasure); el('measure-finish').addEventListener('click', finishMeasure); el('analyze-grid').addEventListener('click', analyzeGrid);
     el('reset-map').addEventListener('click', () => { setPlaying(false); if (layer && layer.getBounds().isValid()) map.fitBounds(layer.getBounds(), { padding: [48, 48], animate: !matchMedia('(prefers-reduced-motion: reduce)').matches }); else map.setView(App.HCM_CENTER, 10); });
-    el('map-search-form').addEventListener('submit', async (event) => {
-      event.preventDefault();
-      const raw = el('map-search').value.trim();
-      const coord = raw.match(/^\s*(-?\d{1,2}(?:\.\d+)?)\s*[,;]\s*(-?\d{1,3}(?:\.\d+)?)\s*$/);
-      if (coord) { const lat=Number(coord[1]),lng=Number(coord[2]); if(lat < -90 || lat > 90 || lng < -180 || lng > 180 || !L.latLngBounds(App.HCM_BOUNDS).contains([lat,lng])) { el('map-search-status').textContent='Tọa độ không hợp lệ hoặc nằm ngoài phạm vi nghiên cứu.'; return; } setPlaying(false); state.quan=null; map.flyTo([lat,lng],12,{animate:!matchMedia('(prefers-reduced-motion: reduce)').matches}); el('map-search-status').textContent='Đã tìm tọa độ '+lat+', '+lng+'.'; handleClick(L.latLng(lat,lng),null); return; }
-      const normalize = value => String(value).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase().trim().replace(/\s+/g, ' ');
-      const query = normalize(el('map-search').value);
-      if (!query) { el('map-search-status').textContent = 'Nhập tên quận, huyện cần tìm.'; return; }
-      const exact = searchFeatures.filter(f => normalize(f.properties.ten) === query || normalize(f.properties.ma) === query);
-      const found = exact.length ? exact : searchFeatures.filter(f => normalize(f.properties.ten).includes(query));
-      if (found.length !== 1) {
-        el('map-search-status').textContent = found.length ? 'Có ' + found.length + ' kết quả. Chọn tên đầy đủ trong gợi ý.' : 'Không tìm thấy trong 22 quận, huyện của đề tài.';
-        return;
-      }
-      const feature = found[0];
-      const bounds = L.geoJSON(feature).getBounds();
-      setPlaying(false);
-      map.fitBounds(bounds, { padding: [35, 35], maxZoom: 13 });
-      el('map-search-status').textContent = 'Đã tìm thấy: ' + feature.properties.ten;
-      el('map-search').value = feature.properties.ten;
-      await handleClick(bounds.getCenter(), feature.properties.ma);
-    });
+    setupMapSearch();
     el('print-map').addEventListener('click', printMap);
     window.addEventListener('beforeprint', preparePrint);
     window.addEventListener('afterprint', restoreAfterPrint);
@@ -668,10 +673,10 @@
     App.fillMonthSelect(selMonth, state.thang, 'Cả năm');
     el('seg-mode').querySelectorAll('button').forEach((x) => x.classList.toggle('is-on', x.dataset.mode === state.mode));
     initMap();
+    window.khoiTaoVungDem(map, () => ({ thong_so: state.ma, nam: state.nam, thang: state.thang }), clearMeasure);
     bind();
     API.cached('/ranh-gioi').then(data => {
       searchFeatures = data.features || [];
-      el('map-search-options').innerHTML = searchFeatures.map(f => '<option value="' + App.escapeHtml(f.properties.ten) + '"></option>').join('');
       el('map-search').disabled = false;
       el('map-search-btn').disabled = false;
     }).catch(() => { el('map-search-status').textContent = 'Không tải được danh mục tìm kiếm. Vui lòng tải lại trang.'; });

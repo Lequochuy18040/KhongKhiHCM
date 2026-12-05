@@ -23,9 +23,8 @@
       <p>Chọn thông số và thời gian để khám phá bản đồ. Bấm vào quận hoặc một điểm để tra cứu.</p>
     </div>
 
-    <div class="side__sec map-search-section">
-      <form id="map-search-form"><label for="map-search">Tìm quận, huyện hoặc tọa độ</label><div class="map-search-row"><input id="map-search" class="input" type="search" list="map-search-options" placeholder="Quận 1 hoặc 10.78, 106.70" autocomplete="off" disabled><button class="btn btn--icon" id="map-search-btn" type="submit" aria-label="Tìm khu vực" disabled><i data-lucide="search"></i></button></div><datalist id="map-search-options"></datalist><p id="map-search-status" role="status" aria-live="polite"></p></form>
-    </div>
+    <div class="side__sec map-3d-section"><a href="air-workspace.html" class="map-3d-link"><i data-lucide="box"></i><span>Xem bản đồ trên không gian 3 chiều</span></a></div>
+
     <div class="side__sec">
       <h4>Thông số</h4>
       <div id="param-list" class="param-list" role="radiogroup" aria-label="Chọn thông số"></div>
@@ -72,7 +71,7 @@
   </aside>
 
   <div class="map-stage">
-    <a href="air-workspace.html" class="map-3d-link">Xem bản đồ trên không gian 3 chiều</a>
+    <div class="map-search-section"><form id="map-search-form"><div class="map-search-row"><button class="btn btn--icon" id="map-search-btn" type="submit" aria-label="Tìm địa điểm" disabled><i data-lucide="search"></i></button><input id="map-search" class="input" type="search" role="combobox" aria-label="Tìm địa điểm, địa chỉ hoặc tọa độ" aria-autocomplete="list" aria-controls="map-search-options" aria-expanded="false" placeholder="Tìm địa điểm, địa chỉ hoặc tọa độ" autocomplete="off" disabled><button id="map-search-clear" type="button" aria-label="Xóa tìm kiếm" hidden>×</button></div><div id="map-search-options" role="listbox" hidden></div><p id="map-search-status" role="status" aria-live="polite"></p></form></div>
     <div class="map-tools" role="group" aria-label="Công cụ bản đồ"><button type="button" id="tool-fullscreen" title="Toàn màn hình" aria-label="Toàn màn hình" aria-pressed="false"><i data-lucide="maximize-2"></i></button><button type="button" id="tool-distance" title="Đo khoảng cách" aria-label="Đo khoảng cách" aria-pressed="false"><i data-lucide="ruler"></i></button><button type="button" id="tool-area" title="Khoanh vùng đa giác" aria-label="Khoanh vùng đa giác" aria-pressed="false"><i data-lucide="pentagon"></i></button><button type="button" id="tool-rectangle" title="Khoanh vùng hình chữ nhật" aria-label="Khoanh vùng hình chữ nhật" aria-pressed="false"><i data-lucide="square"></i></button><button type="button" id="tool-clear" title="Xóa phép đo" aria-label="Xóa phép đo"><i data-lucide="trash-2"></i></button></div>
     <div class="map-print-heading"><h1>Chất lượng không khí TP.HCM</h1><p id="print-map-subtitle"></p><small id="print-map-date"></small></div>
     <div id="map" aria-label="Bản đồ"></div>
@@ -138,6 +137,8 @@
 <script src="js/api.js"></script>
 <script src="js/common.js"></script>
 <link rel="stylesheet" href="css/ban-do.css">
+<link rel="stylesheet" href="css/vung-dem.css">
+<script src="js/vung-dem.js"></script>
 <script src="js/ban-do.js"></script>
 </body>
 </html>

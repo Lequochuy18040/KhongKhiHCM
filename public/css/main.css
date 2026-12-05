@@ -806,3 +806,6 @@ input[type="range"]:focus-visible { outline: 2px solid var(--accent); outline-of
 
 
 
+.site-header .nav-toggle{color:#075a2a}
+@media(max-width:980px){body.map-page .site-header .nav-toggle{color:#fff;border-color:#a5d7b5}}
+@media screen and (max-width:980px){@supports(height:100dvh){body{min-height:100dvh}}}

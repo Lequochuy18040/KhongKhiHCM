@@ -1,8 +1,7 @@
 const express = require('express');
 const { layKho } = require('../kho');
 const router = express.Router();
-const fs = require('fs');
-const path = require('path');
+const {layDuBao}=require('../kho/du-bao-toan-ven');
 const REFUSAL = 'Câu hỏi không nằm trong tài liệu hệ thống. Vui lòng liên hệ admin để giải quyết.';
 const NO_DATA = 'Hiện tại hệ thống chưa có dữ liệu phù hợp với câu hỏi này. Vui lòng thử lại với khu vực hoặc thời gian khác.';
 const norm = s => String(s || '').toLowerCase().normalize('NFKC').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/(\d),(\d)/g, '$1.$2').replace(/[^a-z0-9. ]/g, ' ').replace(/\s+/g, ' ').trim();
@@ -57,8 +56,7 @@ router.post('/airbot', async (req, res) => {
     const result = (text, type, source, choices) => reply(text, type, { ngu_canh: context, ...(source ? { nguon: source } : {}), ...(choices ? { goi_y: suggestions } : {}) });
     if (/\bdu bao\b/.test(q) || (yearMatches.some(y=>y>=2026&&y<=2035) && ['trend','compare','ranking'].includes(intent))) {
       if (!param || !year || year < 2026 || year > 2035 || (month !== null && (month < 1 || month > 12))) return result('Vui lòng cung cấp thông số và năm dự báo 2026–2035; có thể chọn quận/huyện và tháng.', 'can_bo_sung');
-      const file=path.join(__dirname,'..','..','data','du_bao','ket_qua_du_bao.json');
-      const all=JSON.parse(fs.readFileSync(file,'utf8')).filter(r=>r.thong_so===ma);
+      const all=layDuBao().predictions.filter(r=>r.thong_so===ma);
       const value=(y,region)=>{const rows=all.filter(r=>r.nam===y&&(!region||r.ma_quan===region)&&(!month||r.thang===month));return rows.length===(month?1:12)*(region?1:districts.length)?rows.reduce((sum,r)=>sum+r.gia_tri,0)/rows.length:null;};
       const source='data/du_bao/ket_qua_du_bao.json',limit=' Năm 2026 thuộc chân trời 12 tháng đã đánh giá; 2027–2030 là ngoại suy dài hạn và 2031–2035 là ngoại suy mở rộng chỉ để tham khảo, chưa được kiểm định ở chân trời tương ứng.';
       if(intent==='ranking') {const ranked=districts.map(d=>({...d,value:value(year,d.ma)}));if(ranked.some(d=>d.value===null))return result(NO_DATA,'thieu_du_lieu');ranked.sort((a,b)=>/\bthap nhat\b/.test(q)?a.value-b.value:b.value-a.value);const d=ranked[0];return result(`${param.ten} dự báo ${year}: ${d.ten} ${/\bthap nhat\b/.test(q)?'thấp nhất':'cao nhất'}, ${format(d.value)} ${param.don_vi}.`+limit,'du_bao',source);}

@@ -1,14 +1,8 @@
 const express = require('express');
-const fs = require('fs');
-const path = require('path');
-const crypto = require('crypto');
+const { layDuBao:artifacts } = require('../kho/du-bao-toan-ven');
 const { layKho } = require('../kho');
 const { loi400 } = require('../loi');
 const router = express.Router();
-const dir = path.join(__dirname, '..', '..', 'data', 'du_bao');
-const read = name => JSON.parse(fs.readFileSync(path.join(dir, name), 'utf8'));
-let cache;
-function artifacts() { if (!cache) { const metadata=read('thong_tin_du_bao.json');const hash=crypto.createHash('sha256').update(fs.readFileSync(path.join(__dirname,'..','..','data','thong_ke_thang.json'))).digest('hex');if(hash!==metadata.source_sha256) throw new Error('Dữ liệu lịch sử đã thay đổi; cần huấn luyện lại dự báo.');cache={predictions:read('ket_qua_du_bao.json'),metrics:read('chi_so_mo_hinh.json'),selection:read('lua_chon_mo_hinh.json'),metadata}; }return cache; }
 router.get('/du-bao', async (req,res) => {
   const code=String(req.query.thong_so||'pm25'), year=Number(req.query.nam||2026), month=req.query.thang?Number(req.query.thang):null, area=String(req.query.ma_quan||'');
   const params=await layKho().layThongSo(), districts=await layKho().danhSachQuan();

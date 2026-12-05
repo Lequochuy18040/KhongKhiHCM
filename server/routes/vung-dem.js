@@ -1,7 +1,8 @@
 const express=require('express'),fs=require('fs'),path=require('path'),proj4=require('proj4'),clip=require('polygon-clipping');
 const {layKho}=require('../kho');const {loi400}=require('../loi');const router=express.Router();
 const {dienTich:area,phanBo,tongHop,DUNG_SAI_M2}=require('../kho/vung-dem-hinh-hoc');
-const root=path.join(__dirname,'..','..','data'),read=n=>JSON.parse(fs.readFileSync(path.join(root,n),'utf8'));const boundaries=read('ranh_gioi.geojson'),grid=read('luoi.geojson'),predictions=read('du_bao/ket_qua_du_bao.json');
+const {layDuBao}=require('../kho/du-bao-toan-ven');
+const root=path.join(__dirname,'..','..','data'),read=n=>JSON.parse(fs.readFileSync(path.join(root,n),'utf8'));const boundaries=read('ranh_gioi.geojson'),grid=read('luoi.geojson');
 const utm='+proj=utm +zone=48 +datum=WGS84 +units=m +no_defs',forward=p=>proj4('EPSG:4326',utm,p),back=p=>proj4(utm,'EPSG:4326',p);
 const coords=(g,fn)=>({type:g.type,coordinates:(g.type==='Polygon'?g.coordinates.map(r=>r.map(fn)):g.coordinates.map(p=>p.map(r=>r.map(fn))))});
 const multi=g=>g.type==='Polygon'?[g.coordinates]:g.coordinates;
@@ -12,6 +13,7 @@ router.post('/ban-do/vung-dem',async(req,res)=>{const now=Date.now(),ip=req.ip,p
  const {kinh_do,vi_do,ban_kinh_m,thong_so,nam,thang,loai_du_lieu}=req.body||{},lon=Number(kinh_do),lat=Number(vi_do),r=Number(ban_kinh_m),year=Number(nam),month=thang==null||thang===''?null:Number(thang),forecast=loai_du_lieu==='du_bao';
  if(!Number.isFinite(lon)||lon<105||lon>108||!Number.isFinite(lat)||lat<9||lat>12||!Number.isFinite(r)||r<100||r>30000||!['pm25','pm10','no2','co','so2','o3'].includes(thong_so)||!Number.isInteger(year)||(forecast?(year<2026||year>2035):(year<2020||year>2025))||(month!==null&&(!Number.isInteger(month)||month<1||month>12)))throw loi400('Tọa độ, bán kính (100–30.000 m), thông số hoặc thời gian không hợp lệ.');
  const center=forward([lon,lat]),ring=Array.from({length:129},(_,i)=>[center[0]+r*Math.cos(i*Math.PI/64),center[1]+r*Math.sin(i*Math.PI/64)]),buffer=[[ring]],kho=layKho();let parts,cellCount;
+ const predictions=layDuBao().predictions;
  if(kho.cheDo==='postgis'){const data=await kho.giaoVungDem(lon,lat,r);parts=data.areas.map(x=>({ma:x.ma,ten:x.ten,area:x.area,geometry:x.geometry}));cellCount=data.cells;}else{parts=[];for(const f of projected){let g=clip.intersection(buffer,f.shape);let a=area(g);if(a>0.01)parts.push({ma:f.properties.ma,ten:f.properties.ten,area:a,geometry:coords({type:'MultiPolygon',coordinates:g},back)});}cellCount=0;for(const cell of cells){let g=clip.intersection(buffer,cell);if(area(g)>0.01)cellCount++;}}
  // Allocate overlapping geometry deterministically in both modes before computing weights.
  parts=phanBo(parts.map(p=>({...p,shape:multi(coords(p.geometry,forward))}))).map(({shape,...p})=>({...p,geometry:coords({type:'MultiPolygon',coordinates:shape},back)}));

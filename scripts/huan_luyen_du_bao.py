@@ -61,7 +61,7 @@ def main():
         for i,value in enumerate(future):
             predictions.append({'thong_so':pollutant,'ma_quan':district,'nam':2026+i//12,'thang':1+i%12,'gia_tri':value,'model':chosen})
     metadata = {'created_at':datetime.now(timezone.utc).isoformat(),'source':'data/thong_ke_thang.json',
-                'source_sha256':hashlib.sha256(raw).hexdigest(),'source_rows':len(rows),'series':len(series),
+                'source_sha256':hashlib.sha256(raw.replace(b'\r\n',b'\n')).hexdigest(),'source_hash_method':'sha256-lf','source_rows':len(rows),'series':len(series),
                 'prediction_rows':len(predictions),'models_tested':list(MODELS),
                 'model_notes':'Naive, seasonal naive and additive Holt with fixed alpha=0.3, beta=0.1. Other requested models unavailable in the local Python environment.',
                 'validation':'Rolling-origin one-step forecasts during 2024; origin moves monthly and uses only earlier observations.',

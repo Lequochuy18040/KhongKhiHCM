@@ -5,3 +5,14 @@
 .chart-switch{border:1px solid #cfe1d5;border-radius:7px;overflow:hidden;gap:0}.chart-switch button{border:0;background:#fff;padding:7px 10px;font-size:12px;font-weight:700;color:#173d2c;cursor:pointer}.chart-switch button.active{background:#08783c;color:white}.chart-switch select{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 .chart-switch button{display:block;width:auto;height:auto;white-space:nowrap;border-radius:0}
 .chart-zoom{display:flex;justify-content:flex-end;gap:5px;margin-bottom:3px}.chart-zoom button{border:1px solid #d2e4d8;border-radius:5px;background:#fff;color:#086332;min-width:26px;padding:3px 7px;font-size:12px;cursor:pointer}
+.forecast-page #status:not(:empty){padding:10px 12px;margin:8px 0 12px;border:1px solid #d7e9dd;border-radius:8px;background:#f1f9f3;color:#285b3b}
+body.forecast-loading .forecast-content{opacity:.55;pointer-events:none}
+body:not(.forecast-ready) .forecast-content{visibility:hidden}
+@media(max-width:650px){
+ .parameter-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ .parameter-tabs button{min-width:0;padding:9px 4px}
+ .table-wrap{max-width:100%;overflow-x:auto}.evaluation table{min-width:610px}
+ .chart-card,.chart-wrap{min-width:0}.chart-card .card-title{flex-wrap:wrap}.chart-wrap{height:230px}
+ .map-container,#forecast-map{min-height:320px}
+ .ranking li b{white-space:normal;text-align:right}.ranking li{min-width:0}
+}

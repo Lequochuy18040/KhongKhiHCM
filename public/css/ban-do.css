@@ -268,8 +268,8 @@ body.map-page .filters-collapsed .map-legend:has(.legend--pm) { left: 50%; right
 .map-page .legend--pm .legend-period { font-size: 10px; margin: 2px 0 8px; }
 .map-page .legend--pm .legend-binary { display: grid; grid-template-columns: 1fr 1fr; gap: 0; padding: 0; margin: 0; border: 0; border-radius: 3px; overflow: hidden; }
 .map-page .legend--pm .legend-binary > div,
-.map-page .legend--pm .legend-binary > div + div { display: flex; flex-direction: column; justify-content: center; gap: 3px; padding: 7px 5px; border: 0; border-radius: 0; background: #00cc00; }
-.map-page .legend--pm .legend-binary > div + div { background: #ff0000; }
+.map-page .legend--pm .legend-binary > div + div { display: flex; flex-direction: column; justify-content: center; gap: 3px; padding: 7px 5px; border: 0; border-radius: 0; background: #66A876; }
+.map-page .legend--pm .legend-binary > div + div { background: #CF6852; }
 .map-page .legend--pm .legend-binary i { display: none; }
 .map-page .legend--pm .legend-binary strong { color: #123c16; font-size: 10px; font-weight: 600; }
 .map-page .legend--pm .legend-binary span { color: #123c16; font-size: 11px; font-weight: 600; }
@@ -416,6 +416,12 @@ body.map-page.print-layout .map-tools,body.map-page.print-layout .measure-panel,
 .air3d-controls p { margin:0; }
 .maplibregl-popup-content { font:13px/1.45 Roboto,sans-serif; }
 @media(max-width:700px){.air3d-switch{top:58px;right:60px}.air3d-controls{top:98px;right:60px;width:min(290px,calc(100% - 80px));max-height:30%;overflow:auto}#map-3d .maplibregl-ctrl-top-right{top:115px}}
+@media (max-width:400px) {
+  body.map-page .map-filter-toggle { width:125px; padding:0 7px; gap:4px; font-size:11px; }
+  body.map-page .map-filter-toggle svg { width:13px; flex-shrink:0; }
+  body.map-page .side { width:calc(100% - 100px); }
+  body.map-page .air3d-switch { right:10px; }
+}
 @media print{#map-3d,.air3d-switch,.air3d-controls{display:none!important}}
 
 /* Các công cụ bổ sung nằm trong nhóm mở rộng; khung bản đồ giữ bố cục gốc. */
@@ -462,4 +468,31 @@ body.map-page.print-layout .map-tools,body.map-page.print-layout .measure-panel,
  body.map-page .site-header .site-header__bar { padding:4px 12px; justify-content:flex-end; }
  body.map-page .site-header .nav { background:#106b2d; }
  body.map-page .site-header .nav a { padding:10px; }
+}
+/* Bảng tra cứu: nhãn phân mức nằm dưới tên, không chen vào cột số. */
+body.map-page #d-point-body .point-table { table-layout:fixed; width:100%; }
+body.map-page #d-point-body .point-table col:nth-child(1) { width:40%; }
+body.map-page #d-point-body .point-table col:nth-child(2),
+body.map-page #d-point-body .point-table col:nth-child(3) { width:19%; }
+body.map-page #d-point-body .point-table col:nth-child(4) { width:22%; }
+body.map-page #d-point-body .point-table th,
+body.map-page #d-point-body .point-table td { padding:8px 3px; vertical-align:middle; }
+body.map-page #d-point-body .point-table .point-param__name { display:flex; align-items:center; white-space:nowrap; font-weight:600; }
+body.map-page #d-point-body .point-table .point-param__name .swatch { flex:0 0 10px; margin-right:5px; }
+body.map-page #d-point-body .point-table .point-param__status { display:block; margin:3px 0 0 15px; font-size:10px; font-weight:400; line-height:1.3; color:#617a68; white-space:nowrap; }
+body.map-page #d-point-body .point-table .num { font-variant-numeric:tabular-nums; white-space:nowrap; }
+body.map-page #d-point-body .point-table .point-unit { color:#6d8273; font-size:10px; white-space:nowrap; text-align:right; }
+body.map-page #d-point-body .point-table .point-row--active .point-param__name { color:#116a35; }
+/* Công cụ GIS nằm cạnh các điều khiển ở đầu bản đồ. */
+@media screen {
+ body.map-page:not(.print-layout) .map-stage > .map-tools { position:absolute; top:14px; right:230px; z-index:1000; display:flex; flex-direction:row; gap:4px; padding:4px; overflow:visible; background:#fff; border:1px solid #d6e6db; border-radius:6px; box-shadow:0 2px 8px #143e221c; }
+ body.map-page:not(.print-layout) .map-stage > .map-tools button { width:32px; height:32px; border:0; border-radius:4px; }
+ body.map-page:not(.print-layout) .map-stage > .map-tools button:focus-visible { outline:2px solid #106b2d; outline-offset:1px; }
+}
+@media screen and (max-width:700px) {
+ body.map-page:not(.print-layout) .map-stage > .map-tools { top:150px; right:10px; flex-direction:column; }
+}
+@media screen and (max-width:400px) {
+ body.map-page:not(.print-layout) .map-filter-toggle { width:125px; }
+ body.map-page:not(.print-layout) .side { width:calc(100% - 100px); }
 }

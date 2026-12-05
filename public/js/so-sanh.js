@@ -53,7 +53,7 @@
     layers[i] = L.geoJSON(geo, {
       style: (f) => {
         const c = scale.color(valueOf(f.properties.ma));
-        return { color: '#3b3d40', weight: 0.7, fillColor: c || '#e6e2d8', fillOpacity: c ? 0.85 : 0.5 };
+        return { color: '#3b3d40', weight: 0.7, fillColor: c || (App.PM_SCALES[param.ma] && i !== 2 ? App.PM_MISSING : '#e6e2d8'), fillOpacity: c ? 0.75 : 0.5 };
       },
       onEachFeature: (f, lyr) => {
         lyr.bindTooltip(() => tip(f.properties), { className: 'map-tip', sticky: true, direction: 'top', offset: [0, -6] });
@@ -97,7 +97,8 @@
       return b.gia_tri_2 - a.gia_tri_2;
     });
     el('bar-sub').textContent = param.don_vi;
-    const colorScale = App.pmReferenceScale(param.ma) || App.paramScale(param);
+    const scaleForPeriod = period => (!String(period).includes('-') && App.pmReferenceScale(param.ma)) || App.paramScale(param);
+    const scale1 = scaleForPeriod(res.ky1), scale2 = scaleForPeriod(res.ky2);
     el('bar-box').style.height = Math.max(380, ordered.length * 26 + 60) + 'px';
     if (barChart) barChart.destroy();
     barChart = new Chart(el('c-bar'), {
@@ -105,8 +106,8 @@
       data: {
         labels: ordered.map((r) => r.ten),
         datasets: [
-          { label: kyLabel(res.ky1), data: ordered.map((r) => r.gia_tri_1), backgroundColor: ordered.map((r) => colorScale.color(r.gia_tri_1) || '#d9ded9'), barPercentage: 0.82, categoryPercentage: 0.8 },
-          { label: kyLabel(res.ky2), data: ordered.map((r) => r.gia_tri_2), backgroundColor: ordered.map((r) => colorScale.color(r.gia_tri_2) || '#d9ded9'), borderColor: '#344f3e', borderWidth: 1, barPercentage: 0.82, categoryPercentage: 0.8 }
+          { label: kyLabel(res.ky1), data: ordered.map((r) => r.gia_tri_1), backgroundColor: ordered.map((r) => scale1.color(r.gia_tri_1) || '#d9ded9'), barPercentage: 0.82, categoryPercentage: 0.8 },
+          { label: kyLabel(res.ky2), data: ordered.map((r) => r.gia_tri_2), backgroundColor: ordered.map((r) => scale2.color(r.gia_tri_2) || '#d9ded9'), borderColor: '#344f3e', borderWidth: 1, barPercentage: 0.82, categoryPercentage: 0.8 }
         ]
       },
       options: {
@@ -159,10 +160,12 @@
       geo = g;
       rows = res.ds || [];
       const by = new Map(rows.map((r) => [r.ma, r]));
-      const scale = App.pmReferenceScale(param.ma) || App.paramScale(param);
+      const scaleForPeriod = period => (!String(period).includes('-') && App.pmReferenceScale(param.ma)) || App.paramScale(param);
+      const scale = scaleForPeriod(ky1), scale2 = scaleForPeriod(ky2);
       const maxAbs = niceMax(Math.max.apply(null, rows.map((r) => Math.abs(r.chenh_lech || 0)).concat([0])));
-      const differenceDigits = maxAbs < 1 ? Math.min(6, Math.max(1, -Math.floor(Math.log10(maxAbs)) + 1)) : (maxAbs < 10 ? 1 : 0);
-      const differenceColors = [scale.colors[0], scale.colors.length === 3 ? scale.colors[1] : '#f1efe9', scale.colors[scale.colors.length - 1]];
+      const differenceColors = App.PM_SCALES[param.ma]
+        ? ['#2b5c8a', '#f1efe9', '#9e2f24']
+        : [scale.colors[0], scale.colors.length === 3 ? scale.colors[1] : '#f1efe9', scale.colors[scale.colors.length - 1]];
       const div = App.makeScale(differenceColors, [-maxAbs, 0, maxAbs]);
       const u2 = param.don_vi;
       el('h1').textContent = kyLabel(res.ky1 || ky1);
@@ -176,11 +179,11 @@
       el('diff-table').querySelector('th[data-k="gia_tri_2"]').firstChild.nodeValue = kyLabel(ky2);
       const tipName = (p) => '<b>' + App.escapeHtml(p.ten) + '</b><br>';
       drawLayer(0, (ma2) => (by.get(ma2) || {}).gia_tri_1, scale, (p) => tipName(p) + '<span class="num">' + fmt.num((by.get(p.ma) || {}).gia_tri_1) + '</span> ' + u2);
-      drawLayer(1, (ma2) => (by.get(ma2) || {}).gia_tri_2, scale, (p) => tipName(p) + '<span class="num">' + fmt.num((by.get(p.ma) || {}).gia_tri_2) + '</span> ' + u2);
+      drawLayer(1, (ma2) => (by.get(ma2) || {}).gia_tri_2, scale2, (p) => tipName(p) + '<span class="num">' + fmt.num((by.get(p.ma) || {}).gia_tri_2) + '</span> ' + u2);
       drawLayer(2, (ma2) => (by.get(ma2) || {}).chenh_lech, div, (p) => { const r = by.get(p.ma) || {}; return tipName(p) + '<span class="num">' + fmt.signed(r.chenh_lech, 2) + '</span> ' + u2 + ' (' + fmt.pct(r.chenh_lech_pct, 1, true) + ')'; });
-      el('lg1').innerHTML = App.legendHTML(scale, null, null, { noData: false });
-      el('lg2').innerHTML = App.legendHTML(scale, null, null, { noData: false });
-      el('lg3').innerHTML = App.legendHTML(div, null, null, { noData: false, ticks: [-maxAbs, -maxAbs / 2, 0, maxAbs / 2, maxAbs], tickFmt: (v) => (v > 0 ? '+' : v < 0 ? '−' : '') + fmt.num(Math.abs(v), differenceDigits) });
+      el('lg1').innerHTML = App.legendHTML(scale, kyLabel(ky1), u2, { noData: false });
+      el('lg2').innerHTML = App.legendHTML(scale2, kyLabel(ky2), u2, { noData: false });
+      el('lg3').innerHTML = App.legendHTML(div, null, null, { noData: false, ticks: [-maxAbs, -maxAbs / 2, 0, maxAbs / 2, maxAbs], tickFmt: (v) => (v > 0 ? '+' : v < 0 ? '−' : '') + App.legendNumber(Math.abs(v)) });
       const differenceBar = el('lg3').querySelector('.legend__bar');
       differenceBar.classList.add('difference-legend-bar');
       differenceBar.innerHTML = ['Giảm', 'Không đổi', 'Tăng'].map((label, index) => {
@@ -189,7 +192,7 @@
         return '<span style="color:' + (lightness > 150 ? '#173b28' : '#fff') + '">' + label + '</span>';
       }).join('');
       differenceBar.setAttribute('role', 'img');
-      differenceBar.setAttribute('aria-label', 'Chênh lệch ' + kyLabel(ky2) + ' trừ ' + kyLabel(ky1) + ', dùng bộ màu của ' + param.ten + ': bên trái là giảm, giữa bằng 0, bên phải là tăng. Đơn vị ' + u2);
+      differenceBar.setAttribute('aria-label', 'Chênh lệch ' + kyLabel(ky2) + ' trừ ' + kyLabel(ky1) + ': bên trái là giảm, giữa bằng 0, bên phải là tăng. Đơn vị ' + u2);
       if (!maps[0]._fitted && layers[0].getBounds().isValid()) {
         maps.forEach(map => map.invalidateSize({ pan: false }));
         maps[0].fitBounds(layers[0].getBounds(), { padding: [16, 16], animate: false });

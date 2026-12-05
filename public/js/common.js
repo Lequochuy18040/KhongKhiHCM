@@ -73,16 +73,20 @@
     if (!paramsPromise) {
       paramsPromise = API.cached('/thong-so')
         .then((list) => {
-          if (!Array.isArray(list) || !list.length) return FALLBACK_PARAMS;
+          if (!Array.isArray(list) || !list.length) list = FALLBACK_PARAMS;
           return list.map((p) => {
             const fb = FALLBACK_PARAMS.find((f) => f.ma === p.ma) || {};
+            const pm = PM_SCALES[p.ma];
             return Object.assign({}, fb, p, {
-              thang_mau: (p.thang_mau && p.thang_mau.length) ? p.thang_mau : fb.thang_mau,
-              nguong_mau: (p.nguong_mau && p.nguong_mau.length) ? p.nguong_mau : fb.nguong_mau
+              thang_mau: pm ? pm.colors.slice() : (p.thang_mau && p.thang_mau.length) ? p.thang_mau : fb.thang_mau,
+              nguong_mau: pm ? [pm.min, pm.p33, pm.p67, pm.max] : (p.nguong_mau && p.nguong_mau.length) ? p.nguong_mau : fb.nguong_mau
             });
           });
         })
-        .catch(() => FALLBACK_PARAMS);
+        .catch(() => FALLBACK_PARAMS.map(p => {
+          const pm = PM_SCALES[p.ma];
+          return pm ? { ...p, thang_mau: pm.colors.slice(), nguong_mau: [pm.min, pm.p33, pm.p67, pm.max] } : p;
+        }));
     }
     return paramsPromise;
   }
@@ -134,7 +138,7 @@
     const min = s[0];
     const max = s[s.length - 1];
     function color(v) {
-      if (v === null || v === undefined || Number.isNaN(Number(v))) return null;
+      if (v === null || v === undefined || v === '' || !Number.isFinite(Number(v))) return null;
       if (v <= min) return colors[0];
       if (v >= max) return colors[colors.length - 1];
       for (let i = 0; i < s.length - 1; i++) {
@@ -152,8 +156,19 @@
     return { color, pos, gradient, stops: s, colors, min, max };
   }
 
+  // Phân vị liên tục từ trung bình tháng của 24 quận/huyện, 2020–2025.
+  // Cố định theo tập nghiên cứu, không tính lại khi thay đổi bộ lọc.
+  const PM_SCALES = {
+    pm25: { colors: ['#F5E9BD', '#DCA064', '#91434B'], min: 9.97, p33: 19.913333333333334, p67: 24.043333333333333, max: 46.55 },
+    pm10: { colors: ['#F4E6C8', '#D4A36D', '#945D3D'], min: 16.65, p33: 38.156666666666666, p67: 46.27333333333333, max: 79.27 }
+  };
+  const PM_MISSING = '#B0B7BE';
+
   function paramScale(p) {
-    const result = makeScale(p.thang_mau, p.nguong_mau);
+    const fixed = PM_SCALES[p.ma];
+    if (fixed && fixed.p33 >= fixed.p67) throw new Error('Không thể tạo ba mức phân vị phân biệt cho ' + p.ma);
+    const result = fixed ? makeScale(fixed.colors, [fixed.min, fixed.p33, fixed.p67, fixed.max]) : makeScale(p.thang_mau, p.nguong_mau);
+    if (fixed) { result.classificationNote = 'Phân mức tương đối theo dữ liệu nghiên cứu giai đoạn 2020–2025, không phải AQI hoặc đánh giá mức độ ảnh hưởng sức khỏe.'; result.precision = 5; result.label = value => result.color(value) === null ? 'Thiếu dữ liệu' : Number(value) <= fixed.p33 ? 'Thấp' : Number(value) <= fixed.p67 ? 'Trung bình' : 'Cao'; }
     if (result.discrete && ['no2', 'so2', 'co', 'o3'].includes(p.ma)) result.classificationNote = 'Phân mức tương đối theo dữ liệu ' + p.ten + ' 2020–2025, không phải ngưỡng sức khỏe.';
     return result;
   }
@@ -161,10 +176,11 @@
   function pmReferenceScale(ma) {
     const threshold = { pm25: 25, pm10: 50 }[ma];
     if (!threshold) return null;
-    const result = makeScale(['#00cc00', '#ff0000'], [0, threshold * 2]);
+    const result = makeScale(['#66A876', '#CF6852'], [0, threshold * 2]);
     result.threshold = threshold;
-    result.color = value => value === null || value === undefined || value === '' || !Number.isFinite(Number(value)) ? null : Number(value) <= threshold ? '#00cc00' : '#ff0000';
-    result.gradient = () => 'linear-gradient(to right,#00cc00 0%,#00cc00 50%,#ff0000 50%,#ff0000 100%)';
+    result.color = value => value === null || value === undefined || value === '' || !Number.isFinite(Number(value)) ? null : Number(value) <= threshold ? '#66A876' : '#CF6852';
+    result.label = value => result.color(value) === null ? 'Thiếu dữ liệu' : Number(value) <= threshold ? 'Không vượt mốc năm' : 'Vượt mốc năm';
+    result.gradient = () => 'linear-gradient(to right,#66A876 0%,#66A876 50%,#CF6852 50%,#CF6852 100%)';
     return result;
   }
 
@@ -176,10 +192,11 @@
   }
 
   function niceTick(v) {
-    const a = Math.abs(v);
-    if (a >= 100) return fmt.num(v, 0);
-    if (a >= 10) return fmt.num(v, Number.isInteger(v) ? 0 : 1);
-    return fmt.num(v, Number.isInteger(v) ? 0 : 2);
+    const value = Number(v), magnitude = Math.abs(value);
+    if (!Number.isFinite(value)) return '–';
+    if (magnitude && magnitude < 1e-12) return value.toExponential(1).replace('.', ',');
+    const digits = magnitude && magnitude < 0.05 ? Math.min(12, Math.ceil(-Math.log10(magnitude)) + 1) : 1;
+    return new Intl.NumberFormat('vi-VN', { maximumFractionDigits: digits, useGrouping: false }).format(value);
   }
 
   function legendHTML(scale, title, unit, opts = {}) {
@@ -194,20 +211,21 @@
     }
     if (scale.discrete) {
       const labels = scale.colors.length === 3 ? ['Thấp', 'Trung bình', 'Cao'] : scale.colors.map((_, i) => 'Mức ' + (i + 1));
-      const number = value => fmt.num(value, 2);
+      const number = niceTick;
       const ranges = scale.colors.map((color, i) => {
           const range = i === 0 ? '≤ ' + number(scale.stops[1]) : i === scale.colors.length - 1 ? '> ' + number(scale.stops[i]) : '> ' + number(scale.stops[i]) + ' – ≤ ' + number(scale.stops[i + 1]);
           return labels[i] + ': ' + range;
       });
       const ticks = scale.stops.map((value, i) => '<span style="left:' + i / scale.colors.length * 100 + '%">' + number(value) + '</span>').join('');
-      return '<div class="legend" title="' + escapeHtml(scale.classificationNote || '') + '">' +
+      const details = '<div class="legend__ticks">' + ticks + '</div>';
+      return '<div class="legend" title="' + escapeHtml((scale.classificationNote || '') + (scale.precision ? ' Giá trị hiển thị được làm tròn; phân loại dùng ngưỡng đầy đủ.' : '')) + '">' +
         (title ? '<div class="legend__title"><b>' + escapeHtml(title) + '</b><span>' + escapeHtml(unit || '') + '</span></div>' : '') +
         '<div class="legend__bar legend__bar--classes" role="img" aria-label="' + escapeHtml(ranges.join('; ')) + '">' +
         scale.colors.map((color, i) => '<span style="background:' + color + ';color:' + (hexToRgb(color).reduce((sum, channel, index) => sum + channel * [0.2126, 0.7152, 0.0722][index], 0) > 150 ? '#173b28' : '#fff') + '" title="' + escapeHtml(ranges[i]) + '">' + escapeHtml(labels[i]) + '</span>').join('') + '</div>' +
-        '<div class="legend__ticks">' + ticks + '</div></div>';
+        details + '</div>';
     }
     const ticks = (opts.ticks || scale.stops).map((v) => '<span style="left:' + (scale.pos(v) * 100).toFixed(2) + '%">' + (opts.tickFmt ? opts.tickFmt(v) : niceTick(v)) + '</span>').join('');
-    return '<div class="legend">' +
+    return '<div class="legend" title="' + escapeHtml(scale.classificationNote || '') + '">' +
       (title ? '<div class="legend__title"><b>' + title + '</b><span>' + (unit || '') + '</span></div>' : '') +
       '<div class="legend__bar" style="background:' + scale.gradient() + '"></div>' +
       '<div class="legend__ticks">' + ticks + '</div>' +
@@ -257,7 +275,7 @@
   const BASEMAPS = {
     positron: { ten: 'Nền xám sáng', url: 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', opt: { maxZoom: 19, maxNativeZoom: 16, attribution: 'Nền: Esri, HERE, Garmin, &copy; OpenStreetMap' }, nhan: 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}' },
     imagery: { ten: 'Ảnh vệ tinh Esri', url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', opt: { maxZoom: 19, attribution: 'Ảnh: Esri, Maxar, Earthstar Geographics' } },
-    osm: { ten: 'OpenStreetMap', url: 'https://a.tile.openstreetmap.fr/osmfr/{z}/{x}/{y}.png', opt: { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · Nền: <a href="https://www.openstreetmap.fr/">OSM France</a>' } }
+    osm: { ten: 'OpenStreetMap', url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png', opt: { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>' } }
   };
 
   const TILE_REF = { referrerPolicy: 'strict-origin-when-cross-origin' };
@@ -421,8 +439,11 @@
     makeScale,
     paramScale,
     pmReferenceScale,
+    PM_SCALES,
+    PM_MISSING,
     divergingScale,
     legendHTML,
+    legendNumber: niceTick,
     toast,
     confirmDialog,
     addBasemapControl,

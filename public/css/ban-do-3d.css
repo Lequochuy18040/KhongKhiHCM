@@ -11,3 +11,44 @@ body.map-page #spatial-inspector{position:absolute;z-index:1002;top:65px;right:7
 #spatial-focus{margin:10px 14px 14px}
 @media(max-width:700px){body.map-page #spatial-inspector{top:auto;bottom:155px;left:10px;right:10px;width:auto;max-height:40%}}
 @media print{#spatial-inspector{display:none!important}}
+
+/* Workspace 3D sáng, giữ bộ lọc và timeline hiện hữu. */
+body.map-page.air3d-active #spatial-inspector { background:#fff; color:#244534; border-color:#cfdfd2; box-shadow:0 8px 24px #183e251c; }
+body.map-page.air3d-active #spatial-inspector header { background:#eaf5ed; color:#175c31; }
+body.map-page.air3d-active #spatial-inspector button { background:#fff; border-color:#cfdfd2; color:#245c36; }
+body.map-page.air3d-active #spatial-inspector button[aria-pressed=true] { background:#147039; color:#fff; border-color:#147039; }
+body.map-page.air3d-active #spatial-status { color:#667d6d; }
+body.map-page.air3d-active .air3d-controls { background:#fff; border:1px solid #d4e5d8; box-shadow:0 5px 18px #173f261a; color:#234b31; }
+body.map-page.air3d-active .air3d-controls { max-height:calc(100% - 190px);overflow-y:auto;border-radius:10px;padding:12px;align-content:flex-start; }
+body.map-page.air3d-active .air3d-analysis { flex:0 0 100%;border-top:1px solid #e0eee4;padding-top:6px; }
+body.map-page.air3d-active .air3d-analysis summary { font-weight:700;color:#176336;cursor:pointer;padding:5px 0; }
+body.map-page.air3d-active:has(#spatial-inspector:not([hidden])) .air3d-controls { visibility:hidden; }
+.air3d-cinematic[hidden] { display:none; }
+.air3d-cinematic { position:absolute;z-index:1100;left:50%;bottom:95px;transform:translateX(-50%);width:min(700px,calc(100% - 40px));display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding:10px 14px;border-radius:10px;border:1px solid #cde4d3;background:#fffffff2;box-shadow:0 8px 24px #173f2624;color:#164e2a;font:13px Roboto,sans-serif; }
+.air3d-cinematic strong { flex-basis:100%;text-align:center; }
+.air3d-cinematic button,.air3d-cinematic select { border:1px solid #c7ddce;background:#fff;color:#106b2d;border-radius:5px;padding:6px 9px;font:600 12px Roboto,sans-serif;cursor:pointer; }
+.air3d-cinematic progress { width:100px;accent-color:#106b2d; }
+body.air3d-cinematic-active .air3d-controls { visibility:hidden; }
+body.map-page.air3d-active .air3d-controls input[type=range] { width:100px; accent-color:#18783d; vertical-align:middle; }
+body.map-page.air3d-active #air3d-ranking { display:grid; gap:4px; max-height:180px; overflow:auto; }
+body.map-page.air3d-active #air3d-ranking button { text-align:left; white-space:normal; }
+body.map-page.air3d-active .air3d-camera { display:flex; align-items:center; gap:18px; margin:8px 0; min-height:94px; }
+body.map-page.air3d-active .air3d-cube-scene { width:84px; height:84px; perspective:300px; display:grid; place-items:center; }
+body.map-page.air3d-active .air3d-cube { width:48px; height:48px; position:relative; transform-style:preserve-3d; }
+body.map-page.air3d-active .air3d-cube button { position:absolute; inset:0; width:48px; height:48px; padding:0; font-size:10px; background:#eaf6ed; border:1px solid #549969; color:#10562c; backface-visibility:hidden; }
+body.map-page.air3d-active .air3d-cube [data-camera=top] { transform:rotateX(90deg) translateZ(24px); }
+body.map-page.air3d-active .air3d-cube [data-camera=north] { transform:translateZ(24px); }
+body.map-page.air3d-active .air3d-cube [data-camera=east] { transform:rotateY(90deg) translateZ(24px); }
+body.map-page.air3d-active .air3d-cube [data-camera=south] { transform:rotateY(180deg) translateZ(24px); }
+body.map-page.air3d-active .air3d-cube [data-camera=west] { transform:rotateY(-90deg) translateZ(24px); }
+body.map-page.air3d-active .air3d-camera-actions { display:grid; gap:6px; font-size:11px; }
+.air3d-section-chart { display:flex;align-items:end;width:100%;height:95px;gap:1px;border-bottom:1px solid #668372;margin-top:6px; }
+.air3d-section-endpoint { background:#106b2d;color:#fff;border-radius:4px;padding:2px 5px;font:700 11px Roboto,sans-serif;pointer-events:none; }
+body.map-page.air3d-active .air3d-section-chart .air3d-section-bar { flex-basis:0;min-width:2px;height:var(--section-height);padding:0;border:0;border-radius:0;background:var(--section-color); }
+body.map-page.air3d-active .air3d-section-chart .air3d-section-bar:hover { outline:2px solid #173f26; }
+#air3d-twin-map { position:absolute; inset:0 0 0 50%; z-index:401; border-left:3px solid #fff; }
+#air3d-twin-map[hidden] { display:none; }
+body.air3d-twin #map-3d { right:50%; }
+body.air3d-twin.air3d-twin-swapped #map-3d { left:50%;right:0; }
+body.air3d-twin.air3d-twin-swapped #air3d-twin-map { left:0;right:50%; }
+@media(max-width:700px){body.air3d-twin #map-3d{right:0;bottom:50%}#air3d-twin-map{inset:50% 0 0;border-left:0;border-top:3px solid white}body.air3d-twin.air3d-twin-swapped #map-3d{left:0;top:50%;bottom:0}body.air3d-twin.air3d-twin-swapped #air3d-twin-map{inset:0 0 50%}}

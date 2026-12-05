@@ -47,7 +47,7 @@
     const ruler = '<div class="ind__ruler" title="Vị trí trên thang màu"><div class="ind__ruler-bar" style="background:' + scale.gradient() + '"></div><div class="ind__ruler-mark" style="left:' + (scale.pos(d.tb) * 100).toFixed(1) + '%"></div></div>';
     const hi = d.quan_cao_nhat || {};
     const lo = d.quan_thap_nhat || {};
-    return '<div class="ind">' +
+    return '<div class="ind"' + (App.PM_SCALES[p.ma] ? ' style="--pm-value-color:' + (scale.color(d.tb) || App.PM_MISSING) + '"' : '') + '>' +
       '<div class="ind__head"><i class="ind-icon" data-lucide="' + ({pm25:'cloud',pm10:'wind',no2:'factory',co:'cloud-fog',so2:'cloud-drizzle',o3:'cloud-sun'}[p.ma] || 'cloud') + '"></i><span class="ind__name">' + p.ten + '</span>' + tag + '</div>' +
       '<div class="ind__value"><span class="ind-number">' + fmt.num(d.tb, 1) + '</span><span class="ind__unit">' + p.don_vi + '</span></div><span class="ind-year">Năm ' + App.escapeHtml(selYear.value) + '</span>' +
       delta + ruler +
@@ -88,7 +88,6 @@
     document.getElementById('home-map').setAttribute('aria-busy', 'true');
     const p = params.find((x) => x.ma === 'pm25') || params[0];
     const scale = App.pmReferenceScale(p.ma) || App.paramScale(p);
-    if (scale.threshold !== undefined) { scale.colors = ['#23865A', '#CB4A45']; scale.color = value => value === null || value === undefined || value === '' || !Number.isFinite(Number(value)) ? null : Number(value) <= scale.threshold ? scale.colors[0] : scale.colors[1]; }
     document.getElementById('map-year').textContent = 'Năm ' + year + ' · ' + p.don_vi;
     document.getElementById('home-legend').innerHTML = App.legendHTML(scale, p.ten, p.don_vi);
     try {
@@ -98,7 +97,7 @@
       geoLayer = L.geoJSON(gj, {
         style: (f) => {
           const c = scale.color(f.properties.gia_tri);
-          return { color: '#3b3d40', weight: 0.7, fillColor: c || '#e4e0d6', fillOpacity: c ? 0.82 : 0.5 };
+          return { color: '#3b3d40', weight: 0.7, fillColor: c || App.PM_MISSING, fillOpacity: c ? 0.75 : 0.5 };
         },
         onEachFeature: (f, layer) => {
           const pr = f.properties;
@@ -129,9 +128,9 @@
         data: {
           labels,
           datasets: [
-            { label: 'Cao nhất', data: rows.map((r) => r.max), borderWidth: 0, pointRadius: 0, fill: '+1', backgroundColor: 'rgba(35,134,90,0.16)', spanGaps: false },
+            { label: 'Cao nhất', data: rows.map((r) => r.max), borderWidth: 0, pointRadius: 0, fill: '+1', backgroundColor: 'rgba(185,107,77,0.16)', spanGaps: false },
             { label: 'Thấp nhất', data: rows.map((r) => r.min), borderWidth: 0, pointRadius: 0, fill: false, spanGaps: false },
-            { label: 'Trung bình tháng', data: rows.map((r) => r.tb), borderColor: '#23865A', backgroundColor: '#23865A', borderWidth: 2, pointRadius: 0, pointHoverRadius: 4, spanGaps: false }
+            { label: 'Trung bình tháng', data: rows.map((r) => r.tb), borderColor: App.PM_SCALES.pm25.colors[1], backgroundColor: App.PM_SCALES.pm25.colors[1], borderWidth: 2, pointRadius: 0, pointHoverRadius: 4, spanGaps: false }
           ]
         },
         options: {
@@ -232,7 +231,7 @@
         if (annualChart) annualChart.destroy();
         annualChart = new Chart(document.getElementById('overview-year'), {
           plugins: [valueLabels],
-          type: 'bar', data: { labels: rows.map(r => r.nam), datasets: [{ label: 'PM2.5', data: rows.map(r => r.tb), backgroundColor: rows.map(r => r.tb == null ? 'transparent' : r.tb <= 25 ? '#23865A' : '#CB4A45'), borderColor: '#234e30', borderWidth: rows.map(r => Number(r.nam) === Number(selYear.value) ? 2 : 0), maxBarThickness: 44 }] }, options: options()
+          type: 'bar', data: { labels: rows.map(r => r.nam), datasets: [{ label: 'PM2.5', data: rows.map(r => r.tb), backgroundColor: rows.map(r => App.pmReferenceScale('pm25').color(r.tb) || 'transparent'), borderColor: '#234e30', borderWidth: rows.map(r => Number(r.nam) === Number(selYear.value) ? 2 : 0), maxBarThickness: 44 }] }, options: options()
         });
       })(),
       (async () => {
@@ -240,7 +239,7 @@
         if (seasonalChart) seasonalChart.destroy();
         seasonalChart = new Chart(document.getElementById('overview-season'), {
           plugins: [valueLabels],
-          type: 'line', data: { labels: rows.map(r => 'T' + r.thang), datasets: [{ label: 'PM2.5', data: rows.map(r => r.tb), borderColor: '#23865A', backgroundColor: 'rgba(35,134,90,.15)', fill: true, borderWidth: 2, pointRadius: 3, pointHoverRadius: 5, spanGaps: false }] }, options: options()
+          type: 'line', data: { labels: rows.map(r => 'T' + r.thang), datasets: [{ label: 'PM2.5', data: rows.map(r => r.tb), borderColor: App.PM_SCALES.pm25.colors[1], backgroundColor: 'rgba(185,107,77,.15)', pointBackgroundColor: rows.map(r => App.paramScale({ma:'pm25'}).color(r.tb) || App.PM_MISSING), fill: true, borderWidth: 2, pointRadius: 3, pointHoverRadius: 5, spanGaps: false }] }, options: options()
         });
       })()
     ];

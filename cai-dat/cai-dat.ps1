@@ -17,7 +17,7 @@ $PgVersion = '16.9-1'
 $PgMajorMoi = 16
 $DbName = 'khong_khi_hcm_demo'
 $DbUser = 'postgres'
-$DbPassword = Read-Host 'Nhap mat khau PostgreSQL'
+$DbPassword = '123123'
 $LoginHint = 'admin / admin123'
 $BangDuAn = @('ranh_gioi', 'thong_so', 'lop_du_lieu', 'thong_ke_thang', 'o_luoi', 'gia_tri_luoi_nam', 'gia_tri_luoi_thang', 'nguoi_dung')
 

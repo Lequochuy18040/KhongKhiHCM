@@ -43,11 +43,11 @@
       const scale = App.pmReferenceScale(p.ma) || App.paramScale(p);
       const n = value => fmt.num(value, 2);
       const explanation = scale.threshold !== undefined
-        ? 'Không vượt mốc: ≤ ' + fmt.num(scale.threshold, 0) + '; vượt mốc: > ' + fmt.num(scale.threshold, 0) + ' ' + p.don_vi + '. Mốc tham chiếu năm.'
+        ? 'Không vượt mốc: ≤ ' + fmt.num(scale.threshold, 0) + '; vượt mốc: > ' + fmt.num(scale.threshold, 0) + ' ' + p.don_vi + '. Chỉ dùng cho trung bình năm. Tháng được phân thành ba mức theo P33,33 và P66,67 từ trung bình tháng quận/huyện 2020–2025; không phải AQI hoặc đánh giá sức khỏe.'
         : scale.discrete
           ? 'Thấp: ≤ ' + n(scale.stops[1]) + '; trung bình: > ' + n(scale.stops[1]) + ' đến ' + n(scale.stops[2]) + '; cao: > ' + n(scale.stops[2]) + ' ' + p.don_vi + '.'
           : 'Dải màu liên tục từ giá trị thấp đến cao, theo cấu hình hiện tại.';
-      return '<tr><td><b>' + esc(p.ten) + '</b></td><td>' + App.legendHTML(scale, p.ten, p.don_vi) + '</td><td>' + esc(explanation) + '</td></tr>';
+      return '<tr><td><b>' + esc(p.ten) + '</b></td><td>' + App.legendHTML(scale, p.ten, p.don_vi) + (scale.threshold !== undefined ? '<div class="small">Phân vị trung bình tháng 2020–2025</div>' + App.legendHTML(App.paramScale(p), p.ten, p.don_vi) : '') + '</td><td>' + esc(explanation) + '</td></tr>';
     }).join('');
   }
 

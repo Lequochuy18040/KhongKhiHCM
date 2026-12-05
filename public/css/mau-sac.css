@@ -40,3 +40,7 @@ html body:not(.login-page) table thead th { background: #278348; color: #fff; bo
 html body:not(.login-page) table thead th.sortable:hover,
 html body:not(.login-page) table thead th.sortable .arrow { color: #fff; }
 body:not(.login-page) .site-footer { background: #eff8f0; border-color: #d1e6d6; }
+body.overview .ind[style*="--pm-value-color"] .ind__value { color: var(--pm-value-color) !important; }
+body.overview .ind:nth-child(1) { background:#F5E9BD !important; }
+body.overview .ind:nth-child(2) { background:#F4E6C8 !important; }
+.legend__ranges { display:flex; flex-wrap:wrap; gap:2px 9px; margin-top:5px; color:#42574a; font-size:10px; line-height:1.4; }

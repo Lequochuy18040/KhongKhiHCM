@@ -1,6 +1,6 @@
 (function () {
   const YEARS = App.YEARS;
-  const state = { ma: 'pm25', nam: 2025, thang: null, mode: 'khu-vuc', opacity: 0.8, quan: null, point: null, playing: false };
+  const state = { ma: 'pm25', nam: 2025, thang: null, mode: 'khu-vuc', opacity: 0.75, quan: null, point: null, playing: false };
   let params = [];
   let param;
   let scale;
@@ -68,17 +68,15 @@
 
   function renderLegend() {
     const threshold = PM_REFERENCES[state.ma];
-    if (threshold && !state.thang && el('color-mode').value === 'auto') {
+    if (threshold && !state.thang) {
       scale = pmReferenceScale(state.ma);
       el('legend').innerHTML = App.legendHTML(scale, param.ten + ' · ' + periodText(), param.don_vi);
-      el('legend').insertAdjacentHTML('beforeend','<p class="map-legend-note">Mốc năm · Không phải AQI. Màu xám: thiếu dữ liệu.</p>');
       el('color-note').textContent = 'Đối chiếu mốc tham chiếu năm; không phải AQI.';
       return;
     }
     scale = App.paramScale(param);
     el('legend').innerHTML = App.legendHTML(scale, param.ten + ' · ' + periodText(), param.don_vi);
-    el('legend').insertAdjacentHTML('beforeend','<p class="map-legend-note">Thang giá trị, không đánh giá sức khỏe. Màu xám: thiếu dữ liệu.</p>');
-    el('color-note').textContent = 'Thang màu liên tục mô tả giá trị dữ liệu, không phân loại chất lượng không khí hay đánh giá sức khỏe.';
+    el('color-note').textContent = PM_REFERENCES[state.ma] ? 'Ba mức phân vị cố định theo dữ liệu tháng 2020–2025; không phải AQI.' : 'Thang màu mô tả giá trị dữ liệu, không phân loại chất lượng không khí hay đánh giá sức khỏe.';
   }
 
   function pmReferenceScale(ma) { return App.pmReferenceScale(ma); }
@@ -126,16 +124,17 @@
   function styleFor(feature, selection = state, palette = scale) {
     const v = feature.properties.gia_tri;
     const c = palette.color(v);
+    const missingColor = App.PM_SCALES[selection.ma] ? App.PM_MISSING : '#d9d4c8';
     const selected = selection.quan && selection.mode === 'khu-vuc' && feature.properties.ma === selection.quan.ma;
     if (selection.mode === 'luoi') {
-      return { stroke: true, color: '#414141', weight: 0.8, opacity: 0.8, fillColor: c || '#d9d4c8', fillOpacity: c ? selection.opacity : selection.opacity * 0.35 };
+      return { stroke: true, color: '#414141', weight: 0.8, opacity: 0.8, fillColor: c || missingColor, fillOpacity: c ? selection.opacity : selection.opacity * 0.75 };
     }
     return {
       color: selected ? '#1a1c1e' : '#3b3d40',
       weight: selected ? 2.6 : 0.8,
       opacity: 0.9,
-      fillColor: c || '#d9d4c8',
-      fillOpacity: c ? selection.opacity : selection.opacity * 0.45
+      fillColor: c || missingColor,
+      fillOpacity: c ? selection.opacity : selection.opacity * 0.75
     };
   }
 
@@ -143,6 +142,7 @@
     const pr = f.properties;
     const name = state.mode === 'luoi' ? 'Ô lưới ' + pr.id + (pr.ma_quan ? ' · ' + pr.ma_quan : '') : pr.ten;
     let s = '<b>' + App.escapeHtml(name) + '</b><br><span class="num">' + fmt.num(pr.gia_tri) + '</span> ' + param.don_vi;
+    if (App.PM_SCALES[state.ma]) s += '<br>' + App.escapeHtml(scale.label(pr.gia_tri)) + ' · ' + App.escapeHtml(periodText());
     if (state.mode === 'khu-vuc' && pr.ty_le_bao_phu !== undefined && pr.ty_le_bao_phu !== null) s += '<br><span style="opacity:.75">Bao phủ ' + fmt.pct(pr.ty_le_bao_phu, 0) + '</span>';
     return s;
   }
@@ -212,16 +212,16 @@
       el('map-load-status').textContent = gj.features.length ? '' : 'Không có dữ liệu cho lựa chọn này.'; el('map').removeAttribute('aria-busy');
       if (!layer || layerMode !== state.mode || !mergeValues(gj)) {
         buildLayer(gj);
-        if (opts.fit !== false && !opts.keepView && layer.getBounds().isValid()) map.fitBounds(layer.getBounds(), { padding: [12, 12] });
+        if (opts.fit !== false && !opts.keepView && layer.getBounds().isValid()) map.fitBounds(layer.getBounds(), { padding: [48, 48] });
       }
-      if (air3d) air3d.update(gj, { ma:param.ma, month:state.thang, name:param.ten, unit:param.don_vi, source:param.nguon, period:periodText(), mode:state.mode, color:scale.color, referenceMax:App.paramScale(param).max });
+      if (air3d) air3d.update(gj, { ma:param.ma, month:state.thang, name:param.ten, unit:param.don_vi, source:param.nguon, period:periodText(), mode:state.mode, color:scale.color, label:scale.label, legendScale:scale, referenceMax:App.paramScale(param).max });
       renderedPrint = {
         ma: state.ma, nam: state.nam, thang: state.thang, mode: state.mode,
         subtitle: param.ten + ' · ' + param.don_vi + ' · ' + periodText() + ' · ' + (state.mode === 'luoi' ? 'Lưới GEE: khung bao gần đúng; giá trị mẫu theo quận tại tâm ô' : 'Theo quận, huyện'),
         legend: el('legend').innerHTML,
-        note: PM_REFERENCES[state.ma] && !state.thang && el('color-mode').value === 'auto'
+        note: PM_REFERENCES[state.ma] && !state.thang
           ? 'Màu sắc đối chiếu với mốc tham chiếu năm ' + PM_REFERENCES[state.ma] + ' µg/m³; không phải AQI hay đánh giá sức khỏe.'
-          : (PM_REFERENCES[state.ma] ? 'Thang màu liên tục theo giá trị, không phải phân loại chất lượng không khí hoặc AQI.' : 'Giá trị khí là mật độ cột, không phải nồng độ không khí tại mặt đất.'),
+          : (PM_REFERENCES[state.ma] ? 'Phân mức tương đối theo dữ liệu nghiên cứu giai đoạn 2020–2025, không phải AQI hoặc đánh giá mức độ ảnh hưởng sức khỏe.' : 'Giá trị khí là mật độ cột, không phải nồng độ không khí tại mặt đất.'),
         count: gj.features.length
       };
       const printSelection = { ...state };
@@ -368,13 +368,15 @@
       }
       const rows = (res.gia_tri || []).map((g) => {
         const p = params.find((x) => x.ma === g.thong_so) || { ten: g.thong_so, don_vi: '' };
-        const sc = PM_REFERENCES[p.ma] && !state.thang && el('color-mode').value === 'auto' ? pmReferenceScale(p.ma) : App.paramScale(p);
+        const sc = PM_REFERENCES[p.ma] && !state.thang ? pmReferenceScale(p.ma) : App.paramScale(p);
         const c = sc.color(g.gia_tri_o_luoi !== null && g.gia_tri_o_luoi !== undefined ? g.gia_tri_o_luoi : g.gia_tri_khu_vuc);
-        return '<tr' + (p.ma === state.ma ? ' style="font-weight:600"' : '') + '><td>' + (c ? '<span class="swatch" style="background:' + c + '"></span>' : '<span class="swatch"></span>') + p.ten + (p.loai === 'thu_nghiem' ? '<span class="muted">*</span>' : '') +
-          '</td><td class="num">' + fmt.num(g.gia_tri_khu_vuc) + '</td><td class="num">' + fmt.num(g.gia_tri_o_luoi) + '</td><td class="muted" style="padding-left:8px;font-size:11px">' + p.don_vi + '</td></tr>';
+        const label = sc.label ? sc.label(g.gia_tri_o_luoi !== null && g.gia_tri_o_luoi !== undefined ? g.gia_tri_o_luoi : g.gia_tri_khu_vuc) : '';
+        const source = g.gia_tri_o_luoi !== null && g.gia_tri_o_luoi !== undefined ? 'ô lưới' : 'trung bình quận';
+        return '<tr' + (p.ma === state.ma ? ' class="point-row--active"' : '') + '><td class="point-param"><div class="point-param__name">' + (c ? '<span class="swatch" style="background:' + c + '"></span>' : '<span class="swatch"></span>') + App.escapeHtml(p.ten) + (p.loai === 'thu_nghiem' ? '<span class="muted">*</span>' : '') + '</div>' + (label ? '<span class="point-param__status" title="Phân mức theo ' + source + '">' + App.escapeHtml(label) + '</span>' : '') +
+          '</td><td class="num">' + fmt.num(g.gia_tri_khu_vuc) + '</td><td class="num">' + fmt.num(g.gia_tri_o_luoi) + '</td><td class="point-unit">' + App.escapeHtml(p.don_vi) + '</td></tr>';
       }).join('');
       el('d-point-body').innerHTML = res.gia_tri && res.gia_tri.length
-        ? '<table class="mini"><thead><tr><th>Thông số</th><th class="num">TB quận</th><th class="num">Ô lưới</th><th></th></tr></thead><tbody>' + rows + '</tbody></table>'
+        ? '<table class="mini point-table"><colgroup><col><col><col><col></colgroup><thead><tr><th>Thông số</th><th class="num">TB quận</th><th class="num">Ô lưới</th><th>Đơn vị</th></tr></thead><tbody>' + rows + '</tbody></table>'
         : '<p class="small muted">Điểm nằm ngoài vùng nghiên cứu, không có giá trị.</p>';
     } catch (e) {
       if (seq === lookupSeq) el('d-point-body').innerHTML = '<p class="small muted">' + App.escapeHtml(e.message) + '</p>';
@@ -406,7 +408,7 @@
 
   function initMap() {
     renderer = L.canvas({ padding: 0.3 });
-    map = L.map('map', { zoomControl: false, preferCanvas: true, minZoom: 8, maxBounds: [[9.8, 105.8], [11.8, 107.6]] }).setView(App.HCM_CENTER, 10);
+    map = L.map('map', { zoomControl: false, preferCanvas: true, zoomSnap: 0.25, minZoom: 8, maxBounds: [[9.8, 105.8], [11.8, 107.6]] }).setView(App.HCM_CENTER, 10);
     L.control.zoom({ position: 'topright' }).addTo(map);
     L.control.scale({ imperial: false, position: 'bottomleft' }).addTo(map);
     App.addBasemapControl(map, 'osm', 'topleft');
@@ -553,7 +555,7 @@
     el('tool-fullscreen').addEventListener('click', async () => { try { if (document.fullscreenElement) await document.exitFullscreen(); else await document.querySelector('.app-map').requestFullscreen(); } catch(e) { App.toast('Không thể bật toàn màn hình: ' + e.message,'error'); } });
     document.addEventListener('fullscreenchange', () => { el('tool-fullscreen').setAttribute('aria-pressed',String(!!document.fullscreenElement)); setTimeout(()=>{ map.invalidateSize(); if (air3d) air3d.resize(); },100); });
     el('tool-distance').addEventListener('click', () => startMeasure('distance')); el('tool-area').addEventListener('click', () => startMeasure('area')); el('tool-rectangle').addEventListener('click', () => startMeasure('rectangle')); el('tool-clear').addEventListener('click', clearMeasure); el('measure-finish').addEventListener('click', finishMeasure); el('analyze-grid').addEventListener('click', analyzeGrid);
-    el('reset-map').addEventListener('click', () => { setPlaying(false); if (layer && layer.getBounds().isValid()) map.fitBounds(layer.getBounds(), { padding: [22, 22], animate: !matchMedia('(prefers-reduced-motion: reduce)').matches }); else map.setView(App.HCM_CENTER, 10); });
+    el('reset-map').addEventListener('click', () => { setPlaying(false); if (layer && layer.getBounds().isValid()) map.fitBounds(layer.getBounds(), { padding: [48, 48], animate: !matchMedia('(prefers-reduced-motion: reduce)').matches }); else map.setView(App.HCM_CENTER, 10); });
     el('map-search-form').addEventListener('submit', async (event) => {
       event.preventDefault();
       const raw = el('map-search').value.trim();

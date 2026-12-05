@@ -81,7 +81,7 @@
       type: 'bar',
       data: {
         labels: monthly.map((_, i) => 'T' + (i + 1)),
-        datasets: [{ label: 'Trung bình tháng', data: monthly.map((r) => r && r.tb != null ? r.tb : null), backgroundColor: monthly.map((r) => r && r.tb != null ? (scale.color(r.tb) || '#8bcfa0') : 'transparent'), borderColor: '#244b34', borderWidth: monthly.map((_, i) => s.thang === i + 1 ? 2 : 0), barPercentage: 0.72 }]
+        datasets: [{ label: 'Trung bình tháng', data: monthly.map((r) => r && r.tb != null ? r.tb : null), backgroundColor: monthly.map((r) => r && r.tb != null ? (App.paramScale(param).color(r.tb) || '#8bcfa0') : 'transparent'), borderColor: '#244b34', borderWidth: monthly.map((_, i) => s.thang === i + 1 ? 2 : 0), barPercentage: 0.72 }]
       },
       options: {
         plugins: { legend: { display: false }, tooltip: { callbacks: { title: (items) => 'Tháng ' + (items[0].dataIndex + 1) + '/' + s.nam, label: (item) => ' Trung bình: ' + fmt.num(item.parsed.y) + ' ' + param.don_vi } } },
@@ -103,7 +103,7 @@
         datasets: [
           { label: 'Cao nhất', data: rows.map((r) => r.max), borderWidth: 0, pointRadius: 0, fill: '+1', backgroundColor: 'rgba(25,156,78,0.17)', spanGaps: false },
           { label: 'Thấp nhất', data: rows.map((r) => r.min), borderWidth: 0, pointRadius: 0, fill: false, spanGaps: false },
-          { label: 'Trung bình tháng', data: rows.map((r) => r.tb), borderColor: '#128542', backgroundColor: '#128542', spanGaps: false, borderWidth: 2, pointRadius: 0, pointHitRadius: 12, pointHoverRadius: 4 }
+          { label: 'Trung bình tháng', data: rows.map((r) => r.tb), borderColor: App.PM_SCALES[param.ma]?.colors[1] || '#128542', backgroundColor: App.PM_SCALES[param.ma]?.colors[1] || '#128542', spanGaps: false, borderWidth: 2, pointRadius: 0, pointHitRadius: 12, pointHoverRadius: 4 }
         ]
       },
       options: {
@@ -165,7 +165,7 @@
         labels: rows.map((r) => String(r.nam)),
         datasets: [
           { label: 'Min–max', data: rows.map((r) => (r.min === null || r.max === null ? null : [r.min, r.max])), backgroundColor: '#5b5f63', barPercentage: 0.025, categoryPercentage: 1, grouped: false, order: 1 },
-          { label: 'Trung bình', data: rows.map((r) => r.tb), backgroundColor: rows.map((r) => scale.color(r.tb) || '#d9e1db'), borderColor: '#244b34', borderWidth: rows.map((r) => r.nam === s.nam ? 2 : 0), barPercentage: 0.62, categoryPercentage: 1, grouped: false, order: 2 }
+          { label: 'Trung bình', data: rows.map((r) => r.tb), backgroundColor: rows.map((r) => ((App.pmReferenceScale(param.ma) || App.paramScale(param)).color(r.tb) || '#d9e1db')), borderColor: '#244b34', borderWidth: rows.map((r) => r.nam === s.nam ? 2 : 0), barPercentage: 0.62, categoryPercentage: 1, grouped: false, order: 2 }
         ]
       },
       options: {
@@ -199,7 +199,7 @@
       type: 'bar',
       data: {
         labels: rows.map((r) => 'T' + r.thang),
-        datasets: [{ label: 'Trung bình', data: rows.map((r) => r.tb), backgroundColor: rows.map((r) => scale.color(r.tb) || '#ccc'), borderColor: 'rgba(26,28,30,0.35)', borderWidth: { top: 1, left: 0, right: 0, bottom: 0 }, barPercentage: 0.72, categoryPercentage: 1 }]
+        datasets: [{ label: 'Trung bình', data: rows.map((r) => r.tb), backgroundColor: rows.map((r) => App.paramScale(param).color(r.tb) || '#ccc'), borderColor: 'rgba(26,28,30,0.35)', borderWidth: { top: 1, left: 0, right: 0, bottom: 0 }, barPercentage: 0.72, categoryPercentage: 1 }]
       },
       options: {
         plugins: {
@@ -312,7 +312,7 @@
 
   function updateHeader(s) {
     param = params.find((p) => p.ma === s.ma);
-    scale = App.pmReferenceScale(param.ma) || App.paramScale(param);
+    scale = (!s.thang && App.pmReferenceScale(param.ma)) || App.paramScale(param);
     el('page-title').textContent = 'Thống kê ' + param.ten + ' · ' + areaName(s);
     const w = App.paramWarning(param);
     el('param-note').innerHTML = w;

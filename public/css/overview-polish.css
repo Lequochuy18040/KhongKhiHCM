@@ -25,6 +25,7 @@ body.overview .research-feature{min-height:190px;padding:18px;line-height:1.5}
 body.overview .research-feature span{margin-top:5px}
 body.overview .research-list{gap:10px}
 body.overview .research-list a{align-items:center;font-size:12px;line-height:1.5}
+body.overview .research-list a,body.overview .research-list b{min-width:0;overflow-wrap:anywhere}
 body.overview .research-list img{flex-shrink:0}
 body.overview .dust-grid a,body.overview .method-grid a,body.overview .link-grid a,body.overview .quick-panel a,body.overview .explore-cards a{transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
 body.overview .dust-grid a:hover,body.overview .method-grid a:hover,body.overview .link-grid a:hover,body.overview .quick-panel a:hover,body.overview .explore-cards a:hover{transform:translateY(-3px);border-color:#a9d2b3;box-shadow:0 8px 18px rgba(25,65,42,.09)}

@@ -28,3 +28,7 @@ body.print-layout #vung-dem-ban-in h1{font-size:17pt}body.print-layout #vung-dem
 .vung-dem-panel th:first-child,.vung-dem-panel td:first-child{width:43%;text-align:left}
 .vung-dem-panel th:not(:first-child),.vung-dem-panel td:not(:first-child){width:19%;text-align:right;font-variant-numeric:tabular-nums}
 .vung-dem-panel .vd-note{font-size:12px;line-height:1.55}
+.vung-dem-panel .vd-close{position:sticky;top:0;z-index:2;min-width:40px;min-height:40px;background:#fff}
+@media(max-width:700px){
+ .vung-dem-panel{top:auto;bottom:calc(76px + env(safe-area-inset-bottom,0px));left:8px;right:8px;width:auto;max-height:min(55%,420px);overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+}

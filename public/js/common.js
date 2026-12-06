@@ -1,10 +1,5 @@
 (function () {
-  { const css=document.createElement('link');css.rel='stylesheet';css.href='css/airbot.css';document.head.appendChild(css);const js=document.createElement('script');js.src='js/airbot.js';js.defer=true;document.head.appendChild(js); }
-  if (!document.querySelector('link[href="css/portal.css"]')) { const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'css/portal.css'; document.head.appendChild(css); }
-  { const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'css/ux.css'; document.head.appendChild(css); }
-  { const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'css/monitoring.css'; document.head.appendChild(css); }
-  { const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'css/typography.css'; document.head.appendChild(css); }
-  { const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'css/ui-consistency.css'; document.head.appendChild(css); }
+  { const js=document.createElement('script');js.src='js/airbot.js?v=ui-20261206-2';js.defer=true;document.head.appendChild(js); }
   const NAV = [
     { href: 'index.html', label: 'Trang chủ' },
     { href: 'ban-do.html', label: 'Bản đồ' },
@@ -40,7 +35,7 @@
     const cur = currentPage();
     host.className = 'site-header';
     host.innerHTML =
-      '<div class="portal-mast"><a class="portal-brand" href="index.html"><img src="images/logo-hcmunre.png" alt="Logo Trường Đại học Tài nguyên và Môi trường TP.HCM"><span><small>ĐỒ ÁN TỐT NGHIỆP · VIỄN THÁM VÀ GIS</small><strong>HỆ THỐNG ĐÁNH GIÁ CHẤT LƯỢNG KHÔNG KHÍ TP. HỒ CHÍ MINH</strong></span></a></div><div class="site-header__bar">' +
+      '<div class="portal-mast"><a class="portal-brand" href="index.html"><img src="images/logo-hcmunre.png" width="76" height="76" alt="Logo Trường Đại học Tài nguyên và Môi trường TP.HCM"><span><small>ĐỒ ÁN TỐT NGHIỆP · VIỄN THÁM VÀ GIS</small><strong>HỆ THỐNG ĐÁNH GIÁ CHẤT LƯỢNG KHÔNG KHÍ TP. HỒ CHÍ MINH</strong></span></a></div><div class="site-header__bar">' +
       '<button class="nav-toggle" type="button" aria-label="Mở menu" aria-expanded="false"><i data-lucide="menu"></i></button>' +
       '<nav class="nav" aria-label="Điều hướng chính">' +
       NAV.map((n, i) => '<a href="' + n.href + '"' + (n.href === cur ? ' class="is-active" aria-current="page"' : '') + '><i data-lucide="' + ['house','map-pinned','search','chart-column','arrow-left-right','chart-no-axes-combined','layers','settings'][i] + '"></i>' + n.label + '</a>').join('') +
@@ -59,7 +54,7 @@
     const host = document.getElementById('site-footer');
     if (!host) return;
     host.className = 'site-footer';
-    if (document.body.classList.contains('overview')) { host.innerHTML = '<div class="analysis-footer"><img src="images/logo-hcmunre.png" alt="Logo Trường Đại học Tài nguyên và Môi trường TP.HCM"><div><strong>HỆ THỐNG ĐÁNH GIÁ CHẤT LƯỢNG KHÔNG KHÍ TP. HỒ CHÍ MINH</strong><p>Đồ án tốt nghiệp · Viễn thám và GIS<br>Trường Đại học Tài nguyên và Môi trường TP.HCM</p></div><div class="analysis-footer-source">Giai đoạn nghiên cứu 2020–2025<br>Sentinel-5P · MODIS/MAIAC · Google Earth Engine · PostGIS</div></div>'; return; }
+    if (document.body.classList.contains('overview')) { host.innerHTML = '<div class="analysis-footer"><img src="images/logo-hcmunre.png" width="76" height="76" alt="Logo Trường Đại học Tài nguyên và Môi trường TP.HCM"><div><strong>HỆ THỐNG ĐÁNH GIÁ CHẤT LƯỢNG KHÔNG KHÍ TP. HỒ CHÍ MINH</strong><p>Đồ án tốt nghiệp · Viễn thám và GIS<br>Trường Đại học Tài nguyên và Môi trường TP.HCM</p></div><div class="analysis-footer-source">Giai đoạn nghiên cứu 2020–2025<br>Sentinel-5P · MODIS/MAIAC · Google Earth Engine · PostGIS</div></div>'; return; }
     host.innerHTML =
       '<div class="wrap"><span>Đồ án tốt nghiệp · Khoa Công nghệ thông tin, Trường ĐH Tài nguyên và Môi trường TP.HCM</span>' +
       '<span class="mono">Sentinel-5P · MODIS/MAIAC · Google Earth Engine · PostGIS</span></div>';

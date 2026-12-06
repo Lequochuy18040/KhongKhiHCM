@@ -16,3 +16,13 @@
 .airbot textarea { box-sizing: border-box; min-height: 42px; line-height: 1.4; }
 .airbot-foot { padding: 5px 16px 10px; line-height: 1.4; }
 @media(max-width:400px){.map-page .airbot{bottom:105px}.map-page .airbot-panel{height:min(600px,calc(100dvh - 185px))}}
+
+@media(max-width:700px), (max-height:500px){
+ .airbot:has(.airbot-panel:not([hidden])){z-index:3000}
+ .airbot-panel:not([hidden]),.map-page .airbot-panel:not([hidden]){position:fixed;left:8px;right:8px;top:calc(var(--airbot-vv-top, 0px) + 8px);bottom:auto;width:auto;height:calc(var(--airbot-vv-height, 100dvh) - 16px);max-height:none;z-index:3000}
+ .airbot-panel header{flex:none;padding:10px 12px}.airbot-log{min-height:0}.airbot-suggestions{flex:0 1 auto;min-height:0;max-height:25%}.airbot form,.airbot-foot{flex:none}
+ .airbot-close,.airbot-clear{min-width:40px;min-height:40px}
+ .workspace-page .airbot{top:120px;right:54px;bottom:auto}
+ .map-page .airbot{top:130px;left:10px;right:auto;bottom:auto}
+ .map-page:has(.app-map:not(.filters-collapsed)) .airbot-launch,.map-page:has(.vung-dem-panel:not([hidden])) .airbot-launch{visibility:hidden}
+}

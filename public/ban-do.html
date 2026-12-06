@@ -5,12 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bản đồ WebGIS – Chất lượng không khí TP.HCM</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23f6f4ef'/%3E%3Crect x='2' y='11' width='3' height='3' fill='%234f9d69'/%3E%3Crect x='6.5' y='7' width='3' height='7' fill='%23eb9a3f'/%3E%3Crect x='11' y='3' width='3' height='11' fill='%23d6533c'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="css/roboto.css">
+<link rel="stylesheet" href="css/roboto.css?v=ui-20261206-2">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/main.css?v=ui-20261206-2">
 
-<link rel="stylesheet" href="css/mau-sac.css">
+<link rel="stylesheet" href="css/mau-sac.css?v=ui-20261206-2">
 
+
+<link rel="stylesheet" href="css/airbot.css?v=ui-20261206-2">
+<link rel="stylesheet" href="css/portal.css?v=ui-20261206-2">
+<link rel="stylesheet" href="css/ux.css?v=ui-20261206-2">
+<link rel="stylesheet" href="css/monitoring.css?v=ui-20261206-2">
+<link rel="stylesheet" href="css/typography.css?v=ui-20261206-2">
+<link rel="stylesheet" href="css/ui-consistency.css?v=ui-20261206-2">
+<link rel="stylesheet" href="css/ban-do.css?v=ui-20261206-2">
+<link rel="stylesheet" href="css/vung-dem.css?v=ui-20261206-2">
 </head>
 <body class="map-page">
 <header id="site-header"></header>
@@ -72,7 +81,7 @@
 
   <div class="map-stage">
     <div class="map-search-section"><form id="map-search-form"><div class="map-search-row"><button class="btn btn--icon" id="map-search-btn" type="submit" aria-label="Tìm địa điểm" disabled><i data-lucide="search"></i></button><input id="map-search" class="input" type="search" role="combobox" aria-label="Tìm địa điểm, địa chỉ hoặc tọa độ" aria-autocomplete="list" aria-controls="map-search-options" aria-expanded="false" placeholder="Tìm địa điểm, địa chỉ hoặc tọa độ" autocomplete="off" disabled><button id="map-search-clear" type="button" aria-label="Xóa tìm kiếm" hidden>×</button></div><div id="map-search-options" role="listbox" hidden></div><p id="map-search-status" role="status" aria-live="polite"></p></form></div>
-    <div class="map-tools" role="group" aria-label="Công cụ bản đồ"><button type="button" id="tool-fullscreen" title="Toàn màn hình" aria-label="Toàn màn hình" aria-pressed="false"><i data-lucide="maximize-2"></i></button><button type="button" id="tool-distance" title="Đo khoảng cách" aria-label="Đo khoảng cách" aria-pressed="false"><i data-lucide="ruler"></i></button><button type="button" id="tool-area" title="Khoanh vùng đa giác" aria-label="Khoanh vùng đa giác" aria-pressed="false"><i data-lucide="pentagon"></i></button><button type="button" id="tool-rectangle" title="Khoanh vùng hình chữ nhật" aria-label="Khoanh vùng hình chữ nhật" aria-pressed="false"><i data-lucide="square"></i></button><button type="button" id="tool-clear" title="Xóa phép đo" aria-label="Xóa phép đo"><i data-lucide="trash-2"></i></button></div>
+    <div class="map-tools" role="group" aria-label="Công cụ bản đồ"><button type="button" id="tool-locate" title="Định vị vị trí hiện tại" aria-label="Định vị vị trí hiện tại"><i data-lucide="locate-fixed"></i></button><button type="button" id="tool-fullscreen" title="Toàn màn hình" aria-label="Toàn màn hình" aria-pressed="false"><i data-lucide="maximize-2"></i></button><button type="button" id="tool-distance" title="Đo khoảng cách" aria-label="Đo khoảng cách" aria-pressed="false"><i data-lucide="ruler"></i></button><button type="button" id="tool-area" title="Khoanh vùng đa giác" aria-label="Khoanh vùng đa giác" aria-pressed="false"><i data-lucide="pentagon"></i></button><button type="button" id="tool-rectangle" title="Khoanh vùng hình chữ nhật" aria-label="Khoanh vùng hình chữ nhật" aria-pressed="false"><i data-lucide="square"></i></button><button type="button" id="tool-clear" title="Xóa phép đo" aria-label="Xóa phép đo"><i data-lucide="trash-2"></i></button></div>
     <div class="map-print-heading"><h1>Chất lượng không khí TP.HCM</h1><p id="print-map-subtitle"></p><small id="print-map-date"></small></div>
     <div id="map" aria-label="Bản đồ"></div>
     <div id="legend" class="map-ctl map-legend"></div>
@@ -131,14 +140,14 @@
 
 
 
-<script src="vendor/lucide.min.js"></script>
+<script src="vendor/lucide.min.js?v=ui-20261206-2"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="vendor/chart.umd.min.js"></script>
-<script src="js/api.js"></script>
-<script src="js/common.js"></script>
-<link rel="stylesheet" href="css/ban-do.css">
-<link rel="stylesheet" href="css/vung-dem.css">
-<script src="js/vung-dem.js"></script>
-<script src="js/ban-do.js"></script>
+<script src="vendor/chart.umd.min.js?v=ui-20261206-2"></script>
+<script src="js/api.js?v=ui-20261206-2"></script>
+<script src="js/common.js?v=ui-20261206-2"></script>
+
+
+<script src="js/vung-dem.js?v=ui-20261206-2"></script>
+<script src="js/ban-do.js?v=ui-20261206-2"></script>
 </body>
 </html>

@@ -57,7 +57,6 @@ html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#f6fbf6}
   let saved=null;
   try{saved=pageUrl(sessionStorage.getItem(key));}catch(e){}
   const initial=new URL(saved||'/index.html',location.origin);
-  initial.searchParams.set('_v',Date.now().toString());
   frame.src=initial.pathname+initial.search+initial.hash;
 })();
 </script></body></html>`;
@@ -99,9 +98,10 @@ function taoUngDung() {
     res.type('html').send(TRANG_UNG_DUNG);
   });
   app.use(express.static(THU_MUC_TINH, {
-    extensions: ['html'], maxAge: '5m',
+    extensions: ['html'], maxAge: '1h',
     setHeaders(res, file) {
-      if (/\.(html|css|js)$/i.test(file)) res.setHeader('Cache-Control', 'no-cache');
+      if (/\.html$/i.test(file)) res.setHeader('Cache-Control', 'no-cache');
+      else if (/\.(css|js)$/i.test(file)) res.setHeader('Cache-Control', res.req.query.v === 'ui-20261206-2' ? 'public, max-age=3600' : 'no-cache');
     }
   }));
   app.use(xuLyKhongTimThay);

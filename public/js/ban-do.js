@@ -17,6 +17,7 @@
   let playGeneration = 0;
   let searchFeatures = [];
   let searchItems = [], searchActive = -1, searchVersion = 0, searchPlace = '';
+  let locationAccuracy = null, stopLocationWatch = null;
   let printView = null;
   let renderedPrint = null;
   let printing = false;
@@ -277,6 +278,8 @@
   }
 
   async function handleClick(latlng, ma) {
+    if (stopLocationWatch) stopLocationWatch();
+    if (searchPlace !== 'Vị trí hiện tại') locationAccuracy = null;
     state.point = latlng;
     if (marker) marker.setLatLng(latlng);
     else marker = L.circleMarker(latlng, { radius: 5, color: '#1a1c1e', weight: 2, fillColor: '#f6f4ef', fillOpacity: 1, interactive: false }).addTo(map);
@@ -353,7 +356,7 @@
   async function lookupPoint() {
     const seq = ++lookupSeq;
     const ll = state.point;
-    el('d-point-h').textContent = (searchPlace ? searchPlace + ' · ' : 'Tra cứu tại ') + fmt.coord(ll.lat) + ', ' + fmt.coord(ll.lng) + ' · ' + (state.thang ? 'tháng ' + state.thang + '/' + state.nam : 'năm ' + state.nam);
+    el('d-point-h').textContent = (searchPlace ? searchPlace + ' · ' : 'Tra cứu tại ') + fmt.coord(ll.lat) + ', ' + fmt.coord(ll.lng) + (locationAccuracy !== null ? ' · Sai số ước tính: ' + fmt.int(locationAccuracy) + ' m' : '') + ' · ' + (state.thang ? 'tháng ' + state.thang + '/' + state.nam : 'năm ' + state.nam);
     el('d-point-body').innerHTML = '<div class="loading-line"></div>';
     try {
       const q = { lat: ll.lat.toFixed(5), lng: ll.lng.toFixed(5), nam: state.nam };
@@ -426,10 +429,55 @@
       toolsToggle.title = toolsToggle.getAttribute('aria-label');
     });
     mapTools.prepend(toolsToggle);
+    if (matchMedia('(max-width: 700px)').matches) toolsToggle.click();
     mapTools.classList.add('leaflet-control');
     L.DomEvent.disableClickPropagation(mapTools);
     L.DomEvent.disableScrollPropagation(mapTools);
     map.getContainer().querySelector('.leaflet-top.leaflet-right').appendChild(mapTools);
+    const locateButton = el('tool-locate');
+    locateButton.addEventListener('click', () => {
+      if (!navigator.geolocation || !window.isSecureContext) {
+        App.toast('Trình duyệt không hỗ trợ định vị hoặc trang chưa dùng kết nối bảo mật.', 'error');
+        return;
+      }
+      locateButton.disabled = true;
+      locateButton.setAttribute('aria-busy', 'true');
+      locateButton.title = 'Đang xác định vị trí…';
+      App.toast('Đang lấy vị trí mới, vui lòng chờ…');
+      let best = null, watchId = null, timer = null, finished = false;
+      const finish = (error, cancelled = false) => {
+        if (finished) return;
+        finished = true;
+        if (watchId !== null) navigator.geolocation.clearWatch(watchId);
+        if (timer !== null) clearTimeout(timer);
+        stopLocationWatch = null;
+        locateButton.disabled = false;
+        locateButton.removeAttribute('aria-busy');
+        locateButton.title = 'Định vị vị trí hiện tại';
+        if (cancelled) return;
+        if (!best) {
+          const message = error?.code === 1 ? 'Bạn chưa cấp quyền vị trí. Hãy cho phép vị trí trong trình duyệt và thử lại.' : error?.code === 3 ? 'Không lấy được vị trí kịp thời. Vui lòng thử lại.' : 'Không xác định được vị trí. Hãy kiểm tra GPS hoặc kết nối và thử lại.';
+          App.toast(message, 'error');
+          return;
+        }
+        const latlng = L.latLng(best.coords.latitude, best.coords.longitude);
+        locationAccuracy = Number.isFinite(best.coords.accuracy) ? Math.round(best.coords.accuracy) : null;
+        setPlaying(false);
+        state.quan = null;
+        searchPlace = 'Vị trí hiện tại';
+        map.setMaxBounds(null);
+        map.flyTo(latlng, 15, { animate: !matchMedia('(prefers-reduced-motion: reduce)').matches });
+        handleClick(latlng, null);
+        if (locationAccuracy !== null && locationAccuracy > 500) App.toast('Sai số vị trí lớn. Hãy bật vị trí chính xác trên thiết bị hoặc chọn lại khu vực.', 'error');
+      };
+      stopLocationWatch = () => finish(null, true);
+      watchId = navigator.geolocation.watchPosition(position => {
+        if (finished) return;
+        if (!best || position.coords.accuracy < best.coords.accuracy) best = position;
+        if (best.coords.accuracy <= 100) { finish(); return; }
+        if (timer === null) timer = setTimeout(() => finish(), 10000);
+      }, error => { if (error.code === 1 || !best) finish(error); }, { enableHighAccuracy: true, timeout: 20000, maximumAge: 0 });
+    });
     L.control.scale({ imperial: false, position: 'bottomleft' }).addTo(map);
     App.addBasemapControl(map, 'osm', 'topleft');
     measureGroup = L.layerGroup().addTo(map);
@@ -606,6 +654,7 @@
       const closed = document.querySelector('.app-map').classList.toggle('filters-collapsed');
       el('toggle-filters').setAttribute('aria-expanded', String(!closed));
       el('map-filters').inert = closed;
+      requestAnimationFrame(() => map.invalidateSize({pan:false,animate:false}));
     });
     el('param-list').addEventListener('change', (e) => {
       if (e.target.name === 'param') {
@@ -675,6 +724,7 @@
     initMap();
     window.khoiTaoVungDem(map, () => ({ thong_so: state.ma, nam: state.nam, thang: state.thang }), clearMeasure);
     bind();
+    if (matchMedia('(max-width: 700px)').matches) el('toggle-filters').click();
     API.cached('/ranh-gioi').then(data => {
       searchFeatures = data.features || [];
       el('map-search').disabled = false;

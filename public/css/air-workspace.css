@@ -45,3 +45,8 @@
 .cameras.is-open strong::after{content:'▴'}
 .cameras:not(.is-open) button{display:none}
 .cameras strong:focus-visible{outline:2px solid #91d9a5;outline-offset:2px}
+
+@media(max-width:480px){
+ .timeline #ticks button:not(:first-child):not(:last-child){display:none}
+ .timeline #ticks{justify-content:space-between}
+}

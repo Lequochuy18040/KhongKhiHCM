@@ -6,7 +6,6 @@
   let geoLayer;
   let chart;
   document.getElementById('year-slot').appendChild(selYear);
-  document.getElementById('portal-indicators').appendChild(document.querySelector('.editorial-indicators'));
   const slides = [
     ['Theo dõi chất lượng không khí thành phố', 'Khám phá kết quả nghiên cứu từ dữ liệu viễn thám và bản đồ phân bố theo quận, huyện.', 'thong-ke.html', 'images/air-home/hcmc-skyline.webp'],
     ['Dữ liệu viễn thám giai đoạn 2020–2025', 'Tìm hiểu các thông số khí quyển từ Sentinel-5P và bụi mịn từ MODIS/MAIAC.', 'phuong-phap.html', 'images/air-home/earth-observation.webp'],

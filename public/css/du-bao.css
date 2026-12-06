@@ -7,7 +7,9 @@
 .chart-zoom{display:flex;justify-content:flex-end;gap:5px;margin-bottom:3px}.chart-zoom button{border:1px solid #d2e4d8;border-radius:5px;background:#fff;color:#086332;min-width:26px;padding:3px 7px;font-size:12px;cursor:pointer}
 .forecast-page #status:not(:empty){padding:10px 12px;margin:8px 0 12px;border:1px solid #d7e9dd;border-radius:8px;background:#f1f9f3;color:#285b3b}
 body.forecast-loading .forecast-content{opacity:.55;pointer-events:none}
+body.forecast-loading .forecast-page #status{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;padding:0;margin:0;border:0}
 body:not(.forecast-ready) .forecast-content{visibility:hidden}
+.chart-wrap canvas{max-width:100%}
 @media(max-width:650px){
  .parameter-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
  .parameter-tabs button{min-width:0;padding:9px 4px}

@@ -1,5 +1,4 @@
 (async function(){
- document.querySelector('.forecast-heading').after(document.getElementById('status'));
  document.body.classList.add('forecast-loading');
  document.getElementById('status').textContent='Đang tải dữ liệu dự báo…';
  const $=id=>document.getElementById(id),fmtValue=v=>v==null?'—':new Intl.NumberFormat('vi-VN',{minimumFractionDigits:1,maximumFractionDigits:1}).format(v),names={naive:'Naive',seasonal_naive:'Seasonal Naive',holt:'Holt',holt_winters:'Holt-Winters',ets:'ETS',arima:'ARIMA',sarima:'SARIMA',random_forest_shared:'Random Forest (24 khu vực)',xgboost_shared:'XGBoost (24 khu vực)',ensemble:'Ensemble'},maps=[],layers=[];let geo,params,chart,lastData;

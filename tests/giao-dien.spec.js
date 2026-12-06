@@ -6,7 +6,7 @@ test('Địa chỉ gốc giữ nguyên khi chuyển trang, tải lại và quay 
   const root = new URL(BASE).origin + '/';
   await page.goto(root, { waitUntil: 'domcontentloaded' });
   const app = page.frameLocator('#app-frame');
-  await expect(app.locator('.nav a')).toHaveCount(6);
+  await expect(app.locator('.nav a')).toHaveCount(8);
   await app.locator('.nav a[href="ban-do.html"]').click();
   await expect(app.locator('#map')).toBeVisible();
   expect(page.url()).toBe(root);
@@ -187,15 +187,22 @@ test('Phương pháp: quy trình 8 bước và bảng nguồn dữ liệu', asyn
   expect(loi).toEqual([]);
 });
 
-test('Quản trị: đăng nhập, mở form lớp, hộp xác nhận xóa, đăng xuất', async ({ page }) => {
+test('Quản trị: từ chối đăng nhập sai', async ({ page }) => {
   const loi = theoDoiLoi(page);
   await page.goto(BASE + 'quan-tri.html');
   await page.fill('#u', 'admin');
   await page.fill('#p', 'sai-mat-khau');
   await page.click('#login-btn');
   await expect(page.locator('#login-err')).not.toBeEmpty();
-  await page.fill('#p', 'admin123');
-  await page.click('#login-btn');
+  expect(loi.filter((m) => !/401/.test(m))).toEqual([]);
+});
+
+test('Quản trị: mở form lớp, hộp xác nhận xóa, đăng xuất', async ({ page }) => {
+  test.skip(!process.env.AIRHCM_TEST_TOKEN, 'Cần token thử LOCAL được cấp riêng; không dùng tài khoản mặc định.');
+  const loi = theoDoiLoi(page);
+  await page.goto(BASE + 'quan-tri.html');
+  await page.evaluate(token => localStorage.setItem('khk_token', token), process.env.AIRHCM_TEST_TOKEN);
+  await page.reload();
   await expect(page.locator('#view-admin')).toBeVisible();
   await expect(page.locator('#sysinfo')).toContainText('Bản ghi thống kê');
   await page.click('#add-layer');

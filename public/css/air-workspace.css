@@ -49,4 +49,9 @@
 @media(max-width:480px){
  .timeline #ticks button:not(:first-child):not(:last-child){display:none}
  .timeline #ticks{justify-content:space-between}
+ .maplibregl-ctrl-group button{width:40px;height:40px}
+ .cameras button{min-height:40px}
 }
+.workspace--unavailable{display:flex;align-items:center;justify-content:center;padding:20px}
+.webgl-fallback{max-width:460px;padding:24px;border-radius:12px;background:#fff;color:#16492a;line-height:1.5}
+.webgl-fallback h1{font-size:20px;margin:0 0 10px}.webgl-fallback p{margin:0 0 16px}.webgl-fallback a{display:inline-block;padding:10px 14px;border-radius:7px;background:#087a35;color:#fff;text-decoration:none;font-weight:700}

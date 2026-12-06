@@ -1,1 +1,1 @@
-module.exports={testDir:'.',outputDir:'../webgis-test-output',use:{baseURL:'http://localhost:3000',browserName:'chromium',headless:true,launchOptions:{executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'}},timeout:60000};
+module.exports={testDir:'.',outputDir:require('path').join(require('os').tmpdir(),'airhcm-tests','webgis-test-output'),use:{baseURL:'http://localhost:3000',browserName:'chromium',headless:true,launchOptions:{channel:'chrome'}},timeout:60000};

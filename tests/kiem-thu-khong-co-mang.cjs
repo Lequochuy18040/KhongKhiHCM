@@ -1,0 +1,5 @@
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch({channel:'chrome',headless:true,args:['--use-gl=angle','--use-angle=swiftshader']});try{
+ let p=await b.newPage();await p.route('**/*',r=>r.request().url().startsWith('http://localhost:3000/')?r.continue():r.abort());await p.goto('http://localhost:3000/ban-do.html');await p.waitForSelector('.leaflet-container');await p.waitForSelector('.toast--error',{timeout:30000});console.log('PASS: offline basemap warning and 2D map');await p.close();
+ p=await b.newPage();await p.addInitScript(()=>{const original=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(type,...args){return /^webgl/.test(type)?null:original.call(this,type,...args)}});await p.goto('http://localhost:3000/air-workspace.html');await p.locator('.webgl-fallback a[href="ban-do.html"]').waitFor({timeout:30000});console.log('PASS: WebGL unavailable fallback');
+}finally{await b.close()}})().catch(e=>{console.error(e.message);process.exitCode=1});

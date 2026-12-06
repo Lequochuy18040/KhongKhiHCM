@@ -1,7 +1,7 @@
 const {chromium}=require('@playwright/test');
 const assert=require('assert');
 (async()=>{
- const b=await chromium.launch({headless:true,executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'});
+ const b=await chromium.launch({headless:true,channel:'chrome'});
  const p=await b.newPage({viewport:{width:1440,height:900}});
  const errors=[];p.on('pageerror',e=>errors.push(e.message));
  await p.goto('http://localhost:3108/ban-do.html');await p.waitForSelector('#print-map:not([disabled])');
@@ -18,7 +18,7 @@ const assert=require('assert');
        count++;
      }
    }
-   await p.screenshot({path:`screenshots/legend-${ma}.png`});
+   await p.screenshot({path:`${require('path').join(require('os').tmpdir(),'airhcm-tests','screenshots')}/legend-${ma}.png`});
  }
  assert.deepEqual(errors,[]);console.log(`PASS ${count} tổ hợp chú giải bốn thông số khí`);await b.close();
 })().catch(e=>{console.error(e);process.exitCode=1});

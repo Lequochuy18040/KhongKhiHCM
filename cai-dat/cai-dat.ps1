@@ -1,5 +1,5 @@
-param(
-    [string]$InstallRoot = 'C:\KhongKhiHCM',
+﻿param(
+    [string]$InstallRoot = (Join-Path $env:ProgramData 'KhongKhiHCM'),
     [int]$DbPortMoi = 5432,
     [int]$WebPort = 3000,
     [string]$PgService = 'KhongKhiHCMPostgreSQL',
@@ -17,8 +17,11 @@ $PgVersion = '16.9-1'
 $PgMajorMoi = 16
 $DbName = 'khong_khi_hcm_demo'
 $DbUser = 'postgres'
-$DbPassword = '123123'
-$LoginHint = 'admin / admin123'
+$randomBytes = New-Object byte[] 32
+$randomGenerator = [Security.Cryptography.RandomNumberGenerator]::Create()
+try { $randomGenerator.GetBytes($randomBytes) } finally { $randomGenerator.Dispose() }
+$DbPassword = [Convert]::ToBase64String($randomBytes)
+$LoginHint = 'Sử dụng tài khoản quản trị đã cấu hình.'
 $BangDuAn = @('ranh_gioi', 'thong_so', 'lop_du_lieu', 'thong_ke_thang', 'o_luoi', 'gia_tri_luoi_nam', 'gia_tri_luoi_thang', 'nguoi_dung')
 
 $ErrorActionPreference = 'Stop'
@@ -427,7 +430,7 @@ if ($ourService) {
 
 $check = Invoke-PgQuery $DbPort $DbPassword 'postgres' 'SELECT version() AS v'
 while ($check.Code -ne 0) {
-    Write-Warn "Không đăng nhập được PostgreSQL bằng tài khoản '$DbUser' với mật khẩu '$DbPassword': $($check.Output)"
+    Write-Warn "Không đăng nhập được PostgreSQL bằng tài khoản '$DbUser': $($check.Output)"
     $answer = Read-Host "    Nhập mật khẩu tài khoản $DbUser của PostgreSQL trên máy (Enter để bỏ qua, hệ thống sẽ chạy bằng dữ liệu tệp)"
     if (-not $answer) { break }
     $DbPassword = $answer
@@ -573,7 +576,7 @@ Write-Host '=============================================================' -Fore
 Write-Host "  Địa chỉ    : http://localhost:$WebPort"
 Write-Host "  Quản trị   : $LoginHint"
 if ($suDungPostgis) {
-    Write-Host "  Cơ sở dữ liệu: $DbName tại localhost:$DbPort, tài khoản $DbUser / $DbPassword"
+    Write-Host "  Cơ sở dữ liệu: $DbName tại localhost:$DbPort, tài khoản $DbUser"
 } else {
     Write-Host '  Dữ liệu    : đọc từ thư mục data (chưa dùng PostgreSQL)'
 }

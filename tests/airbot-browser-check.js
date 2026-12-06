@@ -1,7 +1,7 @@
 const { chromium } = require('@playwright/test');
 const assert = require('assert');
 (async () => {
-  const browser = await chromium.launch({ headless: true, executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe' });
+  const browser = await chromium.launch({ headless: true, channel: 'chrome' });
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
   await page.goto('http://localhost:3108/ban-do.html');
   await page.locator('.airbot-launch').click();
@@ -17,7 +17,7 @@ const assert = require('assert');
     const result = await (await response).json();
     assert.equal(result.loai, expected, question);
     await page.locator('.airbot-log').evaluate(e => e.scrollTop = e.scrollHeight);
-    await page.screenshot({ path: `screenshots/airbot-question-${String(i+1).padStart(2,'0')}.png` });
+    await page.screenshot({ path: `${require('path').join(require('os').tmpdir(),'airhcm-tests','screenshots')}/airbot-question-${String(i+1).padStart(2,'0')}.png` });
   }
   await page.locator('.airbot-close').click();
   await page.locator('.airbot-launch').click();
@@ -25,7 +25,7 @@ const assert = require('assert');
   await page.locator('.airbot-clear').click();
   assert((await page.locator('.airbot-user').count()) === 0);
   await page.setViewportSize({width:390,height:844});
-  await page.screenshot({path:'screenshots/airbot-mobile.png'});
+  await page.screenshot({path:require('path').join(require('os').tmpdir(),'airhcm-tests','screenshots') + '/airbot-mobile.png'});
   console.log('PASS 12 browser questions, close/reopen, reset, mobile screenshot');
   await browser.close();
 })().catch(e => {console.error(e);process.exitCode=1});

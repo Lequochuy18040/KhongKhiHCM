@@ -14,3 +14,5 @@ body.overview .method-grid img{width:76px;height:50px;flex:none;border-radius:5p
 body.overview .method-grid a div{min-width:0}
 @media(max-width:700px){body.overview .method-grid img{width:56px;height:40px}}
 @media(prefers-reduced-motion:reduce){body.overview .research-feature::before,body.overview .portal-content img,body.overview .webgis-banner img,body.overview .method-grid img{transition:none}body.overview .research-feature:hover::before,body.overview .portal-content a:hover img,body.overview .webgis-banner:hover img,body.overview .method-grid a:hover img{transform:none}}
+/* Keep the return-to-top action clear of the assistant launcher. */
+.back-to-top{right:84px}

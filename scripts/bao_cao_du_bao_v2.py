@@ -2,7 +2,7 @@
 import json, statistics
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
-old=json.loads((ROOT/'.local-backups/forecast-stage1/model_metrics.json').read_text(encoding='utf8'))
+old=json.loads((ROOT/'data/du_bao/nghien_cuu/giai_doan_1/chi_so_mo_hinh.json').read_text(encoding='utf8'))
 new=json.loads((ROOT/'data/du_bao/chi_so_mo_hinh.json').read_text(encoding='utf8'))
 baseline={(r['thong_so'],r['ma_quan']):r for r in old}
 details=[]

@@ -1,7 +1,7 @@
 const {chromium}=require('@playwright/test');
 const assert=require('assert');
 (async()=>{
-  const browser=await chromium.launch({headless:true,executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+  const browser=await chromium.launch({headless:true,channel:'chrome',args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
   const page=await browser.newPage({viewport:{width:1440,height:900},acceptDownloads:true});
   await page.goto('http://localhost:3108/so-sanh.html');
   await page.waitForSelector('#k1-month option[value="1"]',{state:'attached'});
@@ -11,7 +11,7 @@ const assert=require('assert');
   await page.waitForFunction(()=>document.querySelector('#lg1 .legend__bar--classes span'));
   assert.equal(await page.locator('#lg1 .legend__bar--classes span').count(),3);
   assert.equal(await page.locator('#lg2 .legend__bar--classes span').count(),2);
-  await page.screenshot({path:'screenshots/pm-compare-mixed.png'});
+  await page.screenshot({path:require('path').join(require('os').tmpdir(),'airhcm-tests','screenshots') + '/pm-compare-mixed.png'});
   console.log('PASS so sánh tháng và năm: chú giải theo từng kỳ');
   await page.goto('http://localhost:3108/ban-do.html');
   await page.waitForSelector('#print-map:not([disabled])');
@@ -32,7 +32,7 @@ const assert=require('assert');
   const pending=page.waitForEvent('download',{timeout:15000});
   await page.locator('#air3d-export').click();
   const download=await pending;
-  await download.saveAs('screenshots/pm-export-3d.png');
+  await download.saveAs(require('path').join(require('os').tmpdir(),'airhcm-tests','screenshots') + '/pm-export-3d.png');
   console.log('PASS xuất PNG 3D');
   await browser.close();
 })().catch(e=>{console.error(e);process.exitCode=1});

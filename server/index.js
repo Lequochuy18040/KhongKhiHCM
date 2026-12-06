@@ -101,7 +101,7 @@ function taoUngDung() {
     extensions: ['html'], maxAge: '1h',
     setHeaders(res, file) {
       if (/\.html$/i.test(file)) res.setHeader('Cache-Control', 'no-cache');
-      else if (/\.(css|js)$/i.test(file)) res.setHeader('Cache-Control', res.req.query.v === 'ui-20261206-2' ? 'public, max-age=3600' : 'no-cache');
+      else if (/\.(css|js)$/i.test(file)) res.setHeader('Cache-Control', res.req.query.v === 'ui-20261207-3' ? 'public, max-age=3600' : 'no-cache');
     }
   }));
   app.use(xuLyKhongTimThay);

@@ -1,5 +1,5 @@
 (function () {
-  { const js=document.createElement('script');js.src='js/airbot.js?v=ui-20261206-2';js.defer=true;document.head.appendChild(js); }
+  { const js=document.createElement('script');js.src='js/airbot.js?v=ui-20261207-3';js.defer=true;document.head.appendChild(js); }
   const NAV = [
     { href: 'index.html', label: 'Trang chủ' },
     { href: 'ban-do.html', label: 'Bản đồ' },
@@ -288,9 +288,18 @@
     }
   }
 
+  let basemapWarningAt = 0;
   function basemapLayer(key, map) {
     const b = BASEMAPS[key];
     const base = tileLayer(b.url, Object.assign({}, TILE_REF, b.opt));
+    let failedTiles = 0;
+    base.on('tileload', () => { failedTiles = 0; });
+    base.on('tileerror', () => {
+      if (++failedTiles >= 6 && Date.now() - basemapWarningAt > 15000) {
+        basemapWarningAt = Date.now();
+        toast('Không tải được bản đồ nền. Hãy kiểm tra kết nối mạng; lớp dữ liệu vẫn có thể hiển thị.', 'error');
+      }
+    });
     if (b.fallback) {
       let errors = 0, usingFallback = false, primaryTimer = null, primaryLoaded = false, fallbackTimer = null, fallbackLoaded = false;
       base.on('tileload', () => {
@@ -330,7 +339,7 @@
             status.textContent = ' · Esri tạm thời';
             choice.appendChild(status);
           }
-          toast('Không tải được OpenStreetMap; đang dùng tạm nền đường Esri.', 'error');
+          toast('Không tải được OpenStreetMap; đang thử nền đường Esri.', 'error');
         }, 12000);
       }
       base.on('add', () => {

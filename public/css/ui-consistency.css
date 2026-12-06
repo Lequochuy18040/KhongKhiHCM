@@ -26,3 +26,41 @@ body.overview .overview-key-line{background:var(--analysis-green)}body.overview 
 body.overview .explore-cards a,body.overview .guide-tabs button{transition-duration:.2s}.reveal-ready{transition-duration:.4s}
 @media(max-width:980px){body.overview .editorial-columns{grid-template-columns:minmax(0,1fr);grid-template-areas:'map' 'trend'}body.overview .analysis-knowledge{grid-template-columns:minmax(0,1fr)}body.overview .editorial-columns .editorial-feature,body.overview .editorial-columns .editorial-trend-main{height:auto}}
 @media(max-width:700px){body:not(.overview):not(.map-page):not(.login-page) main.wrap,body:not(.overview) .site-footer .wrap,body.overview .analysis-footer{width:calc(100% - 32px)}body.overview .analysis-intro{align-items:flex-start;flex-direction:column;gap:8px}body.overview .analysis-intro h2{font-size:18px}body.overview .analysis-period{text-align:left}body.overview .analysis-highlights{grid-template-columns:1fr}body.overview .home-map,body.overview .overview-main-chart{height:300px}body.overview .editorial-feature .fig__head,body.overview .editorial-trend-main .fig__head{min-height:0}}
+
+/* AIRHCM design primitives: shared surfaces and readable data hierarchy. */
+:root{--air-ink:#153b29;--air-muted:#5a7465;--air-line:#d9e9df;--air-surface:#fff;--air-canvas:#f4f8f5;--air-green:#08763a}
+#site-header:empty{height:145px}
+@media(max-width:700px){#site-header:empty{height:132px}}
+body.overview .chart-box canvas{max-width:100%}
+body{font-family:Roboto,Arial,sans-serif}
+body:not(.map-page):not(.workspace-page){background:var(--air-canvas)}
+.site-header .nav a{transition:background-color .18s ease,color .18s ease}
+.site-header .nav a:focus-visible,button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #76c990;outline-offset:2px}
+body.overview .portal-hero{grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);height:380px;gap:20px}
+body.overview .portal-slide{border-radius:18px;isolation:isolate}
+body.overview .slide-copy{top:auto;bottom:36px;left:8%;max-width:75%;transform:none;text-shadow:0 2px 12px #001d16}
+body.overview .slide-copy h1{font-size:clamp(28px,3vw,42px);line-height:1.1;letter-spacing:-.025em}
+body.overview .slide-copy p{font-size:15px;max-width:510px}
+body.overview .hero-side{gap:16px}
+body.overview .gauge-panel,body.overview .portal-panel,body.overview .quick-panel,body.overview .editorial-feature,body.overview .editorial-trend-main,body.overview .overview-extra-charts>.fig,body.overview .analysis-guide,body.overview .analysis-explore{border:1px solid var(--air-line);background:var(--air-surface);border-radius:16px}
+body.overview .analysis-highlights article{border:1px solid var(--air-line);background:#fff;border-radius:16px;padding:24px}
+body.overview .indicators{gap:12px;background:transparent;border:0}
+body.overview .indicators .ind{background:#fff;border:1px solid var(--air-line);border-radius:14px;padding:16px;min-width:0}
+body.overview .analysis-intro h2,body.overview .analysis-knowledge h2{color:var(--air-ink);letter-spacing:-.015em}
+body.overview .editorial-columns{gap:20px}
+body.overview .home-map,body.overview .overview-main-chart{border-radius:10px}
+@media(max-width:980px){body.overview .portal-hero{height:auto;grid-template-columns:minmax(0,1fr)}body.overview .portal-slide{height:320px}body.overview .hero-side{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){body.overview .portal-slide{height:300px}body.overview .slide-copy{left:8%;top:22px;bottom:auto;max-width:84%}body.overview .slide-copy h1{font-size:22px;margin:10px 0 8px}body.overview .slide-copy p{font-size:12px}body.overview .hero-side{grid-template-columns:minmax(0,1fr)}body.overview .indicators{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}body.overview .indicators .ind{padding:12px}}
+
+/* Analytical pages keep their existing controls while sharing a calmer structure. */
+body:not(.overview):not(.map-page) .page-head{padding-block:32px 24px}
+body:not(.overview):not(.map-page) .page-head h1{color:var(--air-ink);letter-spacing:-.025em;line-height:1.14}
+body:not(.overview):not(.map-page) .page-head .lede{max-width:760px;color:var(--air-muted);line-height:1.65}
+body:not(.overview):not(.map-page) .filters,body.lookup-page .location-search,body.lookup-page .lookup-filters{border:1px solid var(--air-line);border-radius:14px;background:#fff;padding:20px}
+body.compare-page .cmp-map{border:1px solid var(--air-line);border-radius:12px;overflow:hidden;background:#fff}
+body.compare-page .cmp-map__head{padding:14px 16px}
+body:not(.overview):not(.map-page) .fig{border-radius:14px;border:1px solid var(--air-line);background:#fff}
+body:not(.overview):not(.map-page) .fig__head h3{color:var(--air-ink)}
+.forecast-page .card,.forecast-page .settings-section{border-radius:14px;border-color:var(--air-line)}
+.forecast-page .kpi{border-radius:14px}
+@media(max-width:700px){body:not(.overview):not(.map-page) .page-head{padding-block:24px 16px}body:not(.overview):not(.map-page) .filters,body.lookup-page .location-search,body.lookup-page .lookup-filters{padding:14px}}

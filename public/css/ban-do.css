@@ -566,7 +566,16 @@ body.map-page.print-layout .map-search-section { display:none!important; }
 
 @media screen and (max-width:700px){
  body.map-page:not(.print-layout) .side{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
- body.map-page:not(.print-layout) .map-search-section:focus-within{left:10px;right:50px;width:auto;max-width:none}
+ body.map-page:not(.print-layout) .map-search-section{right:62px}
+ /* Keep the button stationary while focus moves from the input on touch devices. */
+ body.map-page:not(.print-layout) .map-search-section:focus-within{right:62px}
+ body.map-page:not(.print-layout) .leaflet-control-zoom a{width:40px;height:40px;line-height:40px}
+ body.map-page:not(.print-layout) .leaflet-top.leaflet-right .map-tools button{width:40px;height:40px}
+ body.map-page:not(.print-layout) .map-legend,body.map-page:not(.print-layout) .filters-collapsed .map-legend{left:10px;right:auto;transform:none;width:min(230px,calc(100% - 80px))}
  body.map-page:not(.print-layout) .detail__head{position:sticky;top:0;z-index:2}
- body.map-page:not(.print-layout) .leaflet-bottom.leaflet-left{top:165px;bottom:auto}
+ body.map-page:not(.print-layout) .leaflet-bottom.leaflet-left{top:165px;bottom:auto;left:10px;right:auto}
+ body.map-page:not(.print-layout) .detail-toggle{top:64px;right:62px}
+}
+@media screen and (min-width:701px){
+ body.map-page:not(.print-layout) .detail-toggle{top:64px;right:412px}
 }

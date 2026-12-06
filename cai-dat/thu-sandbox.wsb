@@ -1,11 +1,4 @@
 <Configuration>
   <Networking>Enable</Networking>
   <MemoryInMB>6144</MemoryInMB>
-  <MappedFolders>
-    <MappedFolder>
-      <HostFolder>C:\Users\Admin\Videos\QuocHuy-demo-sach</HostFolder>
-      <SandboxFolder>C:\Users\WDAGUtilityAccount\Desktop\QuocHuy-demo</SandboxFolder>
-      <ReadOnly>false</ReadOnly>
-    </MappedFolder>
-  </MappedFolders>
 </Configuration>

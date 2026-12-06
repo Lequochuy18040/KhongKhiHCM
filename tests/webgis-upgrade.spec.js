@@ -5,7 +5,7 @@ test('Bộ lọc kỳ, tọa độ và công cụ đo dùng dữ liệu đúng',
  await expect(page.locator('input[name^="bm-"]:checked')).toHaveValue('osm');
  await page.selectOption('#sel-month','5'); await expect(page.locator('#legend')).toContainText('Tháng 5/2025'); await expect(page.locator('#color-note')).toContainText('không phải AQI'); await expect(page.locator('#csv-hint')).toContainText('tất cả tháng');
  await page.selectOption('#sel-month',''); await expect(page.locator('#legend')).toContainText('Không vượt mốc');
- await page.fill('#map-search','10.78, 106.70'); await page.click('#map-search-btn'); await expect(page.locator('#map-search-status')).toContainText('Đã tìm tọa độ'); await expect(page.locator('#detail')).toBeVisible();
+ await page.fill('#map-search','10.78, 106.70'); await page.click('#map-search-btn'); await expect(page.locator('#detail')).toBeVisible(); await expect(page.locator('#d-point-h')).toContainText('10,7800');
  await page.click('#detail-toggle'); await expect(page.locator('#detail-toggle')).toHaveAttribute('aria-expanded','false'); await page.click('#detail-toggle'); await page.click('#d-close');
  await page.locator('#gis-advanced summary').click(); await page.click('#tool-distance'); await page.click('#toggle-filters'); const box=await page.locator('#map').boundingBox(); await page.mouse.click(box.x+box.width*.43,box.y+box.height*.3); await page.mouse.click(box.x+box.width*.6,box.y+box.height*.45); await expect(page.locator('#measure-message')).toContainText('km'); await page.click('#measure-finish'); await page.click('#toggle-filters'); await page.click('#tool-clear');
 });

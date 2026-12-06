@@ -62,7 +62,7 @@ function taoKhoPostgis(urlKetNoi) {
     },
 
     async timNguoiDung(tenDangNhap) {
-      const { rows } = await truyVan('SELECT id, ten_dang_nhap, mat_khau, ho_ten FROM nguoi_dung WHERE ten_dang_nhap = $1', [tenDangNhap]);
+      const { rows } = await truyVan('SELECT id, ten_dang_nhap, mat_khau, ho_ten, vai_tro FROM nguoi_dung WHERE ten_dang_nhap = $1', [tenDangNhap]);
       return rows[0] || null;
     },
 

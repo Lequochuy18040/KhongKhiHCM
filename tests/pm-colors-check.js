@@ -1,7 +1,7 @@
 const { chromium } = require('@playwright/test');
 const assert = require('assert');
 (async () => {
-  const browser = await chromium.launch({headless:true,executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+  const browser = await chromium.launch({headless:true,channel:'chrome',args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
   const page = await browser.newPage({viewport:{width:1440,height:900}});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto('http://localhost:3108/ban-do.html',{waitUntil:'domcontentloaded'});
@@ -47,7 +47,7 @@ const assert = require('assert');
   await page.selectOption('#sel-year','2025');await page.selectOption('#sel-month','');
   await page.waitForFunction(()=>!document.querySelector('#map').hasAttribute('aria-busy'));
   await page.waitForSelector('#print-map:not([disabled])');
-  await page.screenshot({path:'screenshots/pm-map-2d.png'});
+  await page.screenshot({path:require('path').join(require('os').tmpdir(),'airhcm-tests','screenshots') + '/pm-map-2d.png'});
   await page.selectOption('#sel-month','5');
   await page.waitForFunction(()=>document.querySelector('#legend').textContent.includes('Tháng 5/2025'));
   assert(!((await page.locator('#legend').innerText()).includes('Vượt mốc')));
@@ -55,7 +55,7 @@ const assert = require('assert');
   assert(!(await page.locator('#legend').innerText()).includes('không phải AQI'));
   const numbers=await page.evaluate(()=>[App.legendNumber(19.9234),App.legendNumber(25.678),App.legendNumber(25),App.legendNumber(0.0042)]);
   assert.deepEqual(numbers,['19,9','25,7','25','0,0042']);
-  await page.screenshot({path:'screenshots/pm-map-month.png'});
+  await page.screenshot({path:require('path').join(require('os').tmpdir(),'airhcm-tests','screenshots') + '/pm-map-month.png'});
   await page.locator('button[data-mode="khu-vuc"]').click();
   await page.locator('#air3d-toggle').click();
   await page.waitForFunction(()=>document.querySelector('#air3d-toggle').getAttribute('aria-pressed')==='true');
@@ -63,14 +63,14 @@ const assert = require('assert');
   await page.locator('button[data-mode="khu-vuc"]').click();
   await page.waitForFunction(()=>Number(document.querySelector('#map-3d').dataset.featureCount)===24);
   await page.waitForTimeout(1500);
-  await page.screenshot({path:'screenshots/pm-map-3d.png'});
+  await page.screenshot({path:require('path').join(require('os').tmpdir(),'airhcm-tests','screenshots') + '/pm-map-3d.png'});
   await page.locator('button[data-mode="luoi"]').click();
   await page.waitForFunction(()=>Number(document.querySelector('#map-3d').dataset.featureCount)>24);
-  await page.screenshot({path:'screenshots/pm-grid-3d.png'});
+  await page.screenshot({path:require('path').join(require('os').tmpdir(),'airhcm-tests','screenshots') + '/pm-grid-3d.png'});
   await page.locator('#mode-2d').click();
   console.log('PASS kiểm tra tháng, 3D quận/huyện và lưới, quay về 2D');
   for(const [url,name] of [['index.html','home'],['tra-cuu.html','lookup'],['thong-ke.html','stats'],['so-sanh.html','compare'],['phuong-phap.html','methods']]) {
-    await page.goto('http://localhost:3108/'+url,{waitUntil:'domcontentloaded'});await page.waitForTimeout(1800);await page.screenshot({path:`screenshots/pm-${name}.png`});
+    await page.goto('http://localhost:3108/'+url,{waitUntil:'domcontentloaded'});await page.waitForTimeout(1800);await page.screenshot({path:`${require('path').join(require('os').tmpdir(),'airhcm-tests','screenshots')}/pm-${name}.png`});
   }
   assert.deepEqual(errors,[]);
   console.log('PASS trang chủ, tra cứu, thống kê, so sánh, phương pháp; không có lỗi JavaScript');

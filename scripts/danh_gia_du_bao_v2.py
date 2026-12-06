@@ -1,5 +1,5 @@
 """Time-ordered multi-horizon model comparison; writes candidates, never production data."""
-import json, math, warnings, sys
+import json, math, warnings, sys, os, tempfile
 from collections import defaultdict
 from pathlib import Path
 import numpy as np
@@ -12,7 +12,7 @@ from huan_luyen_du_bao import forecast as baseline, metrics
 warnings.filterwarnings('ignore')
 ROOT=Path(__file__).resolve().parents[1]
 DATA=ROOT/'data'/'thong_ke_thang.json'
-OUT=ROOT/'.local-backups'/'forecast-stage2'
+OUT=Path(os.environ.get('AIRHCM_FORECAST_WORK_DIR', Path(tempfile.gettempdir())/'airhcm_forecast_evaluation'))
 MODELS=['naive','seasonal_naive','holt','holt_winters','ets','arima','sarima','random_forest_shared','xgboost_shared','ensemble']
 HORIZONS=[1,3,6,12]
 # Expanding origins, only observations through December 2024 are scored.

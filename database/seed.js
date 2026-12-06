@@ -9,7 +9,8 @@ try {
 }
 
 const THU_MUC_DU_LIEU = path.join(__dirname, '..', 'data');
-const DATABASE_URL = process.env.DATABASE_URL || 'postgres://postgres:postgres@localhost:5432/khong_khi_hcm';
+const DATABASE_URL = process.env.DATABASE_URL;
+if (!DATABASE_URL) throw new Error('DATABASE_URL must be configured before seeding');
 
 function docJson(ten) {
   return JSON.parse(fs.readFileSync(path.join(THU_MUC_DU_LIEU, ten), 'utf8'));

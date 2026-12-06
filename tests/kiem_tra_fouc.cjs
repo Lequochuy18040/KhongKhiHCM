@@ -1,4 +1,4 @@
-const { chromium } = require('playwright');
+﻿const { chromium } = require('playwright');
 const pages = ['index.html','ban-do.html','air-workspace.html','tra-cuu.html','thong-ke.html','so-sanh.html','du-bao.html','phuong-phap.html','quan-tri.html'];
 const modes = [
   ['normal', null, false],
@@ -24,3 +24,4 @@ const modes = [
   }
   const ctx=await browser.newContext();const p=await ctx.newPage();await p.goto('http://localhost:3000/');await p.waitForSelector('#app-frame');const f=p.frameLocator('#app-frame');await f.locator('a[href="tra-cuu.html"]').first().click();await p.waitForFunction(()=>document.querySelector('#app-frame').contentWindow.location.pathname==='/tra-cuu.html');console.log('PASS iframe navigation');await browser.close();
 })().catch(e=>{console.error(e);process.exit(1)});
+

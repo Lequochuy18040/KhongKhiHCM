@@ -18,6 +18,181 @@
 <link rel="stylesheet" href="css/monitoring.css?v=ui-20261207-3">
 <link rel="stylesheet" href="css/typography.css?v=ui-20261207-3">
 <link rel="stylesheet" href="css/ui-consistency.css?v=ui-20261207-3">
+<style>
+/* AIRHCM administration dashboard */
+body:has(#view-admin:not(.hidden)) { background:#f1f6f6; color:#1b2c2a; font-family:Roboto,sans-serif; }
+body:has(#view-admin:not(.hidden)) #site-header, body:has(#view-admin:not(.hidden)) #site-footer { display:none; }
+body:has(#view-admin:not(.hidden)) main.wrap { width:auto; max-width:none; margin:0 0 0 200px; padding:0 22px 40px; }
+#view-admin .page-head { position:relative; padding:58px 0 18px; }
+#view-admin .page-head h1 { margin:0; font-size:27px; line-height:1.2; color:#0b5b3d; letter-spacing:-.02em; }
+#view-admin .page-head p { margin:5px 0 0; color:#667b7e; font-size:13px; }
+.admin-breadcrumb { position:absolute; top:0; left:-22px; right:-22px; height:42px; padding:13px 24px; background:#fff; color:#708287; font-size:12px; box-sizing:border-box; border-bottom:1px solid #e7eeed; }
+.admin-breadcrumb strong { color:#243d37; }
+.admin-account { position:absolute; top:10px; right:104px; display:flex; align-items:center; gap:7px; font-size:12px; color:#31594b; }
+.admin-account svg { width:20px; height:20px; }
+#view-admin .page-head > button { position:absolute; right:0; top:6px; z-index:1; }
+.admin-workspace { display:block; }
+.admin-nav { position:fixed; z-index:30; inset:0 auto 0 0; width:200px; padding:0 10px; box-sizing:border-box; background:linear-gradient(165deg,#064b3b,#12694f); overflow-y:auto; }
+.admin-brand { display:flex; align-items:center; gap:9px; padding:17px 3px 22px; color:#fff; }
+.admin-brand > svg { width:31px; height:31px; color:#53d38c; }
+.admin-brand strong { display:block; font-size:22px; line-height:1; letter-spacing:.02em; }
+.admin-brand small { display:block; margin-top:5px; font-size:9px; letter-spacing:.04em; opacity:.8; }
+.admin-nav > span { display:none; }
+.admin-nav a { color:#e7f7ed; padding:12px 10px; font-size:12px; font-weight:600; border-radius:8px; }
+.admin-nav svg { color:inherit; flex:none; }
+.admin-nav a:hover,.admin-nav a:focus-visible,.admin-nav a.is-active { background:#4ab77a; color:white; box-shadow:none; }
+.admin-nav .admin-public-link { margin-top:15px; border-top:1px solid #ffffff33; padding:18px 10px; }
+#view-admin .admin-content > .section { margin:0 0 16px; padding:20px; border:0; border-radius:12px; background:white; box-shadow:0 3px 18px #315f4d0a; }
+#view-admin .admin-content > #admin-system { padding:0; background:transparent; box-shadow:none; }
+.dashboard-kpis { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; }
+.dashboard-kpi { display:flex; align-items:center; gap:13px; min-height:83px; padding:14px; background:#fff; border-radius:12px; box-sizing:border-box; box-shadow:0 3px 18px #315f4d0a; }
+.kpi-icon { display:grid; place-items:center; flex:0 0 46px; height:46px; border-radius:14px; color:#1ba25a; background:#e8f9ed; }
+.kpi-icon svg { width:21px; height:21px; }
+.dashboard-kpi span:not(.kpi-icon) { display:block; font-size:11px; color:#405551; font-weight:600; }
+.dashboard-kpi strong { display:block; margin:4px 0; color:#14231f; font-size:23px; line-height:1; }
+.dashboard-kpi small { display:block; color:#78908a; font-size:10px; line-height:1.4; }
+.dashboard-grid { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(210px,.85fr); gap:14px; margin-top:14px; }
+.dashboard-panel { min-width:0; background:#fff; border-radius:12px; padding:16px; box-shadow:0 3px 18px #315f4d0a; }
+.dashboard-title { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+#view-admin .dashboard-title h2 { display:flex; align-items:center; gap:8px; margin:0; font-size:14px; color:#172b24; }
+.dashboard-title h2 svg { width:18px; height:18px; color:#198e52; flex:none; }
+.dashboard-title select { max-width:125px; border:1px solid #e3ece8; border-radius:9px; background:white; padding:7px; font:inherit; font-size:11px; }
+.chart-area { position:relative; height:190px; margin-top:14px; }
+.chart-note { margin:8px 0 0; font-size:10px; color:#71847d; }
+.status-list { margin-top:16px; }
+.status-list div { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:9px 0; font-size:11px; border-bottom:1px solid #f1f5f3; }
+.status-list b { padding:5px 8px; color:#16864b; background:#e9f9ed; border-radius:20px; font-size:10px; text-align:right; }
+.quick-actions { margin-top:14px; }
+.quick-links { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-top:12px; }
+.quick-links a { display:flex; align-items:center; gap:8px; padding:12px; color:#185c3a; background:#eaf9ee; border-radius:9px; text-decoration:none; font-size:12px; font-weight:600; }
+.quick-links svg { width:17px; height:17px; flex:none; }
+.quick-links span { margin-left:auto; }
+#view-admin .section__head h2 { color:#193b2a; font-size:16px; }
+body:not(.login-page) #view-admin table.data thead th { background:#f3f7f6; color:#536b63; border-color:#edf2ef; }
+body:not(.login-page) #view-admin table.data tbody tr:nth-child(even) { background:#fff; }
+#view-admin .record-filters,#view-admin .admin-table-tools { background:#f5faf7; border-color:#e5efea; border-radius:8px; }
+#view-admin .record-toolbar { border-color:#e5efea; }
+@media(max-width:1200px) { .dashboard-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .status-panel { grid-column:1/-1; } .status-list { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; } .status-list div { display:block; } .status-list b { display:block; margin-top:8px; text-align:left; } }
+@media(max-width:800px) { body:has(#view-admin:not(.hidden)) main.wrap { margin-left:0; padding:0 15px 30px; } .admin-nav { position:relative; width:auto; inset:auto; display:flex; flex-direction:row; flex-wrap:nowrap; gap:4px; padding:6px; overflow-x:auto; border-radius:10px; } .admin-brand,.admin-nav > span { display:none; } .admin-nav a,.admin-nav .admin-public-link { flex:none; margin:0; padding:10px; border:0; } .dashboard-kpis { grid-template-columns:repeat(2,minmax(0,1fr)); } .quick-links { grid-template-columns:repeat(2,minmax(0,1fr)); } .admin-breadcrumb { left:-15px; right:-15px; } }
+@media(max-width:550px) { #view-admin .page-head { padding-top:60px; } #view-admin .page-head h1 { font-size:23px; } .dashboard-grid { grid-template-columns:1fr; } .status-panel { grid-column:auto; } .status-list { grid-template-columns:repeat(2,1fr); } .dashboard-kpi { gap:8px; padding:10px; } .dashboard-kpi strong { font-size:19px; } .kpi-icon { flex-basis:38px; height:38px; } .quick-links { grid-template-columns:1fr; } .admin-account { right:100px; } }
+#view-admin .record-filters { grid-template-columns:repeat(5,minmax(0,1fr)); }
+@media(max-width:900px) { #view-admin .record-filters { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:440px) { #view-admin .record-filters { grid-template-columns:1fr; } }
+/* Dashboard refinements are confined to the authenticated view. */
+body:has(#view-admin:not(.hidden)) .airbot { display:none !important; }
+#view-admin [hidden] { display:none !important; }
+#view-admin .admin-breadcrumb { display:flex; align-items:center; gap:14px; height:52px; padding:0 24px; font-size:13px; }
+#admin-nav-toggle { display:grid; place-items:center; width:34px; height:34px; padding:0; border:0; border-radius:8px; background:transparent; color:#31584a; cursor:pointer; }
+#admin-nav-toggle:hover { background:#edf7f0; }
+#admin-nav-toggle svg { width:20px; height:20px; }
+#view-admin .page-head { padding-top:72px; }
+#view-admin .page-head h1 { font-size:30px; }
+#view-admin .page-head p { font-size:14px; }
+#view-admin .page-head > button { top:11px; }
+#view-admin .admin-account { top:15px; right:106px; font-size:13px; }
+.connection-status { margin-left:auto; margin-right:240px; padding:7px 11px; border-radius:20px; background:#f2f5f4; color:#687b74; font-size:12px; white-space:nowrap; }
+.connection-status::before { content:''; display:inline-block; width:7px; height:7px; margin-right:7px; border-radius:50%; background:#a0aaa5; vertical-align:middle; }
+.connection-status.is-connected::before { background:#31b46a; }
+#view-admin .admin-nav { width:220px; padding:0 12px; transition:width .2s ease; }
+body:has(#view-admin:not(.hidden)) main.wrap { margin-left:220px; }
+#view-admin .admin-nav a { min-height:45px; box-sizing:border-box; font-size:14px; transition:background .18s,transform .18s; }
+#view-admin .admin-nav a:hover { background:#ffffff20; transform:translateX(2px); }
+#view-admin .admin-nav a.is-active { background:#42b477; color:#fff; box-shadow:0 4px 14px #002f1e33; }
+#view-admin .admin-nav svg { width:19px; height:19px; }
+#view-admin.nav-collapsed .admin-nav { width:68px; }
+#view-admin.nav-collapsed .admin-brand div,#view-admin.nav-collapsed .admin-nav a { font-size:0; }
+#view-admin.nav-collapsed .admin-brand { padding-left:4px; }
+#view-admin.nav-collapsed .admin-nav a { justify-content:center; padding-left:0; padding-right:0; }
+body:has(#view-admin.nav-collapsed:not(.hidden)) main.wrap { margin-left:68px; }
+#view-admin .dashboard-kpi { min-height:102px; padding:18px; gap:15px; }
+#view-admin .kpi-icon { flex-basis:52px; height:52px; }
+#view-admin .kpi-icon svg { width:24px; height:24px; }
+#view-admin .dashboard-kpi span:not(.kpi-icon) { font-size:13px; }
+#view-admin .dashboard-kpi strong { font-size:28px; margin:7px 0; }
+#view-admin .dashboard-kpi small { font-size:12px; }
+#view-admin .dashboard-panel { padding:19px; }
+#view-admin .dashboard-title h2 { font-size:16px; }
+#view-admin .dashboard-title h2 svg { width:20px; height:20px; }
+#view-admin .chart-area { height:220px; }
+#view-admin .chart-note { font-size:12px; }
+#view-admin .status-list div { font-size:13px; }
+#view-admin .status-list span { display:flex; align-items:center; gap:8px; }
+#view-admin .status-list svg { width:17px; height:17px; color:#2aa963; flex:none; }
+#view-admin .status-list b { font-size:11px; }
+#view-admin .dashboard-bottom { display:grid; grid-template-columns:minmax(0,1fr) 260px; gap:14px; margin-top:14px; align-items:start; }
+#view-admin .dashboard-bottom > #admin-records { margin:0; padding:20px; border:0; border-radius:12px; background:#fff; box-shadow:0 3px 18px #315f4d0a; min-width:0; }
+#view-admin .dashboard-bottom .quick-actions { margin:0; }
+#view-admin .quick-links { grid-template-columns:1fr; }
+#view-admin .quick-links a { min-height:46px; box-sizing:border-box; font-size:13px; transition:background .18s,transform .18s; }
+#view-admin .quick-links a:hover { background:#d4f1df; transform:translateX(2px); }
+#view-admin .record-filters { gap:10px; padding:14px; }
+#view-admin .record-filters label { font-size:12px; }
+#view-admin .record-filters .input,#view-admin .record-filters .select { min-width:0; width:100%; border-radius:8px; }
+#view-admin .table-wrap { overflow-x:auto; border-radius:8px; }
+#view-admin table.data th,#view-admin table.data td { font-size:12px; }
+#view-admin table.data tbody tr:hover { background:#f2faf5; }
+#view-admin .btn { border-radius:8px; }
+#view-admin .record-pagination { font-size:13px; }
+@media(max-width:1250px) { #view-admin .dashboard-bottom { grid-template-columns:minmax(0,1fr) 220px; } #view-admin .dashboard-kpi { padding:13px; } }
+@media(max-width:1000px) { #view-admin .dashboard-bottom { grid-template-columns:1fr; } #view-admin .quick-links { grid-template-columns:repeat(2,minmax(0,1fr)); } .connection-status { margin-right:220px; } }
+@media(max-width:800px) { #view-admin .admin-nav,#view-admin.nav-collapsed .admin-nav { width:auto; } body:has(#view-admin:not(.hidden)) main.wrap,body:has(#view-admin.nav-collapsed:not(.hidden)) main.wrap { margin-left:0; } #view-admin.nav-collapsed .admin-nav a { display:none; } #view-admin .admin-nav a { font-size:13px; } #view-admin .admin-brand { display:none; } .connection-status { display:none; } #view-admin .admin-breadcrumb { padding-left:15px; } }
+@media(max-width:550px) { #view-admin .page-head h1 { font-size:24px; } #view-admin .dashboard-kpi { min-height:92px; } #view-admin .dashboard-kpi strong { font-size:23px; } #view-admin .quick-links { grid-template-columns:1fr; } #view-admin .admin-breadcrumb > span:not(.connection-status) { max-width:120px; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; } }
+/* Align and pin the authenticated navigation without affecting the login page. */
+#view-admin .admin-breadcrumb { position:fixed; z-index:29; top:0; left:220px; right:0; height:64px; display:flex; align-items:center; gap:16px; padding:0 24px; font-size:15px; transition:left .2s ease; }
+#view-admin.nav-collapsed .admin-breadcrumb { left:68px; }
+#view-admin .page-head { padding-top:84px; }
+#view-admin #admin-nav-toggle, #view-admin #logout { position:static; flex:none; display:inline-flex; align-items:center; justify-content:center; height:40px; min-height:40px; padding:0 12px; border-radius:8px; font-size:14px; line-height:1; }
+#view-admin #admin-nav-toggle { width:40px; padding:0; }
+#view-admin #admin-nav-toggle svg, #view-admin #logout svg, #view-admin .admin-account svg { width:20px; height:20px; flex:none; }
+#view-admin .breadcrumb-label { min-width:0; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+#view-admin .connection-status { flex:none; margin:0 0 0 auto; padding:9px 12px; font-size:13px; }
+#view-admin .admin-account { position:static; flex:none; display:flex; align-items:center; gap:8px; max-width:180px; font-size:14px; }
+#view-admin .admin-account #who { overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+#view-admin #logout { gap:8px; white-space:nowrap; }
+#view-admin .admin-nav { padding:0 16px 16px; }
+#view-admin .admin-brand { min-height:68px; padding:15px 4px 18px; box-sizing:border-box; }
+#view-admin .admin-brand > svg { width:31px; height:31px; flex:none; }
+#view-admin .admin-nav a { margin:0 0 5px; padding-left:12px; padding-right:12px; }
+#view-admin.nav-collapsed .admin-nav { padding-left:10px; padding-right:10px; }
+#view-admin.nav-collapsed .admin-brand { justify-content:center; padding-left:0; padding-right:0; }
+#view-admin.nav-collapsed .admin-nav a { padding-left:0; padding-right:0; }
+@media(max-width:1100px) { #view-admin .admin-breadcrumb { gap:10px; padding:0 16px; } #view-admin .admin-account { max-width:130px; } }
+@media(max-width:800px) {
+ #view-admin .admin-breadcrumb, #view-admin.nav-collapsed .admin-breadcrumb { left:0; padding:0 14px; }
+ #view-admin .admin-nav { position:fixed; z-index:28; top:64px; left:0; right:0; bottom:auto; width:auto; padding:7px 14px; border-radius:0; }
+ #view-admin.nav-collapsed .admin-nav { display:none; }
+ #view-admin .admin-nav a { margin:0; }
+ #view-admin .page-head { padding-top:145px; }
+ #view-admin.nav-collapsed .page-head { padding-top:84px; }
+ #view-admin .connection-status { display:none; }
+ #view-admin .admin-account { margin-left:auto; }
+}
+@media(max-width:550px) {
+ #view-admin .admin-breadcrumb { gap:8px; padding:0 10px; }
+ #view-admin .breadcrumb-label { max-width:none !important; flex:1 1 auto; font-size:13px; }
+ #view-admin .admin-account { max-width:35px; margin-left:0; }
+ #view-admin .admin-account #who { display:none; }
+ #view-admin #logout { width:40px; padding:0; font-size:0; }
+ #view-admin #logout svg { margin:0; }
+}
+#view-admin .page-head, #view-admin.nav-collapsed .page-head { padding:0; margin:0; border:0; }
+#view-admin .admin-workspace { padding-top:80px; }
+#view-admin #admin-system, #view-admin .admin-content > .section { scroll-margin-top:80px; }
+@media(max-width:800px) {
+ #view-admin .admin-workspace { padding-top:139px; }
+ #view-admin.nav-collapsed .admin-workspace { padding-top:80px; }
+ #view-admin #admin-system, #view-admin .admin-content > .section { scroll-margin-top:139px; }
+ #view-admin.nav-collapsed #admin-system, #view-admin.nav-collapsed .admin-content > .section { scroll-margin-top:80px; }
+}
+#view-admin .admin-brand { display:flex; align-items:center; gap:11px; min-height:78px; padding:14px 3px 18px; }
+#view-admin .admin-brand img { display:block; flex:0 0 43px; width:43px; height:43px; object-fit:contain; border-radius:50%; background:#fff; }
+#view-admin .admin-brand strong { display:block; color:#fff; font-size:20px; line-height:1.15; letter-spacing:.035em; }
+#view-admin .admin-brand small { display:block; margin-top:4px; color:#d2eadc; font-size:11px; line-height:1.2; letter-spacing:.01em; }
+#view-admin.nav-collapsed .admin-brand { justify-content:center; padding-left:0; padding-right:0; }
+#view-admin.nav-collapsed .admin-brand div { display:none; }
+#view-admin.nav-collapsed .admin-brand img { flex-basis:40px; width:40px; height:40px; }
+@media(max-width:800px) { #view-admin .admin-brand { display:none; } }
+</style>
 </head>
 <body>
 <header id="site-header"></header>
@@ -41,21 +216,23 @@
   </section>
 
   <section id="view-admin" class="hidden">
-    <div class="page-head" style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap">
+    <div class="page-head">
       <div>
-        <div class="eyebrow">Quản trị hệ thống</div>
-        <h1 style="margin-top:8px">Xin chào, <span id="who">quản trị viên</span></h1>
+        <div class="admin-breadcrumb"><button type="button" id="admin-nav-toggle" aria-label="Thu gọn thanh điều hướng" aria-expanded="true"><i data-lucide="panel-left-close"></i></button><span class="breadcrumb-label">Trang quản trị / <strong id="admin-current">Tổng quan</strong></span><span id="connection-status" class="connection-status" role="status">Đang kiểm tra kết nối</span><span class="admin-account"><i data-lucide="circle-user-round"></i> <span id="who">Quản trị viên</span></span><button class="btn btn--ghost" id="logout"><i data-lucide="log-out"></i>Đăng xuất</button></div>
       </div>
-      <button class="btn btn--ghost" id="logout"><i data-lucide="log-out"></i>Đăng xuất</button>
     </div>
 
     <div class="admin-workspace">
-    <nav class="admin-nav" aria-label="Khu vực quản trị"><span>QUẢN TRỊ HỆ THỐNG</span><a href="#admin-system"><i data-lucide="layout-dashboard"></i>Tổng quan</a><a href="#admin-layers"><i data-lucide="layers"></i>Lớp dữ liệu</a><a href="#admin-records"><i data-lucide="database"></i>Dữ liệu thống kê</a><a href="#admin-params"><i data-lucide="sliders-horizontal"></i>Thông số</a><a href="#admin-import"><i data-lucide="file-up"></i>Nhập dữ liệu</a><a class="admin-public-link" href="ban-do.html"><i data-lucide="map"></i>Mở bản đồ</a></nav>
+    <nav class="admin-nav" aria-label="Khu vực quản trị"><div class="admin-brand"><img src="images/logo-hcmunre.png" alt="Logo Trường Đại học Tài nguyên và Môi trường TP.HCM" width="43" height="43"><div><strong>AIRHCM</strong><small>Hệ thống quản trị</small></div></div><span>QUẢN TRỊ HỆ THỐNG</span><a href="#admin-system"><i data-lucide="layout-dashboard"></i>Tổng quan</a><a href="#admin-records"><i data-lucide="database"></i>Dữ liệu thống kê</a><a href="#admin-params"><i data-lucide="sliders-horizontal"></i>Thông số</a><a href="#admin-layers"><i data-lucide="layers"></i>Lớp dữ liệu</a><a href="#admin-import"><i data-lucide="file-up"></i>Nhập dữ liệu</a><a class="admin-public-link" href="ban-do.html"><i data-lucide="map"></i>Mở bản đồ</a></nav>
     <div class="admin-content">
     <div class="section" id="admin-system">
-      <div class="section__head"><h2>Trạng thái hệ thống</h2><button class="btn btn--ghost btn--sm" id="sys-reload"><i data-lucide="refresh-cw"></i>Làm mới</button></div>
-      <div class="sysinfo" id="sysinfo"><div><div class="loading-line"></div></div></div>
-      <div id="sys-extra" class="small muted" style="margin-top:10px"></div>
+      <div class="dashboard-kpis" id="sysinfo"><div>Đang tải dữ liệu hệ thống…</div></div>
+      <div class="dashboard-grid">
+        <article class="dashboard-panel trend-panel"><div class="dashboard-title"><h2><i data-lucide="chart-no-axes-column-increasing"></i> Xu hướng chất lượng không khí</h2><select id="dashboard-param" aria-label="Chọn thông số"></select></div><div class="chart-area"><canvas id="dashboard-trend"></canvas></div><p class="chart-note" id="trend-note"></p></article>
+        <article class="dashboard-panel distribution-panel"><div class="dashboard-title"><h2><i data-lucide="chart-pie"></i> Phân bố theo khu vực</h2></div><div class="chart-area"><canvas id="dashboard-district"></canvas></div><p class="chart-note" id="district-note"></p></article>
+        <article class="dashboard-panel status-panel"><div class="dashboard-title"><h2><i data-lucide="activity"></i> Trạng thái hệ thống</h2><button class="btn btn--ghost btn--sm" id="sys-reload" aria-label="Làm mới trạng thái"><i data-lucide="refresh-cw"></i></button></div><div id="sys-extra" class="status-list">Đang tải…</div></article>
+      </div>
+      <div class="quick-actions dashboard-panel"><div class="dashboard-title"><h2><i data-lucide="zap"></i> Thao tác nhanh</h2></div><div class="quick-links"><a href="#admin-records"><i data-lucide="database"></i> Quản lý bản ghi <span>→</span></a><a href="#admin-import"><i data-lucide="upload"></i> Nhập dữ liệu CSV <span>→</span></a><a href="#admin-layers"><i data-lucide="layers"></i> Quản lý lớp dữ liệu <span>→</span></a><a href="thong-ke.html"><i data-lucide="chart-no-axes-column"></i> Xem thống kê <span>→</span></a></div></div>
 
     </div>
 
@@ -73,6 +250,7 @@
     <div class="section" id="admin-records">
       <div class="section__head"><div><h2>Bản ghi thống kê tháng</h2><p class="admin-param-intro">Lọc, thêm, sửa hoặc xóa dữ liệu theo quận và thời gian.</p></div><button type="button" class="btn btn--sm" id="record-add">Thêm bản ghi</button></div>
       <div class="record-filters">
+        <div class="field"><label for="record-search">Tìm khu vực</label><input id="record-search" class="input" type="search" list="record-districts" placeholder="Nhập tên quận/huyện"><datalist id="record-districts"></datalist></div>
         <div class="field"><label for="record-quan">Quận/huyện</label><select id="record-quan" class="select"></select></div>
         <div class="field"><label for="record-param">Thông số</label><select id="record-param" class="select"></select></div>
         <div class="field"><label for="record-year">Năm</label><select id="record-year" class="select"></select></div>
@@ -172,6 +350,7 @@ BC,no2,2025,1,92.10,70.33,118.4,24,96.0</pre>
   </div><div class="form-error" id="record-error" role="alert"></div><div class="param-dialog-foot"><button type="button" class="btn btn--ghost" id="record-cancel">Hủy</button><button class="btn" id="record-save" type="submit">Lưu bản ghi</button></div>
 </form></dialog>
 
+<script src="vendor/chart.umd.min.js"></script>
 <script src="vendor/lucide.min.js?v=ui-20261207-3"></script>
 <script src="js/api.js?v=ui-20261207-3"></script>
 <script src="js/common.js?v=ui-20261207-3"></script>

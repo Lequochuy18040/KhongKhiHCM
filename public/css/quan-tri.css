@@ -48,6 +48,7 @@ body:not(.login-page):has(#view-admin) { --paper: #f7f9f6; --ink: #294735; --ink
  #drawer .drawer__body { padding: 20px; }
  #drawer .row2 { grid-template-columns: minmax(0, 1fr); }
 }
+
 /* Administrative workspace: section navigation, data table and import desk. */
 body:not(.login-page):has(#view-admin) .site-header { background: #00a34b; border: 0; }
 body:not(.login-page):has(#view-admin) .site-header .brand, body:not(.login-page):has(#view-admin) .site-header .nav a { color: white; }

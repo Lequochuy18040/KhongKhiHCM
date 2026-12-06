@@ -8,6 +8,8 @@
   let records = [], districts = [], recordPage = 1, recordTotal = 0, recordEditing = false, recordRequest = 0;
   let selectedRecords = new Set();
   let file = null;
+  let trendChart, districtChart;
+  let dashboardYear;
 
   function showLogin() {
     document.body.classList.add('login-page');
@@ -21,6 +23,7 @@
     el('view-login').classList.add('hidden');
     el('view-admin').classList.remove('hidden');
     el('who').textContent = API.token.name() || 'quản trị viên';
+    showAdminSection(location.hash);
     loadSystem();
     loadLayers();
     loadParams();
@@ -33,6 +36,7 @@
       districts = geo.features.map(f => f.properties);
       const options = (items, value, label) => items.map(x => '<option value="' + esc(value(x)) + '">' + esc(label(x)) + '</option>').join('');
       const districtOptions = options(districts, x => x.ma, x => x.ten);
+      el('record-districts').innerHTML = districts.map(x => '<option value="' + esc(x.ten) + '"></option>').join('');
       el('record-quan').innerHTML = '<option value="">Tất cả quận/huyện</option>' + districtOptions;
       el('r-quan').innerHTML = districtOptions;
       const p = await API.get('/thong-so');
@@ -123,16 +127,63 @@
     try {
       const d = await API.authGet('/he-thong');
       const ok = d.che_do === 'postgis';
+      dashboardYear = d.giai_doan?.den;
+      el('connection-status').textContent = ok ? 'PostgreSQL/PostGIS · Đã kết nối' : 'Dữ liệu tệp · Đã kết nối';
+      el('connection-status').classList.add('is-connected');
       const ct = d.chi_tiet || {};
       el('sysinfo').innerHTML =
-        '<div><div class="eyebrow">Chế độ dữ liệu</div><div class="v">' + (ok ? 'PostGIS' : 'Tệp JSON') + '</div><div class="small muted">' + (ok ? 'Kết nối cơ sở dữ liệu' : 'Dữ liệu từ tệp') + '</div></div>' +
-        '<div><div class="eyebrow">Bản ghi thống kê</div><div class="v">' + fmt.int(d.so_ban_ghi) + '</div><div class="small muted">' + fmt.int(d.so_ban_ghi_khong_co_gia_tri ?? 0) + ' bản ghi không có giá trị</div></div>' +
-        '<div><div class="eyebrow">Giai đoạn</div><div class="v">' + (d.giai_doan?.tu != null ? d.giai_doan.tu + '–' + d.giai_doan.den : '–') + '</div><div class="small muted">' + fmt.int(ct.ranh_gioi ?? 0) + ' quận, huyện · ' + fmt.int(ct.o_luoi ?? 0) + ' ô lưới</div></div>' +
-        '<div><div class="eyebrow">Máy chủ</div><div class="v">' + esc(d.phien_ban_node || '–') + '</div><div class="small muted">Hoạt động ' + duration(d.thoi_gian_hoat_dong_giay) + '</div></div>';
-      el('sys-extra').textContent = '';
+        kpi('wind', 'Thông số ô nhiễm', fmt.int(ct.thong_so), 'Thông số đang quản lý') +
+        kpi('layers', 'Khu vực quản lý', fmt.int(ct.ranh_gioi), 'Quận, huyện và thành phố') +
+        kpi('calendar-days', 'Dữ liệu lịch sử', d.giai_doan?.tu != null ? d.giai_doan.tu + ' – ' + d.giai_doan.den : '–', 'Giai đoạn thống kê') +
+        kpi('database', 'Bản ghi thống kê', fmt.int(d.so_ban_ghi), fmt.int(d.so_ban_ghi_khong_co_gia_tri) + ' bản ghi thiếu giá trị');
+      el('sys-extra').innerHTML = '<div><span><i data-lucide="circle-check"></i>Máy chủ API</span><b>Đang phản hồi</b></div><div><span><i data-lucide="database"></i>Nguồn dữ liệu</span><b>' + (ok ? 'PostgreSQL/PostGIS' : 'Tệp JSON') + '</b></div><div><span><i data-lucide="clock-3"></i>Thời gian hoạt động</span><b>' + esc(duration(d.thoi_gian_hoat_dong_giay)) + '</b></div><div><span><i data-lucide="grid-2x2"></i>Ô lưới dữ liệu</span><b>' + fmt.int(ct.o_luoi) + '</b></div>';
+      App.icons();
+      await loadDashboardCharts(d.giai_doan?.den);
     } catch (e) {
-      if (!handleAuthError(e)) el('sysinfo').innerHTML = '<div style="grid-column:1/-1" class="muted">' + esc(e.message) + '</div>';
+      if (!handleAuthError(e)) { el('connection-status').textContent = 'Không xác định được kết nối'; el('connection-status').classList.remove('is-connected'); el('sysinfo').textContent = 'Không tải được dữ liệu hệ thống: ' + e.message; el('sys-extra').textContent = 'Không xác định được trạng thái.'; }
     }
+  }
+
+  function kpi(icon, label, value, detail) {
+    return '<div class="dashboard-kpi"><span class="kpi-icon"><i data-lucide="' + icon + '"></i></span><div><span>' + esc(label) + '</span><strong>' + esc(value) + '</strong><small>' + esc(detail) + '</small></div></div>';
+  }
+
+  async function loadDashboardCharts(year) {
+    const select = el('dashboard-param');
+    try {
+      const list = await API.get('/thong-so');
+      const selected = select.value;
+      select.innerHTML = list.map(p => '<option value="' + esc(p.ma) + '">' + esc(p.ten) + '</option>').join('');
+      if (list.some(p => p.ma === selected)) select.value = selected;
+      if (!list.length || !year) throw new Error('Chưa có dữ liệu thống kê.');
+      const parameter = list.find(p => p.ma === select.value);
+      const [annual, district] = await Promise.all([
+        API.get('/thong-ke/theo-nam', { thong_so: select.value }),
+        API.get('/thong-ke/xep-hang', { thong_so: select.value, nam: year })
+      ]);
+      if (trendChart) trendChart.destroy();
+      if (districtChart) districtChart.destroy();
+      const common = { responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false }, plugins: { legend: { display: false }, tooltip: { backgroundColor: '#124e3b', padding: 12, cornerRadius: 8, displayColors: false, callbacks: { label: context => fmt.num(context.parsed[context.chart.options.indexAxis === 'y' ? 'x' : 'y']) + ' ' + (parameter.don_vi || '') } } } };
+      trendChart = new Chart(el('dashboard-trend'), { type: 'line', data: { labels: annual.map(x => x.nam), datasets: [{ label: parameter.ten, data: annual.map(x => x.tb), borderColor: '#20a45c', backgroundColor: '#d9f3e1', fill: true, tension: .3, pointRadius: 3, spanGaps: false }] }, options: { ...common, scales: { y: { title: { display: true, text: parameter.don_vi || '' }, beginAtZero: true }, x: { grid: { display: false } } } } });
+      const top = district.slice(0, 6);
+      districtChart = new Chart(el('dashboard-district'), { type: 'bar', data: { labels: top.map(x => x.ten), datasets: [{ label: parameter.ten, data: top.map(x => x.gia_tri), backgroundColor: '#43b878', borderRadius: 4 }] }, options: { ...common, indexAxis: 'y', scales: { x: { beginAtZero: true, title: { display: true, text: parameter.don_vi || '' } }, y: { grid: { display: false } } } } });
+      el('trend-note').textContent = 'Giá trị trung bình theo năm · ' + (parameter.don_vi || '');
+      el('district-note').textContent = '6 khu vực có giá trị cao nhất · ' + year + ' · ' + parameter.ten;
+    } catch (e) { el('trend-note').textContent = 'Không tải được biểu đồ: ' + e.message; el('district-note').textContent = 'Không có dữ liệu để hiển thị.'; }
+  }
+
+  function showAdminSection(hash) {
+    const names = { 'admin-system': ['Tổng quan', 'Tổng quan hệ thống'], 'admin-records': ['Dữ liệu thống kê', 'Dữ liệu thống kê'], 'admin-params': ['Thông số', 'Thông số ô nhiễm'], 'admin-layers': ['Lớp dữ liệu', 'Lớp dữ liệu GIS'], 'admin-import': ['Nhập dữ liệu', 'Nhập dữ liệu CSV'] };
+    const id = String(hash || '').replace(/^#/, '');
+    const active = names[id] ? id : 'admin-system';
+    const system = el('admin-system');
+    system.hidden = active !== 'admin-system' && active !== 'admin-records';
+    for (const other of ['admin-layers', 'admin-params', 'admin-import']) el(other).hidden = active !== other;
+    for (const element of system.querySelectorAll('.dashboard-kpis, .dashboard-grid')) element.hidden = active !== 'admin-system';
+    el('admin-records').hidden = false;
+    el('admin-current').textContent = names[active][0];
+    document.querySelectorAll('.admin-nav a[href^="#"]').forEach(a => { const selected = a.getAttribute('href') === '#' + active; a.classList.toggle('is-active', selected); if (selected) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    if (active === 'admin-system') { trendChart?.resize(); districtChart?.resize(); }
   }
 
   function dateText(s) {
@@ -269,7 +320,15 @@
   }
 
   function bind() {
-    el('record-reset').addEventListener('click', () => { ['record-quan','record-param','record-year','record-month'].forEach(id => { el(id).value = ''; }); recordPage = 1; loadRecords(); });
+    const bottom = document.createElement('div');
+    bottom.className = 'dashboard-bottom';
+    el('admin-system').appendChild(bottom);
+    bottom.append(el('admin-records'), document.querySelector('.quick-actions'));
+    window.addEventListener('hashchange', () => showAdminSection(location.hash));
+    el('admin-nav-toggle').addEventListener('click', () => { const collapsed = el('view-admin').classList.toggle('nav-collapsed'); el('admin-nav-toggle').setAttribute('aria-expanded', String(!collapsed)); el('admin-nav-toggle').setAttribute('aria-label', collapsed ? 'Mở rộng thanh điều hướng' : 'Thu gọn thanh điều hướng'); });
+    el('dashboard-param').addEventListener('change', () => loadDashboardCharts(dashboardYear));
+    el('record-search').addEventListener('change', () => { const q = el('record-search').value.trim().toLocaleLowerCase('vi'); const matches = districts.filter(d => d.ten.toLocaleLowerCase('vi').includes(q)); if (!q) el('record-quan').value = ''; else if (matches.length === 1) el('record-quan').value = matches[0].ma; else { App.toast(matches.length ? 'Hãy chọn một khu vực cụ thể.' : 'Không tìm thấy khu vực.', 'error'); return; } recordPage = 1; loadRecords(); });
+    el('record-reset').addEventListener('click', () => { el('record-search').value = ''; ['record-quan','record-param','record-year','record-month'].forEach(id => { el(id).value = ''; }); recordPage = 1; loadRecords(); });
     el('record-select-page').addEventListener('change', e => { selectedRecords = new Set(e.target.checked ? records.map((_, i) => i) : []); el('record-table').querySelectorAll('[data-record-select]').forEach(c => { c.checked = e.target.checked; }); updateRecordSelection(); });
     el('record-table').addEventListener('change', e => { if (!e.target.matches('[data-record-select]')) return; const i = Number(e.target.dataset.recordSelect); if (e.target.checked) selectedRecords.add(i); else selectedRecords.delete(i); updateRecordSelection(); });
     el('record-bulk-delete').addEventListener('click', async () => {
